@@ -66,6 +66,21 @@ It fails when an agent commit in the range changes anything under `games/` other
 
 The `check` job then makes a probe game from the template (`pnpm new-game ci-probe`), installs again with the frozen lockfile, and checks the probe with every other game. The probe exists only on the CI machine.
 
+### The preview site
+
+When a change could affect how the games are built or published, also check the preview site:
+
+```sh
+pnpm site          # builds every game, then assembles site/ with an index page
+pnpm site:serve    # serves site/ at http://localhost:4173/ (--port <n> for another port)
+```
+
+`pnpm site` fails and names the game when a game has no build or two games share a name. `site/` is ignored by git: never commit it. Stop `pnpm site:serve` when you are done, and stop only the server you started.
+
+The `check` job assembles the site after the build (`node scripts/build-site.mjs`) and attaches it to the run as the `site` artifact, kept for 7 days. That copy also holds the probe game.
+
+The live site is <https://t-schill.github.io/pixel-lab/>. It updates only from `main`: `.github/workflows/preview.yml` publishes on every push to `main`. A branch or a pull request never publishes, and there are no pull-request preview sites. Do not start that workflow yourself.
+
 ## How changes land
 
 - Work on a branch and open a pull request. `main` is protected: nobody pushes to it directly, and a pull request merges only once `check` is green.

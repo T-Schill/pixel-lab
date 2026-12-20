@@ -5,6 +5,10 @@ node_modules/
 dist/
 *.tsbuildinfo
 
+# The preview site (pnpm site makes it again). The first slash means only the
+# site/ folder at the top, so a folder called site inside a game is not ignored.
+/site/
+
 # Logs and caches
 *.log
 .vite/

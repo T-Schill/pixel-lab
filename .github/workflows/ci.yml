@@ -33,3 +33,14 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - name: Preview site (every built game goes into site/)
+        # Fails when a game has no build or two games share a name. Here the
+        # site also holds the probe game. Nothing is published from this job.
+        run: node scripts/build-site.mjs
+      - name: Attach the site to this run
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site/
+          retention-days: 7
+          if-no-files-found: error

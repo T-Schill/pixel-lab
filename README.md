@@ -35,7 +35,7 @@ pixel-lab/
   scripts/              # the lab's own tools, such as the check that keeps AI out of games/
   harness/decisions/    # the big choices, written down: what we picked and why
   .formwork/plans/      # how the lab is planned: research and the learning path
-  .github/workflows/    # CI: checks every pull request
+  .github/workflows/    # CI: checks every pull request, and publishes the preview site
   AGENTS.md             # the rules an AI agent follows when it works in this repo
 ```
 
@@ -72,10 +72,29 @@ Then, every day:
 | `pnpm test` | Checks the game rules still work. |
 | `pnpm typecheck` | Asks TypeScript to look for mistakes. |
 | `pnpm build` | Makes every finished game, each in its own `dist/` folder, ready to upload. |
+| `pnpm site` | Builds every game and puts them all in one folder, `site/`, with a front page that links to each. |
+| `pnpm site:serve` | Shows that folder at <http://localhost:4173/>, so you can see the preview site before it is published. |
 
-Stop `pnpm dev` with **Ctrl + C**.
+Stop `pnpm dev` and `pnpm site:serve` with **Ctrl + C**.
 
 A game's name uses small letters, numbers and dashes, like `space-cats`. When you commit a new game, commit two things together: its folder and `pnpm-lock.yaml`.
+
+## Play the games
+
+Every game in `games/` and `examples/` is published to the preview site:
+
+<https://t-schill.github.io/pixel-lab/>
+
+The site is public, so a friend can play a game from a link. It updates by itself each time a change lands on `main`, and never from a branch or a pull request.
+
+To see the site on your own computer first:
+
+```sh
+pnpm site
+pnpm site:serve
+```
+
+Then open <http://localhost:4173/>. `pnpm site:serve --port 5000` uses another port. `site/` is made fresh each time, and Git ignores it.
 
 ## Things to try in a game of your own
 

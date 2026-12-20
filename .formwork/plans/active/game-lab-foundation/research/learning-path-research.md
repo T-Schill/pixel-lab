@@ -126,6 +126,8 @@ Predict first: What do you think `body.blocked.down` means?
 <details><summary>Hint 3</summary>Check the key AND that the body is on the floor, then set a negative y velocity.</details>
 Stretch: Make a higher jump if you hold space longer.
 ```
+> **Superseded by plan:** cards use fixed headings (Goal, Done when, Predict first, Hints, Stretch) so a format check can test them — [milestone-1.md](../milestone-1.md)
+> § Milestone Constraints › Supersedes research, item 7.
 
 ## Approximate / Uncertain Areas
 - Module length and pacing are guesses. Expect her interest to reorder things (art might pull module 6 earlier, which is fine).

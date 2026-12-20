@@ -59,6 +59,8 @@ Later modules (8–11, starting with debugging) stay a backlog her interests reo
 ## Candidate behavior
 - **LAB-new-new-game** (proposed): When Tim or the learner runs `pnpm new-game <name>`, the lab shall create `games/<name>` from the template with a runnable dev server.
 - **LAB-new-ci** (proposed): When a branch is pushed, CI shall typecheck, run tests and build every changed game, and report the result on the PR.
+  > **Superseded by plan:** CI runs on pull requests and on pushes to `main`, and checks every game each run — [milestone-1.md](./milestone-1.md)
+  > § Milestone Constraints › Supersedes research, item 2.
 - **LAB-new-art** (proposed): When `pnpm art` runs, the pipeline shall pack every `art/raw/<char>/<anim>/` frame set into a Phaser atlas without changing her pixels beyond trimming.
 
 ## Inline decision record

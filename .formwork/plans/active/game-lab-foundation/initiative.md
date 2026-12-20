@@ -2,7 +2,7 @@
 
 **Status:** Planning
 **Research Dossier:** `dossier.md` (graduated into this Initiative folder with its sub-artifacts under `research/`)
-**Active Milestone:** None yet. LAB.1 is planned next.
+**Active Milestone:** LAB.1 ([`milestone-1.md`](./milestone-1.md)), planned 2026-12-20, not started.
 
 ---
 
@@ -240,7 +240,7 @@ The learner releasing her own game is the point of all this, and it is not on th
 
 | Milestone | Document | Status |
 |---|---|---|
-| LAB.1 | *(generated when this Initiative is approved)* | Pending |
+| LAB.1 | [`milestone-1.md`](./milestone-1.md) | Planned (2026-12-20) |
 | LAB.2 | *(generated when Milestone LAB.1 is complete and Tim says she is ready for module 0)* | Pending |
 | LAB.3 | *(generated when Milestone LAB.2 is complete and Tim says she is far enough along)* | Pending |
 

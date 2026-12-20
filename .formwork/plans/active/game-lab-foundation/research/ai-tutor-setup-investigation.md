@@ -70,6 +70,8 @@ The original vision was "VS Code + Claude Code as a tutor for the learner, set u
 
 ### What Tim's Claude setup looks like (for planning)
 - A repo `CLAUDE.md` written for Tim: the lab's teaching rules ("never complete a quest's TODO; draft hints in 3 tiers; review her code for understanding, not style; suggest one improvement at a time").
+  > **Superseded by plan:** the rules live in `AGENTS.md`, and `CLAUDE.md` is one line that imports it — [milestone-1.md](../milestone-1.md)
+  > § Milestone Constraints › Supersedes research, item 5.
 - A custom output style or the built-in **Learning** style when Tim himself learns new game-dev concepts. It leaves `TODO(human)` pieces for him, which is great for Tim's own growth.
 - Project skills or commands: `/quest-draft`, `/hint-tiers`, `/review-her-branch` (prepares Tim's review notes and questions to ask her), `/explain-for-kids` (an explanation Tim can relay in his own words).
 - Hooks are unnecessary in her loop, since she isn't running Claude.

@@ -3,7 +3,7 @@
 **Date:** 2026-12-18
 **Status:** Draft
 **Author(s):** Claude (for Tim)
-**Parent dossier:** `plans/draft/game-lab-foundation/dossier.md`
+**Parent dossier:** `.formwork/plans/draft/game-lab-foundation/dossier.md`
 **Feeds Initiative:** game-lab-foundation (TBD)
 
 ## Problem Statement & Constraints

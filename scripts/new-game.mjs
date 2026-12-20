@@ -13,7 +13,7 @@
 
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { dirname, join, win32 } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 /** The top folder of the lab: this file lives in its scripts/ folder. */
@@ -97,7 +97,9 @@ export function createGame(name, { root = REPO_ROOT, templateDir = join(REPO_ROO
  */
 export function pnpmCommand(env = process.env, platform = process.platform) {
   const execPath = env.npm_execpath;
-  if (execPath && basename(execPath).toLowerCase().startsWith("pnpm")) {
+  // win32.basename splits on both / and \, so the file name is found the same
+  // way on every machine.
+  if (execPath && win32.basename(execPath).toLowerCase().startsWith("pnpm")) {
     if (/\.(js|cjs|mjs)$/i.test(execPath)) return { command: process.execPath, args: [execPath], shell: false };
     return { command: execPath, args: [], shell: false };
   }

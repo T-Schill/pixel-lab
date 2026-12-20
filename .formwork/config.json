@@ -1,0 +1,30 @@
+{
+  "$schema": "https://formwork.dev/schemas/config.schema.json",
+  "version": 1,
+  "paths": {
+    "plans": ".formwork/plans",
+    "harness": "harness"
+  },
+  "models": {
+    "map": {
+      "claude-code": {
+        "light": "haiku",
+        "standard": "sonnet",
+        "heavy": "opus",
+        "frontier": "fable"
+      },
+      "codex-cli": {
+        "light": "gpt-6.1-terra",
+        "standard": "gpt-6.2-sol",
+        "heavy": "gpt-6.3-astra",
+        "frontier": "gpt-6.3-astra"
+      },
+      "gemini-cli": {
+        "light": "gemini-3-flash-preview",
+        "standard": "gemini-3-flash-preview",
+        "heavy": "gemini-3-pro-preview",
+        "frontier": "gemini-3-pro-preview"
+      }
+    }
+  }
+}

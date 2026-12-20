@@ -1,0 +1,22 @@
+# Installed packages (pnpm install puts them back)
+node_modules/
+
+# Build output (pnpm build makes it again)
+dist/
+*.tsbuildinfo
+
+# Logs and caches
+*.log
+.vite/
+coverage/
+
+# Secrets: never commit these
+.env
+.env.*
+
+# Editor and OS clutter
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

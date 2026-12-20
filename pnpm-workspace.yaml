@@ -1,0 +1,4 @@
+# Every folder under games/ is its own little app.
+# Add packages/* here later, when two games want to share code.
+packages:
+  - "games/*"

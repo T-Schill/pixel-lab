@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "pnpm --filter hello-world dev",
     "build": "pnpm -r build",
-    "test": "pnpm -r test",
+    "test": "node --test \"scripts/**/*.test.mjs\" && pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   }
 }

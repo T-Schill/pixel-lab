@@ -175,12 +175,12 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 ### Phase LAB.1.1: Rules and ownership
 
 **Deliverables:**
-- [ ] `AGENTS.md` with the teaching rules, the layout, what stays out of the repo, and how to verify a change; `CLAUDE.md` importing it
-- [ ] `harness/decisions/` holding ADR-001, ADR-002 and ADR-003
-- [ ] `.claude/settings.json` denying Claude's edit tools under `games/`
-- [ ] `examples/hello-world/` (moved from `games/`), `games/README.md`, and a workspace that covers both folders
-- [ ] `scripts/check-ownership.mjs` with tests, run by the `check` job
-- [ ] Root `pnpm test` also runs the lab's script tests
+- [x] `AGENTS.md` with the teaching rules, the layout, what stays out of the repo, and how to verify a change; `CLAUDE.md` importing it
+- [x] `harness/decisions/` holding ADR-001, ADR-002 and ADR-003
+- [x] `.claude/settings.json` denying Claude's edit tools under `games/`
+- [x] `examples/hello-world/` (moved from `games/`), `games/README.md`, and a workspace that covers both folders
+- [x] `scripts/check-ownership.mjs` with tests, run by the `check` job
+- [x] Root `pnpm test` also runs the lab's script tests
 
 **Implementation Details:**
 - This Phase has two Tasks with no shared files. They can run in either order.
@@ -240,23 +240,23 @@ Phase LAB.1.1 complete
 ```
 
 **Success Criteria:**
-- [ ] The three decisions are records in `harness/decisions/`, each marked Accepted
-- [ ] `AGENTS.md` states the teaching rules, and `CLAUDE.md` imports it
-- [ ] `hello-world` runs from `examples/`, and `games/` holds only its README
-- [ ] The `check` job fails for an agent commit under `games/` and passes for a human one (proved by the script's tests)
-- [ ] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
+- [x] The three decisions are records in `harness/decisions/`, each marked Accepted
+- [x] `AGENTS.md` states the teaching rules, and `CLAUDE.md` imports it
+- [x] `hello-world` runs from `examples/`, and `games/` holds only its README
+- [x] The `check` job fails for an agent commit under `games/` and passes for a human one (proved by the script's tests)
+- [x] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
 
 #### Task LAB.1.1.1: Agent rules and decision records
 
 Writes the rules an agent reads before doing anything here, and files the three accepted decisions where the harness looks for them.
 
 **Deliverables:**
-- [ ] `harness/decisions/0001-phaser-4-typescript-vite.md`
-- [ ] `harness/decisions/0002-pnpm-monorepo-grown-on-demand.md`
-- [ ] `harness/decisions/0003-ai-is-the-parents-teaching-assistant.md`
-- [ ] `AGENTS.md`
-- [ ] `CLAUDE.md`
-- [ ] `.claude/settings.json`
+- [x] `harness/decisions/0001-phaser-4-typescript-vite.md`
+- [x] `harness/decisions/0002-pnpm-monorepo-grown-on-demand.md`
+- [x] `harness/decisions/0003-ai-is-the-parents-teaching-assistant.md`
+- [x] `AGENTS.md`
+- [x] `CLAUDE.md`
+- [x] `.claude/settings.json`
 
 Implementation notes:
 - **Decision records.** Copy each ADR section from its research file: ADR-001 from `research/engine-choice-investigation.md` (ADR Section), ADR-002 from `research/repo-shape-investigation.md` (ADR Section), ADR-003 from `research/ai-tutor-setup-investigation.md` (ADR Section). Keep the Context, Decision, Consequences, Alternatives Considered, Review Trigger and References headings. Put a `**Status:** Accepted (Tim, 2026-12-19)` line and a `**Source:**` line naming the research file at the top of each.
@@ -327,13 +327,13 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 Moves the parent's example out of the learner's folder and adds the check that keeps agent commits out of it.
 
 **Deliverables:**
-- [ ] `examples/hello-world/` moved with `git mv`, history kept
-- [ ] `games/README.md`
-- [ ] `pnpm-workspace.yaml` covering `games/*` and `examples/*`, and a lockfile that matches
-- [ ] `scripts/check-ownership.mjs` and `scripts/check-ownership.test.mjs`
-- [ ] Root `test` script runs the script tests first
-- [ ] The `check` job runs the ownership check
-- [ ] `README.md` shows the new layout
+- [x] `examples/hello-world/` moved with `git mv`, history kept
+- [x] `games/README.md`
+- [x] `pnpm-workspace.yaml` covering `games/*` and `examples/*`, and a lockfile that matches
+- [x] `scripts/check-ownership.mjs` and `scripts/check-ownership.test.mjs`
+- [x] Root `test` script runs the script tests first
+- [x] The `check` job runs the ownership check
+- [x] `README.md` shows the new layout
 
 Implementation notes:
 - **The move.** `git mv games/hello-world examples/hello-world`. Add `"examples/*"` to `pnpm-workspace.yaml` and keep `"games/*"`. Run `pnpm install` so `pnpm-lock.yaml` lists the new path, and commit the lockfile.

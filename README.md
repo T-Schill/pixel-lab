@@ -24,14 +24,18 @@ Just getting started (December 2026). So far there is one starter game, `hello-w
 
 ```
 pixel-lab/
-  games/
+  games/                # the learner's games: she writes everything in here herself
+  examples/             # the parent's games, to read and learn from
     hello-world/        # our first game: move the square, catch the star
       src/main.ts       # starts the game
       src/scenes/       # scenes are screens or levels
       src/rules/        # game rules in plain TypeScript, with tests
       public/assets/    # pictures and sounds go here
-  .formwork/plans/      # how the lab is planned: research, decisions, the learning path
-  .github/workflows/    # CI: checks every push
+  scripts/              # the lab's own tools, such as the check that keeps AI out of games/
+  harness/decisions/    # the big choices, written down: what we picked and why
+  .formwork/plans/      # how the lab is planned: research and the learning path
+  .github/workflows/    # CI: checks every pull request
+  AGENTS.md             # the rules an AI agent follows when it works in this repo
 ```
 
 More folders (a shared `packages/kit`, a `templates/new-game`, `quests/`) get added when we actually need them, not before.
@@ -64,7 +68,7 @@ Then, every day:
 | `pnpm dev` | Runs the game and opens it in your browser. Save a file and the game reloads. |
 | `pnpm test` | Checks the game rules still work. |
 | `pnpm typecheck` | Asks TypeScript to look for mistakes. |
-| `pnpm build` | Makes the finished game in `games/hello-world/dist/`, ready to upload. |
+| `pnpm build` | Makes the finished game in `examples/hello-world/dist/`, ready to upload. |
 
 Stop `pnpm dev` with **Ctrl + C**.
 

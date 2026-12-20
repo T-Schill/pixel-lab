@@ -49,18 +49,10 @@ Stop `pnpm dev` with **Ctrl + C**.
 - Change `POINTS_PER_STAR` in `src/rules/score.ts`, then run `pnpm test`. Why does a test still pass?
 - Change the colours. They look like `0x4dd0e1`: red, green, blue in hexadecimal.
 
-## Putting it on GitHub (Tim, once)
+## How changes get in
 
-```sh
-git init -b main
-git add .
-git commit -m "Start pixel-lab"
-gh repo create pixel-lab --private --source . --push
-```
+`main` is protected, so nobody pushes to it directly.
 
-No `gh`? Create an empty private repo called `pixel-lab` on github.com, then:
-
-```sh
-git remote add origin git@github.com:T-Schill/pixel-lab.git
-git push -u origin main
-```
+1. Make a branch: `git switch -c my-change`
+2. Commit your work and push the branch: `git push -u origin my-change`
+3. Open a pull request. It can merge once the CI check is green.

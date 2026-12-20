@@ -23,9 +23,9 @@ How the lab's code is laid out, and how Tim and the learner work on it together 
 ## Options Considered
 
 ### Option A: pnpm workspace monorepo, grown on demand
-**Description:** One private repo, `game-lab`:
+**Description:** One repo, `pixel-lab` (first drafted as a private `game-lab`):
 ```
-game-lab/
+pixel-lab/
   plans/                # Formwork dossiers, initiatives (Tim)
   docs/decisions/       # ADRs
   games/<game-name>/    # one Vite+Phaser app per game (the learner's space)
@@ -58,6 +58,18 @@ Start with **one game and no kit**. Extract `packages/kit` only when the second 
 | **F2. Self-hosted Forgejo or Gitea at home** | Tim runs a small Forgejo instance (Docker on a home server or NAS, or a tiny VM). She gets her own account, branches and pull requests, reviewed by Tim. It mirrors to a private GitHub repo for CI and hosting. | The real PR workflow from day one, under family control. Uses Tim's infra skills. Adds one service to keep running. |
 | **F3. Her own GitHub account at 13** | Move her to GitHub proper when she turns 13. Tim invites her to the repo, with branch protection on `main` and Tim as required reviewer (CODEOWNERS). | The end state either way. |
 | ~~F4. Her laptop pushing as Tim~~ | Sharing Tim's credentials or token. | Ruled out: it puts a minor on an adult account, and she loses authorship. |
+| **F5. Deploy key and branch PRs** (added 2026-12-19) | Her laptop holds an SSH deploy key that can write to this one repo and nothing else. She commits under a handle with no GitHub account and pushes branches. Tim opens and merges the pull requests, since a deploy key can push but can't open a PR. | Real branches, PRs and CI from day one with no extra service. The key is repo-scoped and Tim can revoke it at any time. It is not F4: no account credentials are shared and her authorship is kept. Her laptop does push to github.com, see the trade-offs below. |
+
+## Repo home and visibility (added 2026-12-19)
+
+The repo is **public** at `T-Schill/pixel-lab`, on Tim's personal GitHub account, on GitHub Free.
+
+It started private. On a private repo both rulesets and GitHub Pages need a paid plan: creating a ruleset returned `403 Upgrade to GitHub Pro or make this repository public to enable this feature` (tried 2026-12-19). Tim chose public over paying for Pro on a hobby repo. What follows from that:
+
+- **`main` is protected by a ruleset** (`protect-main`): no deletion, no force-push, changes land by pull request once the `check` CI job passes. Required approvals are 0, because Tim can't approve his own PR. The repo admin role can bypass in an emergency. A deploy key is not a bypass actor, so her laptop can't write to `main`.
+- **GitHub Pages is available** for previews.
+- **Nothing personal goes in the repo.** The plans refer to "the learner" with no name or exact age, and her commits use a handle. Anything pushed is public for good, including her art.
+- **Strangers can open issues and pull requests.** Tim can limit interactions or turn issues off if that becomes a nuisance.
 
 ## Comparison Matrix
 
@@ -78,11 +90,14 @@ Start with **one game and no kit**. Extract `packages/kit` only when the second 
 none — no signal changed (greenfield).
 
 ## Recommendation
-**Chosen Option:** A (pnpm monorepo, grown on demand), with flow **F2 (home Forgejo mirrored to GitHub)** if Tim is happy to run a small service. Otherwise use **F1** until she's 13, then **F3**.
+**Chosen Option:** A (pnpm monorepo, grown on demand), with flow **F5 (deploy key and branch PRs)** until she's 13, then **F3**. Tim decided this on 2026-12-19. The original recommendation was F2, or F1 if Tim didn't want to run a service.
 
-**Reasoning:** One repo keeps plans, games and CI together and teaches real structure, while her daily surface stays a single folder. F2 gives her genuine pull requests and code review now, which is the core engineering habit the lab exists to teach, without any age-rule problems.
+**Reasoning:** One repo keeps plans, games and CI together and teaches real structure, while her daily surface stays a single folder. F5 gives her genuine branches, pull requests and CI now, which is the core engineering habit the lab exists to teach, without a home Forgejo to keep running (F2) or manual syncing (F1). With the repo public, GitHub enforces the rule that nothing reaches `main` except through a PR.
 
-**Trade-offs Accepted:** Tim owns the workspace config and, under F2, a home service.
+**Trade-offs Accepted:**
+- Tim owns the workspace config and the deploy key.
+- The repo is public, so it carries no personal details and everything she pushes is visible to anyone.
+- She has no github.com account, but her laptop pushes to GitHub through the key. Whether that sits inside GitHub's 13+ rule is a judgement call. F1 stays the fallback if Tim wants no ambiguity.
 
 ## ADR Section
 
@@ -95,25 +110,27 @@ none — no signal changed (greenfield).
 Tim and the learner (under 13) will build several small browser games together from two computers, using Formwork plans. GitHub requires users to be at least 13, so the learner can't have a github.com account yet. Options were a monorepo, a repo per game, or one app containing all games.
 
 #### Decision
-Use one private `game-lab` repository as a pnpm workspace. Each game is an independent Vite + Phaser app under `games/`. Shared code moves into `packages/kit` only once a second game needs it. Plans live in `plans/`, decisions in `docs/decisions/`. Until the learner is 13 her work reaches the repo through a family-controlled path (home Forgejo mirror, or Tim syncing her local branches), never through Tim's credentials.
+Use one public `pixel-lab` repository (`T-Schill/pixel-lab`) as a pnpm workspace. Each game is an independent Vite + Phaser app under `games/`. Shared code moves into `packages/kit` only once a second game needs it. Plans live in `plans/`, decisions in `docs/decisions/`. Until the learner is 13 her work reaches the repo through a repo-scoped deploy key on her laptop: she pushes branches, and Tim opens and merges the pull requests. It never goes through Tim's account credentials. A ruleset on `main` requires a pull request and passing CI. Because the repo is public, nothing personal is committed.
 
 #### Consequences
 ##### Positive
 - A single clone and CI. Plans sit next to code. Games stay independently shippable.
 - Extracting shared code becomes a planned lesson, not premature architecture.
 ##### Negative
-- Tim maintains workspace config (and possibly a Forgejo instance).
+- Tim maintains workspace config and the deploy key.
+- Tim opens every PR for her until she has her own account.
+- Everything pushed is public, including her art. Names, ages and photos stay out.
 ##### Neutral
-- Moving to GitHub-native PRs at 13 changes only the remote, not the layout.
+- Moving to her own GitHub account at 13 swaps the deploy key for a collaborator invite. The layout and the branch-and-PR habit stay the same.
 
 #### Alternatives Considered
-Repo per game (duplication), single app with scenes (coupled, can't ship one game), Turborepo or Nx (premature).
+Repo per game (duplication), single app with scenes (coupled, can't ship one game), Turborepo or Nx (premature). For the flow: a home Forgejo mirror (one more service to run) and Tim syncing her local branches (manual, kept as the fallback). For the repo home: staying private on GitHub Free (no rulesets or Pages) and paying for GitHub Pro (not worth it for a hobby repo).
 
 #### Review Trigger
-The learner turns 13. Or CI time exceeds about 5 minutes. Or more than ~5 games exist.
+The learner turns 13. Or CI time exceeds about 5 minutes. Or more than ~5 games exist. Or the family wants the repo private again, which would drop the ruleset and Pages unless the account moves to a paid plan.
 
 #### References
 - GitHub Terms of Service, age requirement: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
 
 ## Next Step
-**Next action:** Tim picks F1 or F2. Planning creates the repo skeleton.
+**Next action:** None for the flow: Tim picked F5. The repo exists at `T-Schill/pixel-lab` with the starter scaffold, green CI and the `main` ruleset. Planning covers the rest of the skeleton, including the deploy key and toolchain on her laptop.

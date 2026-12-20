@@ -81,6 +81,6 @@ Later modules (8–11, starting with debugging) stay a backlog her interests reo
 ## Next Step
 **Handed off:** `formwork-plan` routed this to `formwork-plan-initiative` on 2026-12-19. The plan is [`initiative.md`](./initiative.md). The open questions above are asked when the Milestone that needs them is planned.
 - [x] Tim reviews the three Investigations, especially the AI-role change (ADR-003). All three accepted 2026-12-19.
-- [ ] Optional: `formwork-review-plan` in a fresh context.
-- [x] Move this folder into the new repo's `.formwork/plans/draft/`. Done 2026-12-19: the repo is `T-Schill/pixel-lab` (first drafted as `game-lab`).
+- [x] Optional: `formwork-review-plan` in a fresh context. Done 2026-12-19 on the Initiative; its findings were applied on 2026-12-20.
+- [x] Move this folder into the new repo. Done 2026-12-19: the repo is `T-Schill/pixel-lab` (first drafted as `game-lab`). The folder then graduated from `.formwork/plans/draft/` to `.formwork/plans/active/` with the Initiative.
 - [x] Run `formwork-plan` on this folder. Done 2026-12-19.

@@ -3,7 +3,7 @@
 **Date:** 2026-12-18
 **Status:** Draft
 **Author(s):** Claude (for Tim)
-**Parent dossier:** `plans/draft/game-lab-foundation/dossier.md`
+**Parent dossier:** `.formwork/plans/draft/game-lab-foundation/dossier.md`
 **Feeds Initiative:** game-lab-foundation (TBD)
 
 ## Problem Statement & Constraints
@@ -26,8 +26,8 @@ How the lab's code is laid out, and how Tim and the learner work on it together 
 **Description:** One repo, `pixel-lab` (first drafted as a private `game-lab`):
 ```
 pixel-lab/
-  plans/                # Formwork dossiers, initiatives (Tim)
-  docs/decisions/       # ADRs
+  .formwork/plans/      # Formwork dossiers, initiatives (Tim)
+  harness/decisions/    # ADRs
   games/<game-name>/    # one Vite+Phaser app per game (the learner's space)
   packages/kit/         # shared helpers; created when game #2 needs something from game #1
   templates/new-game/   # copied by `pnpm new-game <name>`
@@ -110,7 +110,7 @@ none — no signal changed (greenfield).
 Tim and the learner (under 13) will build several small browser games together from two computers, using Formwork plans. GitHub requires users to be at least 13, so the learner can't have a github.com account yet. Options were a monorepo, a repo per game, or one app containing all games.
 
 #### Decision
-Use one public `pixel-lab` repository (`T-Schill/pixel-lab`) as a pnpm workspace. Each game is an independent Vite + Phaser app under `games/`. Shared code moves into `packages/kit` only once a second game needs it. Plans live in `plans/`, decisions in `docs/decisions/`. Until the learner is 13 her work reaches the repo through a repo-scoped deploy key on her laptop: she pushes branches, and Tim opens and merges the pull requests. It never goes through Tim's account credentials. A ruleset on `main` requires a pull request and passing CI. Because the repo is public, nothing personal is committed.
+Use one public `pixel-lab` repository (`T-Schill/pixel-lab`) as a pnpm workspace. Each game is an independent Vite + Phaser app under `games/`. Shared code moves into `packages/kit` only once a second game needs it. Plans live in `.formwork/plans/`, decisions in `harness/decisions/` (the Formwork defaults). Until the learner is 13 her work reaches the repo through a repo-scoped deploy key on her laptop: she pushes branches, and Tim opens and merges the pull requests. It never goes through Tim's account credentials. A ruleset on `main` requires a pull request and passing CI. Because the repo is public, nothing personal is committed.
 
 #### Consequences
 ##### Positive

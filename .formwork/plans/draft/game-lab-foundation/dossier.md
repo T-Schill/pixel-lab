@@ -82,5 +82,5 @@ Later modules (8–11, starting with debugging) stay a backlog her interests reo
 **Hands off to:** `formwork-plan` → expected to route to `formwork-plan-initiative`.
 - [ ] Tim reviews the three Investigations, especially the AI-role change (ADR-003).
 - [ ] Optional: `formwork-review-plan` in a fresh context.
-- [x] Move this folder into the new repo's `plans/draft/`. Done 2026-12-19: the repo is `T-Schill/pixel-lab` (first drafted as `game-lab`).
+- [x] Move this folder into the new repo's `.formwork/plans/draft/`. Done 2026-12-19: the repo is `T-Schill/pixel-lab` (first drafted as `game-lab`).
 - [ ] Run `formwork-plan` on this folder.

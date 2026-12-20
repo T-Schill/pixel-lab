@@ -14,7 +14,7 @@ It is a learning project first and a game project second. A few rules shape ever
 - **Her hand draws the art.** Code only tidies it and moves it around.
 - **Ship small.** A game a friend can play beats a perfect one nobody sees.
 
-AI does have a job here: the parent uses it to prepare lessons, hints and tooling. The reasoning is written up in [the plans](plans/draft/game-lab-foundation/dossier.md).
+AI does have a job here: the parent uses it to prepare lessons, hints and tooling. The reasoning is written up in [the plans](.formwork/plans/draft/game-lab-foundation/dossier.md).
 
 ## Where it's at
 
@@ -30,7 +30,7 @@ pixel-lab/
       src/scenes/       # scenes are screens or levels
       src/rules/        # game rules in plain TypeScript, with tests
       public/assets/    # pictures and sounds go here
-  plans/                # how the lab is planned: research, decisions, the learning path
+  .formwork/plans/      # how the lab is planned: research, decisions, the learning path
   .github/workflows/    # CI: checks every push
 ```
 
@@ -86,11 +86,11 @@ The learner pushes her branches, and the parent opens and merges the pull reques
 
 Bigger choices get written down before any code. If you're curious why something is the way it is, start here:
 
-- [The overview](plans/draft/game-lab-foundation/dossier.md): what we're building and the decisions so far.
-- [Why Phaser 4](plans/draft/game-lab-foundation/research/engine-choice-investigation.md), compared with KAPLAY, Excalibur and Godot.
-- [Why one repo, and how work gets into it](plans/draft/game-lab-foundation/research/repo-shape-investigation.md).
-- [Where AI fits, and where it doesn't](plans/draft/game-lab-foundation/research/ai-tutor-setup-investigation.md).
-- [The learning path](plans/draft/game-lab-foundation/research/learning-path-research.md) from Scratch to TypeScript.
+- [The overview](.formwork/plans/draft/game-lab-foundation/dossier.md): what we're building and the decisions so far.
+- [Why Phaser 4](.formwork/plans/draft/game-lab-foundation/research/engine-choice-investigation.md), compared with KAPLAY, Excalibur and Godot.
+- [Why one repo, and how work gets into it](.formwork/plans/draft/game-lab-foundation/research/repo-shape-investigation.md).
+- [Where AI fits, and where it doesn't](.formwork/plans/draft/game-lab-foundation/research/ai-tutor-setup-investigation.md).
+- [The learning path](.formwork/plans/draft/game-lab-foundation/research/learning-path-research.md) from Scratch to TypeScript.
 
 ## Using this yourself
 

@@ -67,7 +67,7 @@ Later modules (8–11, starting with debugging) stay a backlog her interests reo
 - **Data-driven stats and levels in JSON**, typed by TS interfaces. Introduced in module 5, not day one.
 - **Quest cards with 3-tier hints** in `quests/` replace the earlier `/hint` command idea, since she won't run Claude.
 - **Hosting:** GitHub Pages for previews by default (Cloudflare Pages is equivalent), itch.io (under Tim's account) for releases, deployed by CI with butler.
-- **Public repo, nothing personal in it.** The plans say "the learner" with no name or exact age, her commits use a handle, and anything pushed, including her art, is public for good.
+- **Public repo, nothing personal in it.** The plans say "the learner" with no name or exact age, her commits use a handle, and anything pushed, including her art, is public for good. *Relaxed 2026-12-20:* her first name on her own work is fine; her school, the home address and similar details stay out. See the Initiative's Grounding.
 - **Turborepo and Nx deferred.** pnpm workspaces are enough at this scale.
 - **Backend (e.g. Supabase) and monetization out of scope** for this Initiative.
 

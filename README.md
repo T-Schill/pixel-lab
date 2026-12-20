@@ -2,6 +2,24 @@
 
 A family game lab. We build small browser games with **TypeScript**, **Vite** and **Phaser 4**, and learn real engineering on the way.
 
+## What this is
+
+A parent and a young learner making games together, in the open. The learner is moving from Scratch to real code. The parent builds the tooling around her and teaches along the way.
+
+It is a learning project first and a game project second. A few rules shape everything in here:
+
+- **Her code is hers.** The learner writes her own game code, by hand. No AI writes it for her.
+- **Read before you write.** New ideas start with predicting what existing code does, then changing it, then making something new.
+- **Real habits from the start.** Branches, pull requests, tests and CI, scaled down to fit a small game.
+- **Her hand draws the art.** Code only tidies it and moves it around.
+- **Ship small.** A game a friend can play beats a perfect one nobody sees.
+
+AI does have a job here: the parent uses it to prepare lessons, hints and tooling. The reasoning is written up in [the plans](plans/draft/game-lab-foundation/dossier.md).
+
+## Where it's at
+
+Just getting started (December 2026). So far there is one starter game, `hello-world`, with tests and CI. The planning documents are drafts. Expect things to move around.
+
 ## What's in here
 
 ```
@@ -12,27 +30,34 @@ pixel-lab/
       src/scenes/       # scenes are screens or levels
       src/rules/        # game rules in plain TypeScript, with tests
       public/assets/    # pictures and sounds go here
-  plans/                # Formwork plans (research, decisions, initiatives)
+  plans/                # how the lab is planned: research, decisions, the learning path
   .github/workflows/    # CI: checks every push
 ```
 
 More folders (a shared `packages/kit`, a `templates/new-game`, `quests/`) get added when we actually need them, not before.
 
-## One-time setup
+## Run it yourself
 
-1. Install **Node.js 24 LTS** from <https://nodejs.org> (or `nvm install` in this folder, which reads `.nvmrc`).
-2. Turn on pnpm (it comes with Node):
+You need a computer with a terminal and [Git](https://git-scm.com). This takes about ten minutes the first time.
+
+1. Get the code:
+   ```sh
+   git clone https://github.com/T-Schill/pixel-lab.git
+   cd pixel-lab
+   ```
+2. Install **Node.js 24** from <https://nodejs.org> (or run `nvm install` in this folder, which reads `.nvmrc`).
+3. Turn on pnpm (it comes with Node 24):
    ```sh
    corepack enable
    ```
    If that doesn't work, use `npm install -g pnpm` instead.
-3. Install **VS Code** from <https://code.visualstudio.com>.
-4. In this folder, install the packages:
+4. Install **VS Code** from <https://code.visualstudio.com>, or use the editor you like.
+5. Install the packages:
    ```sh
    pnpm install
    ```
 
-## Every day
+Then, every day:
 
 | Command | What it does |
 |---|---|
@@ -49,18 +74,26 @@ Stop `pnpm dev` with **Ctrl + C**.
 - Change `POINTS_PER_STAR` in `src/rules/score.ts`, then run `pnpm test`. Why does a test still pass?
 - Change the colours. They look like `0x4dd0e1`: red, green, blue in hexadecimal.
 
-## Putting it on GitHub (Tim, once)
+## How we work
 
-```sh
-git init -b main
-git add .
-git commit -m "Start pixel-lab"
-gh repo create pixel-lab --private --source . --push
-```
+This is how the two of us make changes. `main` is protected, so nobody pushes to it directly, us included.
 
-No `gh`? Create an empty private repo called `pixel-lab` on github.com, then:
+1. We make a branch: `git switch -c my-change`
+2. We commit the work and push the branch: `git push -u origin my-change`
+3. A pull request gets opened. It can merge once the CI check is green.
 
-```sh
-git remote add origin git@github.com:T-Schill/pixel-lab.git
-git push -u origin main
-```
+The learner pushes her branches, and the parent opens and merges the pull requests.
+
+Bigger choices get written down before any code. If you're curious why something is the way it is, start here:
+
+- [The overview](plans/draft/game-lab-foundation/dossier.md): what we're building and the decisions so far.
+- [Why Phaser 4](plans/draft/game-lab-foundation/research/engine-choice-investigation.md), compared with KAPLAY, Excalibur and Godot.
+- [Why one repo, and how work gets into it](plans/draft/game-lab-foundation/research/repo-shape-investigation.md).
+- [Where AI fits, and where it doesn't](plans/draft/game-lab-foundation/research/ai-tutor-setup-investigation.md).
+- [The learning path](plans/draft/game-lab-foundation/research/learning-path-research.md) from Scratch to TypeScript.
+
+## Using this yourself
+
+Have a look around, and borrow the ideas for your own family or classroom. There's no licence on the code yet, so ask before reusing it directly.
+
+This is one learner's project, so we aren't looking for outside pull requests. If you spot a mistake or have a question, opening an issue is welcome.

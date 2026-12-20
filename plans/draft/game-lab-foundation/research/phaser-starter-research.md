@@ -31,7 +31,7 @@ Facts needed to stand up the first game app and its deploy path. This covers sca
 - Whether the official template's Vite config needs changes beyond `base` for itch.io. *Medium.*
 
 ## Open Questions
-- GitHub Pages vs Cloudflare Pages for previews: no meaningful difference at this scale. Pick whichever Tim already uses.
+- GitHub Pages vs Cloudflare Pages for previews: no meaningful difference at this scale. The default is GitHub Pages, which is available because the repo is public (2026-12-19). Tim can still pick Cloudflare.
 
 ## Sources
 - https://phaser.io/download/stable

@@ -6,7 +6,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter hello-world dev",
+    "dev": "node scripts/dev.mjs",
+    "new-game": "node scripts/new-game.mjs",
     "build": "pnpm -r build",
     "test": "node --test \"scripts/**/*.test.mjs\" && pnpm -r test",
     "typecheck": "pnpm -r typecheck"

@@ -23,6 +23,13 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/check-ownership.mjs "$BASE" "$HEAD"
+      - name: Probe game (the new-game template still works)
+        # Makes a game from the template, then proves the lockfile the script
+        # wrote is complete. The steps below check the probe with every other
+        # game. It lives only on this machine and is never committed.
+        run: |
+          pnpm new-game ci-probe
+          pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build

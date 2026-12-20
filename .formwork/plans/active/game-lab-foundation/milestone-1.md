@@ -415,11 +415,11 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 ### Phase LAB.1.2: New-game template
 
 **Deliverables:**
-- [ ] `templates/new-game/`, a copy of the `hello-world` game with its name left as a placeholder
-- [ ] `pnpm new-game <name>`, which creates `games/<name>/` and updates the lockfile
-- [ ] `pnpm dev <name>`, which runs one game from the repo root
-- [ ] The `check` job creates a probe game from the template on every run and checks it with the rest
-- [ ] `README.md` and `AGENTS.md` describe the command
+- [x] `templates/new-game/`, a copy of the `hello-world` game with its name left as a placeholder
+- [x] `pnpm new-game <name>`, which creates `games/<name>/` and updates the lockfile
+- [x] `pnpm dev <name>`, which runs one game from the repo root
+- [x] The `check` job creates a probe game from the template on every run and checks it with the rest
+- [x] `README.md` and `AGENTS.md` describe the command
 
 **Implementation Details:**
 - **`templates/new-game/`** is not in the workspace, so nothing installs or builds it in place; the probe game is what checks it. Files: `package.json`, `index.html`, `vite.config.ts`, `tsconfig.json`, `README.md`, `src/main.ts`, `src/scenes/GameScene.ts`, `src/rules/score.ts`, `src/rules/score.test.ts`, `public/assets/.gitkeep`. Copy all but the README from `examples/hello-world/` and keep the dependency versions identical to `examples/hello-world/package.json:12-19`, so a new game adds no new package to the lockfile. The scene is the same code as `HelloScene`, named `GameScene` because "hello" is the example's name. `README.md` is new, because `hello-world` has none. It is a few lines for the learner: this is your game, `__GAME_TITLE__`; run it with `pnpm dev` from this folder; screens live in `src/scenes/`, rules and their tests in `src/rules/`, pictures and sounds in `public/assets/`. It names nobody.
@@ -511,24 +511,24 @@ Phase LAB.1.2 complete
 ```
 
 **Success Criteria:**
-- [ ] `pnpm new-game <name>` creates a game that passes typecheck, test and build with no edit
-- [ ] After `new-game`, `pnpm install --frozen-lockfile` succeeds
-- [ ] A bad name or a name already in use is refused and nothing changes
-- [ ] The `check` job creates and checks a probe game from the template
-- [ ] No game is committed under `games/`
-- [ ] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
+- [x] `pnpm new-game <name>` creates a game that passes typecheck, test and build with no edit
+- [x] After `new-game`, `pnpm install --frozen-lockfile` succeeds
+- [x] A bad name or a name already in use is refused and nothing changes
+- [x] The `check` job creates and checks a probe game from the template
+- [x] No game is committed under `games/`
+- [x] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
 
 #### Task LAB.1.2.1: Template, new-game and dev commands
 
 The whole Phase is one Task: the template, the two scripts, their tests, the CI step and the docs change together.
 
 **Deliverables:**
-- [ ] `templates/new-game/` with the files listed in the Phase's Implementation Details
-- [ ] `scripts/new-game.mjs` and `scripts/new-game.test.mjs`
-- [ ] `scripts/dev.mjs` and `scripts/dev.test.mjs`
-- [ ] Root scripts `new-game` and `dev`
-- [ ] The probe step in `.github/workflows/ci.yml`
-- [ ] `README.md` and `AGENTS.md` updated
+- [x] `templates/new-game/` with the files listed in the Phase's Implementation Details
+- [x] `scripts/new-game.mjs` and `scripts/new-game.test.mjs`
+- [x] `scripts/dev.mjs` and `scripts/dev.test.mjs`
+- [x] Root scripts `new-game` and `dev`
+- [x] The probe step in `.github/workflows/ci.yml`
+- [x] `README.md` and `AGENTS.md` updated
 
 **Loop:** `generate-test-repair`
 

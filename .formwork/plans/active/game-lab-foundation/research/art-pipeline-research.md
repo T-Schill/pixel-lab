@@ -1,7 +1,7 @@
 # Research Supplement: From her tablet drawings to in-game sprites
 
-**Status:** Draft
-**Parent dossier:** `.formwork/plans/draft/game-lab-foundation/dossier.md`
+**Status:** Stable-enough-to-hand-off
+**Parent dossier:** `.formwork/plans/active/game-lab-foundation/dossier.md`
 **Related Investigation:** Standalone research
 **Author:** Claude (for Tim)
 **Date:** 2026-12-18

@@ -1,7 +1,7 @@
 # Research Supplement: The learning path — skills, modules, and where Tim guides
 
-**Status:** Draft
-**Parent dossier:** `.formwork/plans/draft/game-lab-foundation/dossier.md`
+**Status:** Stable-enough-to-hand-off
+**Parent dossier:** `.formwork/plans/active/game-lab-foundation/dossier.md`
 **Related Investigation:** `ai-tutor-setup-investigation.md` (AI is Tim's assistant; her loop is AI-free)
 **Author:** Claude (for Tim)
 **Date:** 2026-12-18

@@ -38,7 +38,7 @@ Without this work each new game and each lesson is improvised, the habits the la
 | When later Milestones are planned | Planning LAB.2 and LAB.3 each starts when Tim says she is far enough along, not the moment the previous Milestone closes | preference | Review default, not objected to | 2026-12-20 |
 | Whose games are whose | `games/` is the learner's. `examples/` is the parent's: `hello-world`, the Santa game, and the test games that prove the pipeline and the release | preference | Review default, not objected to | 2026-12-20 |
 | Kid-facing helper module | Deferred. ADR-001 names one; none is built until she hits real friction, because a helper written ahead of that is a guess | preference | Review default, not objected to | 2026-12-20 |
-| Preview hosting | GitHub Pages. Cloudflare Pages is the equivalent alternative | preference | Default, unanswered | 2026-12-19 |
+| Preview hosting | GitHub Pages, public at `https://t-schill.github.io/pixel-lab/`. Proved locally and by the CI build; no pull-request preview sites (see `milestone-1.md`, Grounding) | decided | Tim | 2026-12-20 |
 | How a change is proved | `pnpm typecheck`, `pnpm test`, `pnpm build` at the root (`package.json` scripts; the same three run in `.github/workflows/ci.yml:19-21`). On Tim's PC pnpm is reached through corepack (`corepack pnpm -r …`) until `corepack enable` is run | decided | Repo files; observed 2026-12-19 | 2026-12-19 |
 | Art style for game one (pixel art or painterly) | Not chosen. It is the learner's call. The pipeline takes it as a per-character setting, so it blocks nothing | open | Dossier | 2026-12-20 |
 | Animation tool | FlipaClip premium (PNG export) or Krita. Not chosen | open | Dossier | 2026-12-19 |

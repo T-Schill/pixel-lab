@@ -19,6 +19,8 @@ When it is complete:
 
 It comes first because everything later runs on it, and none of the Initiative's open questions block it. No Phase waits on the learner.
 
+Two differences from the Initiative, both settled with Tim on 2026-12-20. The Initiative estimated five or six Phases; this plan has four, because the written rules land with the check that enforces them, and the Claude commands land with the card format two of them write. Preview hosting was a default there and is decided here; the Initiative's Grounding row is updated in the same commit as this plan's review fixes.
+
 **Branch:** `milestone/lab-1`
 **Base:** `main`
 
@@ -28,7 +30,8 @@ It comes first because everything later runs on it, and none of the Initiative's
 - [ ] `main` is green: install with the frozen lockfile, then typecheck
 - [ ] Node 22 or newer and pnpm are available (`pnpm`, or `corepack pnpm` where the bare command is missing)
 - [ ] The GitHub toolchain is ready: `gh`, the `gh-stack` extension, and Stacks enabled on `T-Schill/pixel-lab`
-- [ ] The session commits as `formwork-bot` (agent sessions on Tim's PC do this through their environment)
+- [ ] The session commits and pushes as `formwork-bot` (agent sessions on Tim's PC do this through their environment)
+- [ ] The `formwork-bot` login is available to `gh`, for opening pull requests as the bot
 
 ## Starting State Verification
 
@@ -63,6 +66,7 @@ test_condition "install works with the frozen lockfile" pnpm_run install --froze
 test_condition "typecheck passes" pnpm_run typecheck
 test_condition "the GitHub toolchain is ready" node "$HOME/.formwork/scripts/gh-preconditions.mjs" --owner T-Schill --repo pixel-lab
 test_condition "commits will be authored by formwork-bot" bash -c 'git var GIT_AUTHOR_IDENT | grep -q formwork-bot'
+test_condition "the formwork-bot gh login is available" bash -c 'test -n "$(gh auth token --hostname github.com --user formwork-bot)"'
 
 if [ "$ERROR_COUNT" -eq 0 ]; then
     echo ""
@@ -74,7 +78,7 @@ else
 fi
 ```
 
-The last check fails in a terminal Tim opens himself, because his own commits are his. It is there for agent sessions.
+The commit-author check fails in a terminal Tim opens himself, because his own commits are his. It is there for agent sessions. The login check reads the bot's token only to see that one exists; its output is discarded.
 
 ## Architecture
 
@@ -130,7 +134,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 **Cross-phase coordination:**
 - `.github/workflows/ci.yml`, `package.json`, `README.md` and `AGENTS.md` are edited by more than one Phase. The Phases stack in order, and each Phase adds its own lines without rewriting an earlier Phase's.
 - LAB.1.3 reads the layout LAB.1.1 creates (`games/*` and `examples/*`), and its name-collision rule relies on LAB.1.2 (`new-game` refuses a name already used in either folder).
-- LAB.1.3 needs GitHub Pages turned on before this Milestone merges to `main`, or the first publish fails. The executor asks Tim in the session, then runs one command with the T-Schill login (see LAB.1.3).
+- LAB.1.3 needs GitHub Pages turned on before this Milestone merges to `main`, or the first publish fails. Whoever is talking to Tim asks him, then runs one command with the T-Schill login: the Phase's executor when it runs interactively, or the orchestrating session before LAB.1.3 starts when the Phases run unattended (see LAB.1.3).
 - Once `.claude/settings.json` is committed (LAB.1.1), Claude's edit and write tools are denied under `games/`. `games/README.md` is therefore created through the shell (write the file elsewhere, then move it in).
 - The Milestone verification script already exists at `verify/verify-milestone-lab-1.sh`, written with this plan. Phases do not edit it; a needed change is raised with Tim.
 
@@ -156,6 +160,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 | How a change is proved | `pnpm typecheck`, `pnpm test`, `pnpm build` at the root (`package.json:10-12`; the same three run in `.github/workflows/ci.yml:19-21`). Where a bare `pnpm` is missing, `corepack pnpm …` | decided | Repo files | 2026-12-20 |
 | When CI gives a result | On a pull request and on a push to `main` (`.github/workflows/ci.yml:3-6`). A pushed branch has no result until its pull request is opened | decided | Repo file | 2026-12-20 |
 | Who commits | Claude commits, pushes and opens pull requests as `formwork-bot`. Tim merges. Admin actions (Pages, rulesets, collaborators) need Tim's own account | decided | Tim | 2026-12-19 |
+| How an agent acts as `formwork-bot` | Commits and pushes: the session's environment sets the git author, committer and push credentials. `gh` commands that should come from the bot (opening a pull request, replying to a review) set `GH_TOKEN` for that one command from `gh auth token --hostname github.com --user formwork-bot`. The active `gh` account stays T-Schill. The token is never printed or stored | decided | Set up 2026-12-19; pull request 4 was opened this way | 2026-12-20 |
 | Steps on her laptop | Tim does them by hand. Claude never runs there, and no Phase waits on Claude verifying them | decided | Tim | 2026-12-19 |
 | What stays out of the repo | Her first name on her own work is fine. Her school, the home address and similar details stay out. Plans and lab documents say "the learner". No automated guard | decided | Tim | 2026-12-20 |
 | Whose folders are whose | `games/` is the learner's. `examples/` is the parent's | preference | Initiative Grounding | 2026-12-20 |
@@ -189,6 +194,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
   - `ADDS CHECKS-new-scripts-tested` — WHEN `pnpm test` runs at the repo root, the lab SHALL run the tests of its own scripts as well as every game's tests.
   - `ADDS CHECKS-new-ownership-fail` — IF a commit in the range under check is not a merge commit, changes a path under `games/` other than `games/README.md` or `games/hello-world/`, and either has `formwork-bot` as its author or carries an AI co-author line, THEN the `check` job SHALL fail and name the commit and the paths.
   - `ADDS CHECKS-new-ownership-pass` — WHEN no commit in the range under check meets that condition, the ownership check SHALL pass.
+  - Note for the spec: the `games/hello-world/` exemption exists for the one-time move in this Phase. The name can never be the learner's, because `new-game` refuses it. Once LAB.1 is on `main` the exemption does nothing, and LAB.2 planning may remove it with a `CHANGES` line.
 
 **Review Tool Updates:**
 - N/A — project does not use automated review tools
@@ -331,7 +337,7 @@ Moves the parent's example out of the learner's folder and adds the check that k
 
 Implementation notes:
 - **The move.** `git mv games/hello-world examples/hello-world`. Add `"examples/*"` to `pnpm-workspace.yaml` and keep `"games/*"`. Run `pnpm install` so `pnpm-lock.yaml` lists the new path, and commit the lockfile.
-- **`games/README.md`**, a few lines for the learner: this folder is hers, each game is its own folder, and how games get here is coming (LAB.1.2 fills in the command). Create it through the shell, not with an edit tool (see Cross-phase coordination).
+- **`games/README.md`**, a few lines for the learner, written once in its final form: this folder is hers, each game is its own folder, and a new game is made with `pnpm new-game <name>` from the top folder. The command itself arrives in LAB.1.2; both reach `main` in the same pull request, so the README is never ahead of the command there. Create it through the shell, not with an edit tool (see Cross-phase coordination). No later Phase edits it.
 - **`scripts/check-ownership.mjs`**, called as `node scripts/check-ownership.mjs <base> <head>`:
   - lists the non-merge commits in `base..head` with their author, message and changed paths (`git log --no-merges`);
   - calls a commit an *agent commit* when its author name or email contains `formwork-bot`, or its message has a `Co-authored-by:` line (any letter case) containing one of `anthropic`, `claude`, `copilot`, `openai`, `codex`, `gemini`;
@@ -339,7 +345,7 @@ Implementation notes:
   - prints each flagged commit (short hash, author, paths) and one sentence saying why this matters, then exits 1; otherwise prints one line and exits 0;
   - with a missing argument or a ref that does not resolve, prints usage and exits 2.
   Merge commits are skipped on purpose: a pull request merged by an agent account brings her commits in without writing her code. The committer is ignored for the same reason; only the author counts.
-- **`scripts/check-ownership.test.mjs`** uses `node:test`. Each test builds a throwaway git repository in a temp folder with commits by named authors, then runs the script against it. Cases: a human commit under `games/` passes; a `formwork-bot` commit under `games/` fails; a human-authored commit with an AI co-author line under `games/` fails; a `formwork-bot` commit that only touches `examples/` passes; a `formwork-bot` commit touching only `games/README.md` and `games/hello-world/` passes; a merge commit is skipped.
+- **`scripts/check-ownership.test.mjs`** uses `node:test`. Each test builds a throwaway git repository in a temp folder with commits by named authors, then runs the script against it. Every test commit sets `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in the child process's environment. Agent sessions here export those variables, so `git -c user.name=…` does not change the author, and a CI machine has no git identity at all. Cases: a human commit under `games/` passes; a `formwork-bot` commit under `games/` fails; a human-authored commit with an AI co-author line under `games/` fails; a `formwork-bot` commit that only touches `examples/` passes; a `formwork-bot` commit touching only `games/README.md` and `games/hello-world/` passes; a merge commit is skipped.
 - **Root `package.json`:** `"test": "node --test \"scripts/**/*.test.mjs\" && pnpm -r test"`.
 - **`ci.yml`:** set `fetch-depth: 0` on the checkout step, and add a step after install that runs the script with the pull request's base and head commits, or the before and after commits of a push to `main`:
   `BASE: ${{ github.event.pull_request.base.sha || github.event.before }}` and `HEAD: ${{ github.event.pull_request.head.sha || github.sha }}`.
@@ -378,7 +384,7 @@ pnpm_run() { if command -v pnpm > /dev/null 2>&1; then pnpm "$@"; else corepack 
 echo "=== Task Verification: LAB.1.1.2 ==="
 test_condition "hello-world is in examples/" test -f examples/hello-world/package.json
 test_condition "hello-world is gone from games/" test ! -e games/hello-world
-test_condition "games/README.md exists" test -f games/README.md
+test_condition "games/README.md exists and names the new-game command" grep -q "pnpm new-game" games/README.md
 test_condition "the workspace covers games/* and examples/*" bash -c 'grep -q "games/\*" pnpm-workspace.yaml && grep -q "examples/\*" pnpm-workspace.yaml'
 test_condition "install works with the frozen lockfile" pnpm_run install --frozen-lockfile
 test_condition "the ownership check has tests" test -f scripts/check-ownership.test.mjs
@@ -399,6 +405,7 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 - All task verification checks pass
 - The script's tests cover all six cases listed above
 - `git log --follow examples/hello-world/src/main.ts` still shows the file's history from before the move
+- After the Phase's commit, `node scripts/check-ownership.mjs origin/main HEAD` is run again and passes. The run inside verification happens before that commit exists, so only the second run covers the move itself
 
 ---
 
@@ -409,23 +416,23 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 - [ ] `pnpm new-game <name>`, which creates `games/<name>/` and updates the lockfile
 - [ ] `pnpm dev <name>`, which runs one game from the repo root
 - [ ] The `check` job creates a probe game from the template on every run and checks it with the rest
-- [ ] `README.md`, `games/README.md` and `AGENTS.md` describe the command
+- [ ] `README.md` and `AGENTS.md` describe the command
 
 **Implementation Details:**
-- **`templates/new-game/`** is not in the workspace, so nothing installs or builds it in place; the probe game is what checks it. Files: `package.json`, `index.html`, `vite.config.ts`, `tsconfig.json`, `README.md`, `src/main.ts`, `src/scenes/GameScene.ts`, `src/rules/score.ts`, `src/rules/score.test.ts`, `public/assets/.gitkeep`. Copy them from `examples/hello-world/` and keep the dependency versions identical to `examples/hello-world/package.json:12-19`, so a new game adds no new package to the lockfile. The scene is the same code as `HelloScene`, named `GameScene` because "hello" is the example's name.
+- **`templates/new-game/`** is not in the workspace, so nothing installs or builds it in place; the probe game is what checks it. Files: `package.json`, `index.html`, `vite.config.ts`, `tsconfig.json`, `README.md`, `src/main.ts`, `src/scenes/GameScene.ts`, `src/rules/score.ts`, `src/rules/score.test.ts`, `public/assets/.gitkeep`. Copy all but the README from `examples/hello-world/` and keep the dependency versions identical to `examples/hello-world/package.json:12-19`, so a new game adds no new package to the lockfile. The scene is the same code as `HelloScene`, named `GameScene` because "hello" is the example's name. `README.md` is new, because `hello-world` has none. It is a few lines for the learner: this is your game, `__GAME_TITLE__`; run it with `pnpm dev` from this folder; screens live in `src/scenes/`, rules and their tests in `src/rules/`, pictures and sounds in `public/assets/`. It names nobody.
 - **Placeholders:** `__GAME_NAME__` (the folder and package name) in `package.json`; `__GAME_TITLE__` (the name in title case, `my-first-game` becomes `My First Game`) in `index.html`, the scene's greeting text and the template `README.md`.
 - **`scripts/new-game.mjs`**, wired as root script `"new-game": "node scripts/new-game.mjs"`:
   - a valid name is 2 to 30 characters, lowercase letters, digits and hyphens, starting with a letter;
   - it refuses a name already used by a folder in `games/` or `examples/`;
   - on a refusal it creates nothing, changes nothing, says what was wrong in one plain sentence, shows an example of a good name, and exits 1;
   - otherwise it copies the template to `games/<name>/`, fills the placeholders, then runs `pnpm install --prefer-offline --no-frozen-lockfile` so the lockfile gains the new game (pnpm defaults to a frozen lockfile in CI, so the flag is needed there);
-  - it starts pnpm through `process.env.npm_execpath` when that is set and falls back to `pnpm`. On Tim's PC that variable points at a native `pnpm` executable, not a script, so run it directly;
+  - it starts pnpm through `process.env.npm_execpath` when that is set and falls back to `pnpm`. If that path ends in `.js`, `.cjs` or `.mjs`, run it with `process.execPath`; otherwise run it directly. On Tim's PC it is a native `pnpm` executable. What it is on CI's Linux machine was not observed, so handle both;
   - on success it prints the next steps for the learner: go into the folder, run `pnpm dev`, and commit two things together, the new folder and `pnpm-lock.yaml`.
   Export the name check and the copy-and-fill step as functions so they can be tested without installing.
-- **`scripts/dev.mjs`**, wired as root script `"dev": "node scripts/dev.mjs"` (replacing `package.json:9`): `pnpm dev <name>` starts that game's dev server with `pnpm --filter <name> dev`. With no name or an unknown one, it lists the games in `games/` and `examples/` and shows the command.
+- **`scripts/dev.mjs`**, wired as root script `"dev": "node scripts/dev.mjs"` (replacing `package.json:9`): `pnpm dev <name>` starts that game's dev server with `pnpm --filter <name> dev`, starting pnpm the same way `new-game.mjs` does. With no name or an unknown one, it lists the games in `games/` and `examples/` and shows the command.
 - **Tests** (`scripts/new-game.test.mjs`, `scripts/dev.test.mjs`, `node:test`): good and bad names; a copy into a temp folder has no placeholder left and has the right package name and title; a name already in use is refused; the list of games is read correctly from a temp layout.
 - **`ci.yml`:** after the ownership check and before typecheck, add `pnpm new-game ci-probe` followed by `pnpm install --frozen-lockfile`. The second command proves the lockfile the script wrote is complete. Typecheck, test and build then cover the probe game with everything else. The probe is never committed.
-- **Docs:** `README.md` run instructions use `pnpm dev hello-world`, add `pnpm new-game <name>`, and move "Things to try" to a game of your own. `games/README.md` gains the command. `AGENTS.md` gains a layout line for `templates/` and a rule: agents do not run `new-game` to commit a game.
+- **Docs:** `README.md` run instructions use `pnpm dev hello-world`, add `pnpm new-game <name>`, and move "Things to try" to a game of your own. `games/README.md` is not touched: LAB.1.1 already wrote the command into it. `AGENTS.md` gains a layout line for `templates/` and a rule: agents do not run `new-game` to commit a game.
 - The template is a copy. Games made before a template change do not get the change, and no sync is added (Initiative, Notes for Future Sessions).
 
 **Spec Updates:**
@@ -478,7 +485,7 @@ echo "=== Phase Verification: LAB.1.2 ==="
 test_condition "the template exists" bash -c 'test -f templates/new-game/package.json && test -f templates/new-game/src/main.ts && test -f templates/new-game/src/rules/score.test.ts'
 test_condition "the script tests pass" node --test "scripts/**/*.test.mjs"
 test_condition "a probe game is created, installs frozen, and passes typecheck, test and build" probe_new_game
-test_condition "the probe left nothing behind" bash -c 'test ! -e games/zz-verify-probe && test -z "$(git status --porcelain games/ pnpm-lock.yaml)"'
+test_condition "the probe left nothing behind" bash -c 'test ! -e games/zz-verify-probe && test -z "$(git status --porcelain games/zz-verify-probe pnpm-lock.yaml)"'
 test_condition "a bad name is refused" bash -c 'test -f scripts/new-game.mjs && ! node scripts/new-game.mjs "Bad Name"'
 test_condition "a name already in use is refused" bash -c 'test -f scripts/new-game.mjs && ! node scripts/new-game.mjs hello-world'
 test_condition "the check job creates a probe game" grep -q "new-game ci-probe" .github/workflows/ci.yml
@@ -518,7 +525,7 @@ The whole Phase is one Task: the template, the two scripts, their tests, the CI 
 - [ ] `scripts/dev.mjs` and `scripts/dev.test.mjs`
 - [ ] Root scripts `new-game` and `dev`
 - [ ] The probe step in `.github/workflows/ci.yml`
-- [ ] `README.md`, `games/README.md` and `AGENTS.md` updated
+- [ ] `README.md` and `AGENTS.md` updated
 
 **Loop:** `generate-test-repair`
 
@@ -572,7 +579,7 @@ test_condition "root scripts new-game and dev exist" node -e "const s=require('.
 test_condition "new-game and dev have tests" bash -c 'test -f scripts/new-game.test.mjs && test -f scripts/dev.test.mjs'
 test_condition "the script tests pass" node --test "scripts/**/*.test.mjs"
 test_condition "a probe game is created with its name filled in and passes every check" probe_new_game
-test_condition "the probe left nothing behind" bash -c 'test ! -e games/zz-verify-probe && test -z "$(git status --porcelain games/ pnpm-lock.yaml)"'
+test_condition "the probe left nothing behind" bash -c 'test ! -e games/zz-verify-probe && test -z "$(git status --porcelain games/zz-verify-probe pnpm-lock.yaml)"'
 test_condition "no name is refused" bash -c 'test -f scripts/new-game.mjs && ! node scripts/new-game.mjs'
 test_condition "a bad name is refused" bash -c 'test -f scripts/new-game.mjs && ! node scripts/new-game.mjs "Bad Name"'
 test_condition "a name already in use is refused" bash -c 'test -f scripts/new-game.mjs && ! node scripts/new-game.mjs hello-world'
@@ -614,7 +621,7 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 - **`ci.yml`:** after build, run `node scripts/build-site.mjs`, then upload `site/` as a run artifact with `actions/upload-artifact` (7 days' retention). The site then includes the CI probe game, which is fine for an artifact.
 - **`.github/workflows/preview.yml`:** triggers `push` to `main` and `workflow_dispatch`. A build job installs with the frozen lockfile, runs `pnpm site`, and uploads `site/` with `actions/upload-pages-artifact`. A deploy job needs the build job, runs only when `github.ref == 'refs/heads/main'`, uses the `github-pages` environment, has `pages: write` and `id-token: write`, and calls `actions/deploy-pages`. A `concurrency` group keeps one publish at a time. The permissions and environment name are from GitHub's docs ("Using custom workflows with GitHub Pages": https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). It does not create a probe game.
 - **Action versions.** Do not guess. For each action added (`actions/upload-artifact`, `actions/configure-pages` if used, `actions/upload-pages-artifact`, `actions/deploy-pages`), read the latest release tag (`gh api repos/actions/<name>/releases/latest --jq .tag_name`) and use its major version. The existing steps show the style (`.github/workflows/ci.yml:12-14`).
-- **Turning Pages on.** Stop and ask Tim in the session first. On his yes, run with the active T-Schill login and no `GH_TOKEN` override: `gh api -X POST repos/T-Schill/pixel-lab/pages -f build_type=workflow`. The endpoint takes `build_type` of `legacy` or `workflow` and needs a repository admin (GitHub REST docs, "Create a GitHub Pages site": https://docs.github.com/en/rest/pages/pages). Confirm with `gh api repos/T-Schill/pixel-lab/pages --jq .build_type`. If Tim says no, stop the Phase and report; do not work around it.
+- **Turning Pages on.** This step needs Tim in the conversation. When the Phases run unattended (`formwork-implement-milestone`), the session Tim is talking to asks him and runs the command before LAB.1.3 starts; the Phase's executor then finds Pages already on and only confirms it. An executor that cannot ask stops and reports. Otherwise: stop and ask Tim in the session first. On his yes, run with the active T-Schill login and no `GH_TOKEN` override: `gh api -X POST repos/T-Schill/pixel-lab/pages -f build_type=workflow`. The endpoint takes `build_type` of `legacy` or `workflow` and needs a repository admin (GitHub REST docs, "Create a GitHub Pages site": https://docs.github.com/en/rest/pages/pages). Confirm with `gh api repos/T-Schill/pixel-lab/pages --jq .build_type`. If Tim says no, stop the Phase and report; do not work around it.
 - **Local proof.** Run `pnpm site`, then `pnpm site:serve`, and open `http://localhost:4173/` in a browser. The index lists every game, each link opens, and each game shows its first scene and answers the arrow keys. Write what was seen in the pull request body. If the session has no browser, say so there, and Tim looks himself.
 - **Docs:** `README.md` gains the preview address (`https://t-schill.github.io/pixel-lab/`) and the two commands. `AGENTS.md` gains the two commands under how to verify, and the fact that the live site updates only from `main`.
 
@@ -627,6 +634,7 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
   - `ADDS PREVIEW-new-serve` — WHEN `pnpm site:serve` runs, the lab SHALL serve `site/` on localhost and SHALL NOT serve any file outside it.
   - `ADDS PREVIEW-new-publish` — WHEN a commit lands on `main`, the preview workflow SHALL publish `site/` to GitHub Pages.
   - `ADDS PREVIEW-new-main-only` — The preview workflow SHALL NOT publish from a pull request or from any branch other than `main`.
+  - Note for the spec: `PREVIEW-new-publish` is not observed inside this Milestone, so its Verified-by row is `judgment` (the look at the live site after the merge). If that look shows different behaviour, the follow-up fix corrects the spec line as well as the workflow.
 - `harness/specs/lab/checks.md`:
   - `ADDS CHECKS-new-site-builds` — WHEN the `check` job runs, it SHALL assemble the preview site and fail if a game is missing from it.
 
@@ -720,7 +728,7 @@ The whole Phase is one Task.
 2. `build-site.mjs` assembles — starts with that `dist/` and no `site/` (or an old one, which it empties); ends with `site/index.html` and `site/hello-world/`.
 3. `pnpm site:serve` — starts with `site/` present; serves it on port 4173.
 4. The executor opens `http://localhost:4173/` — the server is running; the index lists `hello-world` under examples and says there are no games yet.
-5. The executor asks Tim to approve turning Pages on — Pages is off (the API returns 404); nothing has been changed on GitHub.
+5. The executor asks Tim to approve turning Pages on, or finds it already on because the orchestrating session asked before this Phase started — Pages is off (the API returns 404) or reports `workflow`; nothing else has been changed on GitHub.
 6. `gh api -X POST repos/T-Schill/pixel-lab/pages -f build_type=workflow` — starts with Tim's yes and the T-Schill login active; ends with the API reporting `build_type` `workflow`. No site is published yet, because `preview.yml` is not on `main`.
 7. After this Milestone merges to `main` (outside this Task) — `preview.yml` runs on that push and publishes for the first time.
 
@@ -877,8 +885,8 @@ Implementation notes:
 - **`harness/guides/quest-cards.md`**, for the parent and for agents: the format above with one complete example; the three hint tiers and what each is for (`research/learning-path-research.md`, Supporting practices); one concept per card; "done when" items she can tick herself; the predict-first question comes before any change; the card speaks to her as "you" and names nobody; how to run the check.
 - **`quests/README.md`**, for the learner, short: what a quest is, tick the boxes as you go, answer the predict question first, try for ten to fifteen minutes and use the debugging steps before opening Hint 1, open hints one at a time.
 - **The first card** is module 1 ("Runs a game from the terminal, changes a value, commits it"). Goal: your own game runs, and you changed how it plays. Done-when items: made a game with `pnpm new-game`, ran it with `pnpm dev`, changed `speed` in `src/scenes/GameScene.ts` and saw the difference, made a branch, committed the game folder together with `pnpm-lock.yaml`, pushed the branch. Predict first: what will happen to the square if `speed` is doubled? Hints follow the three tiers. Stretch: change `POINTS_PER_STAR` in `src/rules/score.ts`, run `pnpm test`, and explain why a test still passes.
-- **`scripts/check-quests.mjs`**, called as `node scripts/check-quests.mjs [folder]` with `quests` as the default folder: checks every `.md` file below the folder except files named `README.md`, against the six format rules and the path rule (`module-<N>/<slug>.md`, slug in lowercase letters, digits and hyphens). Prints one line per problem, giving the file and the rule in plain words, and exits 1 if there is any; otherwise prints how many cards passed and exits 0. A folder with no cards passes.
-- **`scripts/check-quests.test.mjs`** (`node:test`), with cards written to a temp folder: a good card passes; each broken rule fails with the rule named (no title, no goal, no done-when item, no predict line, two hints, hints out of order, a code block inside a hint, a file outside a `module-<N>` folder); a `README.md` is skipped; a card without `## Stretch` passes.
+- **`scripts/check-quests.mjs`**, called as `node scripts/check-quests.mjs [folder]` with `quests` as the default folder: checks every `.md` file below the folder except files named `README.md`, against the six format rules and the path rule (`module-<N>/<slug>.md`, slug in lowercase letters, digits and hyphens). Prints one line per problem, giving the file and the rule in plain words, and exits 1 if there is any; otherwise prints how many cards passed and exits 0. A folder with no cards passes. Files with Windows line endings (CRLF) are read the same as files with Unix ones; git on Tim's PC checks text files out with CRLF.
+- **`scripts/check-quests.test.mjs`** (`node:test`), with cards written to a temp folder: a good card passes; each broken rule fails with the rule named (no title, no goal, no done-when item, no predict line, two hints, hints out of order, a code block inside a hint, a file outside a `module-<N>` folder); a `README.md` is skipped; a card without `## Stretch` passes; a good card saved with CRLF line endings passes.
 - **Root `package.json`:** `"check-quests": "node scripts/check-quests.mjs"`.
 - **`ci.yml`:** add a step that runs `node scripts/check-quests.mjs`.
 - **`README.md`:** the folder tree gains `quests/`, `templates/`, `scripts/` and `harness/`; a line links to the first card (`quests/module-1/start-your-first-game.md`); "Where it's at" says what LAB.1 built; the line saying more folders come later is brought up to date.
@@ -1005,7 +1013,7 @@ done
 test_condition "quest-draft follows the guide and runs the check" bash -c 'grep -q "harness/guides/quest-cards.md" .claude/skills/quest-draft/SKILL.md && grep -q "check-quests.mjs" .claude/skills/quest-draft/SKILL.md'
 test_condition "hint-tiers follows the guide" grep -q "harness/guides/quest-cards.md" .claude/skills/hint-tiers/SKILL.md
 test_condition "AGENTS.md mentions the quest check" grep -q "check-quests" AGENTS.md
-test_condition "the skills are tracked and the personal settings file is not" bash -c 'git ls-files --error-unmatch .claude/skills/quest-draft/SKILL.md && ! git ls-files --error-unmatch .claude/settings.local.json'
+test_condition "the skills are not ignored by git, and the personal settings file is not tracked" bash -c '! git check-ignore -q .claude/skills/quest-draft/SKILL.md && ! git ls-files --error-unmatch .claude/settings.local.json'
 
 if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "\n$ERROR_COUNT check(s) failed."; exit 1; fi
 ```
@@ -1137,7 +1145,11 @@ test_condition "the four commands exist and point at AGENTS.md" bash -c 'for s i
 
 echo ""
 echo "Specs"
-test_condition "the three lab specs exist" bash -c 'test -f harness/specs/lab/new-game.md && test -f harness/specs/lab/checks.md && test -f harness/specs/lab/preview.md'
+if [ "$PRE_MOVE" -eq 1 ] && [ ! -e harness/specs/lab ]; then
+    pending "the three lab specs exist (close-out creates them from the Spec Updates lines)"
+else
+    test_condition "the three lab specs exist" bash -c 'test -f harness/specs/lab/new-game.md && test -f harness/specs/lab/checks.md && test -f harness/specs/lab/preview.md'
+fi
 
 echo ""
 echo "Close-out: verify-asserts-moved"
@@ -1157,7 +1169,7 @@ else
 fi
 ```
 
-The specs check passes only after close-out has turned the Spec Updates lines into files, so it fails until then by design.
+Close-out runs this script twice. The first run comes before the spec files exist, so with `--pre-move` the specs check reports PENDING while `harness/specs/lab/` is absent. Close-out then creates the specs from the Spec Updates lines, and the second run tests them for real.
 
 ## Files to Create/Modify
 
@@ -1170,7 +1182,7 @@ The specs check passes only after close-out has turned the Spec Updates lines in
 | `CLAUDE.md` | Create | LAB.1.1 | Imports `AGENTS.md` |
 | `.claude/settings.json` | Create | LAB.1.1 | Deny Claude's edits under `games/` |
 | `examples/hello-world/` | Move | LAB.1.1 | From `games/hello-world/` |
-| `games/README.md` | Create | LAB.1.1 | The learner's folder signpost; LAB.1.2 adds the command |
+| `games/README.md` | Create | LAB.1.1 | The learner's folder signpost, written once in its final form |
 | `pnpm-workspace.yaml` | Modify | LAB.1.1 | Add `examples/*` |
 | `pnpm-lock.yaml` | Modify | LAB.1.1 | Follows the move |
 | `package.json` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Root scripts: `test`, `new-game`, `dev`, `site`, `site:serve`, `check-quests` |
@@ -1211,8 +1223,8 @@ The specs check passes only after close-out has turned the Spec Updates lines in
 
 **In-PR bookkeeping (staged in the integration PR before merge):**
 - [ ] All Phases complete and committed
-- [ ] The plan was reviewed with formwork-review-plan before Phase 1, or the review was explicitly declined
-- [ ] `.formwork/plans/active/game-lab-foundation/verify/verify-milestone-lab-1.sh --pre-move` passes with zero failures (the moved-state check stays PENDING until the Initiative's folder moves)
+- [x] The plan was reviewed with formwork-review-plan before Phase 1, or the review was explicitly declined (reviewed in a fresh context on 2026-12-20; its eleven findings were applied the same day, before any Phase started)
+- [ ] `.formwork/plans/active/game-lab-foundation/verify/verify-milestone-lab-1.sh --pre-move` passes with zero failures, and on the run after the specs are created the specs check is a PASS, not PENDING (the moved-state check stays PENDING until the Initiative's folder moves)
 - [ ] All spec files listed across Phase Spec Updates sections are updated: `harness/specs/lab/new-game.md`, `checks.md` and `preview.md` exist
 - [ ] All deltas authored in Phase Spec Updates sections are merged — no unexecuted deltas remain
 - [ ] Review tool configs: not applicable
@@ -1251,7 +1263,8 @@ At the start of each session working on this Milestone:
 Rules particular to this repo:
 
 - Read the Milestone Constraints and Grounding sections before the first edit.
-- Commits, pushes and pull requests are made as `formwork-bot`. Do not switch the active `gh` account. Admin calls need Tim: ask in the session first.
+- Commits, pushes and pull requests are made as `formwork-bot`. The Grounding table says how: the session's environment covers git, and a `gh` command made as the bot sets `GH_TOKEN` for that one command. Do not switch the active `gh` account, and never print or store a token. Admin calls need Tim: ask in the session first.
+- After each Phase's commit, run `node scripts/check-ownership.mjs origin/main HEAD` again. The run inside Phase verification happens before that commit exists.
 - After LAB.1.1, change nothing under `games/`. Never commit a game there.
 - Use `corepack pnpm …` where a bare `pnpm` is missing.
 - The learner is "the learner" in everything you write. Her school, an address, contact details and photos never go in this repo.

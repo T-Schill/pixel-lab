@@ -112,7 +112,11 @@ test_condition "the four commands exist and point at AGENTS.md" bash -c 'for s i
 
 echo ""
 echo "Specs"
-test_condition "the three lab specs exist" bash -c 'test -f harness/specs/lab/new-game.md && test -f harness/specs/lab/checks.md && test -f harness/specs/lab/preview.md'
+if [ "$PRE_MOVE" -eq 1 ] && [ ! -e harness/specs/lab ]; then
+    pending "the three lab specs exist (close-out creates them from the Spec Updates lines)"
+else
+    test_condition "the three lab specs exist" bash -c 'test -f harness/specs/lab/new-game.md && test -f harness/specs/lab/checks.md && test -f harness/specs/lab/preview.md'
+fi
 
 echo ""
 echo "Close-out: verify-asserts-moved"

@@ -38,19 +38,22 @@ More folders (a shared `packages/kit`, a `templates/new-game`, `quests/`) get ad
 
 ## Run it yourself
 
-You need a computer with a terminal. This takes about ten minutes the first time.
+You need a computer with a terminal and [Git](https://git-scm.com). This takes about ten minutes the first time.
 
-1. Install **Node.js 24** from <https://nodejs.org> (or `nvm install` in this folder, which reads `.nvmrc`).
-2. Turn on pnpm (it comes with Node 24):
+1. Get the code:
+   ```sh
+   git clone https://github.com/T-Schill/pixel-lab.git
+   cd pixel-lab
+   ```
+2. Install **Node.js 24** from <https://nodejs.org> (or run `nvm install` in this folder, which reads `.nvmrc`).
+3. Turn on pnpm (it comes with Node 24):
    ```sh
    corepack enable
    ```
    If that doesn't work, use `npm install -g pnpm` instead.
-3. Install **VS Code** from <https://code.visualstudio.com>, or use the editor you like.
-4. Get the code and install the packages:
+4. Install **VS Code** from <https://code.visualstudio.com>, or use the editor you like.
+5. Install the packages:
    ```sh
-   git clone https://github.com/T-Schill/pixel-lab.git
-   cd pixel-lab
    pnpm install
    ```
 
@@ -73,11 +76,13 @@ Stop `pnpm dev` with **Ctrl + C**.
 
 ## How we work
 
-`main` is protected, so nobody pushes to it directly.
+This is how the two of us make changes. `main` is protected, so nobody pushes to it directly, us included.
 
-1. Make a branch: `git switch -c my-change`
-2. Commit your work and push the branch: `git push -u origin my-change`
-3. Open a pull request. It can merge once the CI check is green.
+1. We make a branch: `git switch -c my-change`
+2. We commit the work and push the branch: `git push -u origin my-change`
+3. A pull request gets opened. It can merge once the CI check is green.
+
+The learner pushes her branches, and the parent opens and merges the pull requests.
 
 Bigger choices get written down before any code. If you're curious why something is the way it is, start here:
 

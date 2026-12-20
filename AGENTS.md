@@ -35,7 +35,9 @@ Everything pushed here is public for good.
 | `examples/` | The parent's | Example games she reads and learns from. `examples/hello-world/` is the first. |
 | `templates/` | The parent's | `templates/new-game/` is the starter game that `pnpm new-game <name>` copies into `games/<name>/`. It is not a workspace package, so nothing installs or builds it in place. |
 | `scripts/` | The parent's | The lab's own tools. Plain Node (`.mjs`, standard library only), with `*.test.mjs` tests beside them. |
-| `harness/` | The parent's | `harness/decisions/` holds the accepted decision records (ADRs). |
+| `quests/` | The parent's | Quest cards the learner reads, one small mission each, at `quests/module-<N>/<slug>.md`. `quests/README.md` tells her how a quest works. An agent drafts a card only when the parent asks, and follows `harness/guides/quest-cards.md`. |
+| `harness/` | The parent's | `harness/decisions/` holds the accepted decision records (ADRs). `harness/guides/` holds how-to guides: `quest-cards.md` is the card format and the writing rules. |
+| `.claude/skills/` | The parent's | The parent's Claude commands, one folder each (see Commands for the parent). |
 | `.formwork/plans/` | The parent's | Research, the Initiative and the Milestone plans. Read the active plan before starting planned work. |
 
 `games/*` and `examples/*` are pnpm workspace packages. Each game is its own Vite app. `pnpm dev <name>` at the repo root runs one of them, and `pnpm dev` on its own lists them.
@@ -80,6 +82,32 @@ pnpm site:serve    # serves site/ at http://localhost:4173/ (--port <n> for anot
 The `check` job assembles the site after the build (`node scripts/build-site.mjs`) and attaches it to the run as the `site` artifact, kept for 7 days. That copy also holds the probe game.
 
 The live site is <https://t-schill.github.io/pixel-lab/>. It updates only from `main`: `.github/workflows/preview.yml` publishes on every push to `main`. A branch or a pull request never publishes, and there are no pull-request preview sites. Do not start that workflow yourself.
+
+### Quest cards
+
+When you write or change a card under `quests/`, run the quest check:
+
+```sh
+pnpm check-quests                        # checks every card under quests/
+node scripts/check-quests.mjs <folder>   # checks cards somewhere else, such as a draft in a temp folder
+```
+
+It fails and names the card and the rule when a card does not follow the format in `harness/guides/quest-cards.md`, or when a hint holds a fenced code block. Files named `README.md` are not cards and are skipped. The `check` job runs it last (`node scripts/check-quests.mjs`).
+
+The check tests a card's shape only. Whether a card is kind, clear and free of answers is for the writer and the parent to judge.
+
+## Commands for the parent
+
+Four Claude commands help the parent prepare lessons. Each is a project skill in `.claude/skills/<name>/SKILL.md`, and each follows the teaching rules above. None of them writes or changes anything under `games/`.
+
+| Command | What it does |
+|---|---|
+| `/quest-draft <module> <topic>` | Drafts one quest card in `quests/module-<N>/`, runs the quest check, and shows the card. It writes the card file only. |
+| `/hint-tiers <where she is stuck>` | Writes three hints in words (a question, where to look, a near-solution) as text for the parent. It writes no file unless the parent asks for the hints to go on a card. |
+| `/review-her-branch <branch>` | Reads what the learner changed under `games/` on a branch and writes notes for the parent: what she did, questions to ask her, and one improvement. It changes no file and writes no corrected code. |
+| `/explain-for-kids <concept>` | Explains one concept for the parent to pass on, with a comparison to the Scratch idea she knows and a question to check it landed. |
+
+The learner never runs these. They are for the parent's sessions on his own computer.
 
 ## How changes land
 

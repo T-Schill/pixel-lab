@@ -18,7 +18,16 @@ AI does have a job here: the parent uses it to prepare lessons, hints and toolin
 
 ## Where it's at
 
-Just getting started (December 2026). So far there is one starter game, `hello-world`, with tests and CI. The plan is written: three milestones that take the lab from this skeleton to a first released game. Nothing beyond the starter is built yet, so expect things to move around.
+The lab's skeleton is built (December 2026). The plan has three milestones that take the lab to a first released game, and the skeleton is the first of them. So far there is:
+
+- one example game, `hello-world`, to read and learn from;
+- `pnpm new-game`, which makes a new game that already works;
+- a preview site that publishes every game, so a game can be played from a link;
+- quest cards, the small missions the learner works through, starting with [Start your first game](quests/module-1/start-your-first-game.md);
+- checks on every pull request: the tests, the builds, the quest-card format, and the rule that no AI commit touches the learner's games;
+- written rules for the AI that helps the parent, and four commands he uses to prepare lessons.
+
+The learner's own games come next. Expect things to move around as we learn what works.
 
 ## What's in here
 
@@ -31,15 +40,23 @@ pixel-lab/
       src/scenes/       # scenes are screens or levels
       src/rules/        # game rules in plain TypeScript, with tests
       public/assets/    # pictures and sounds go here
+  quests/               # quest cards: small missions for the learner, one card each
+    README.md           # how a quest works
+    module-1/           # the cards for module 1, the toolbelt
   templates/new-game/   # the starter game that `pnpm new-game` copies
   scripts/              # the lab's own tools, such as the check that keeps AI out of games/
-  harness/decisions/    # the big choices, written down: what we picked and why
+  harness/
+    decisions/          # the big choices, written down: what we picked and why
+    guides/             # how-to guides, such as how to write a quest card
   .formwork/plans/      # how the lab is planned: research and the learning path
   .github/workflows/    # CI: checks every pull request, and publishes the preview site
+  .claude/skills/       # the parent's commands for preparing lessons with Claude
   AGENTS.md             # the rules an AI agent follows when it works in this repo
 ```
 
-More folders (a shared `packages/kit`, `quests/`) get added when we actually need them, not before.
+The first quest card is [Start your first game](quests/module-1/start-your-first-game.md), and [`quests/README.md`](quests/README.md) says how a quest works.
+
+More folders (such as a shared `packages/kit`) get added when we actually need them, not before.
 
 ## Run it yourself
 
@@ -74,6 +91,7 @@ Then, every day:
 | `pnpm build` | Makes every finished game, each in its own `dist/` folder, ready to upload. |
 | `pnpm site` | Builds every game and puts them all in one folder, `site/`, with a front page that links to each. |
 | `pnpm site:serve` | Shows that folder at <http://localhost:4173/>, so you can see the preview site before it is published. |
+| `pnpm check-quests` | Checks that every quest card in `quests/` follows the card format. |
 
 Stop `pnpm dev` and `pnpm site:serve` with **Ctrl + C**.
 

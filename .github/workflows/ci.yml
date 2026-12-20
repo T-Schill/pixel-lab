@@ -44,3 +44,7 @@ jobs:
           path: site/
           retention-days: 7
           if-no-files-found: error
+      - name: Quest cards (every card follows the format)
+        # Fails and names the card and the rule when a card under quests/ breaks
+        # the format in harness/guides/quest-cards.md, or has code in a hint.
+        run: node scripts/check-quests.mjs

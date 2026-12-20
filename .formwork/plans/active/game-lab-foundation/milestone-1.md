@@ -800,11 +800,11 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 ### Phase LAB.1.4: Quest cards and Claude commands
 
 **Deliverables:**
-- [ ] `quests/` with a README for the learner and her first card
-- [ ] `harness/guides/quest-cards.md`, the format and the writing rules
-- [ ] `scripts/check-quests.mjs` with tests, run by the `check` job
-- [ ] Four Claude commands as project skills: `quest-draft`, `hint-tiers`, `review-her-branch`, `explain-for-kids`
-- [ ] `README.md` and `AGENTS.md` describe them
+- [x] `quests/` with a README for the learner and her first card
+- [x] `harness/guides/quest-cards.md`, the format and the writing rules
+- [x] `scripts/check-quests.mjs` with tests, run by the `check` job
+- [x] Four Claude commands as project skills: `quest-draft`, `hint-tiers`, `review-her-branch`, `explain-for-kids`
+- [x] `README.md` and `AGENTS.md` describe them
 
 **Implementation Details:**
 - This Phase has two Tasks. LAB.1.4.2 depends on LAB.1.4.1, because two commands write cards in the format the first Task fixes.
@@ -867,23 +867,23 @@ Phase LAB.1.4 complete
 ```
 
 **Success Criteria:**
-- [ ] The first card exists and passes the format check
-- [ ] A card that breaks the format, or puts code in a hint, fails the check by file and rule (proved by the script's tests)
-- [ ] The `check` job runs the format check
-- [ ] The four commands exist and point at `AGENTS.md` for the teaching rules
-- [ ] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
+- [x] The first card exists and passes the format check
+- [x] A card that breaks the format, or puts code in a hint, fails the check by file and rule (proved by the script's tests)
+- [x] The `check` job runs the format check
+- [x] The four commands exist and point at `AGENTS.md` for the teaching rules
+- [x] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
 
 #### Task LAB.1.4.1: Card format, format check and the first card
 
 Fixes what a quest card looks like, checks it in CI, and gives the learner her first quest.
 
 **Deliverables:**
-- [ ] `harness/guides/quest-cards.md`
-- [ ] `quests/README.md`
-- [ ] `quests/module-1/start-your-first-game.md`
-- [ ] `scripts/check-quests.mjs` and `scripts/check-quests.test.mjs`
-- [ ] Root script `check-quests`; a step in the `check` job
-- [ ] `README.md` shows `quests/`, links to the first card, and says where things stand
+- [x] `harness/guides/quest-cards.md`
+- [x] `quests/README.md`
+- [x] `quests/module-1/start-your-first-game.md`
+- [x] `scripts/check-quests.mjs` and `scripts/check-quests.test.mjs`
+- [x] Root script `check-quests`; a step in the `check` job
+- [x] `README.md` shows `quests/`, links to the first card, and says where things stand
 
 Implementation notes:
 - **`harness/guides/quest-cards.md`**, for the parent and for agents: the format above with one complete example; the three hint tiers and what each is for (`research/learning-path-research.md`, Supporting practices); one concept per card; "done when" items she can tick herself; the predict-first question comes before any change; the card speaks to her as "you" and names nobody; how to run the check.
@@ -959,11 +959,11 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 Gives Tim the commands he uses to prepare lessons, each bound to the teaching rules.
 
 **Deliverables:**
-- [ ] `.claude/skills/quest-draft/SKILL.md`
-- [ ] `.claude/skills/hint-tiers/SKILL.md`
-- [ ] `.claude/skills/review-her-branch/SKILL.md`
-- [ ] `.claude/skills/explain-for-kids/SKILL.md`
-- [ ] `AGENTS.md` lists the commands and the quest check
+- [x] `.claude/skills/quest-draft/SKILL.md`
+- [x] `.claude/skills/hint-tiers/SKILL.md`
+- [x] `.claude/skills/review-her-branch/SKILL.md`
+- [x] `.claude/skills/explain-for-kids/SKILL.md`
+- [x] `AGENTS.md` lists the commands and the quest check
 
 Implementation notes:
 - **Format.** Claude Code recommends project skills at `.claude/skills/<name>/SKILL.md` for new custom commands; the folder name is the command name (Claude Code docs, skills page: https://code.claude.com/docs/en/skills.md). Open that page's frontmatter reference before writing and use only fields it lists. Each file needs at least `name` and `description`, and takes what Tim types through `$ARGUMENTS`.

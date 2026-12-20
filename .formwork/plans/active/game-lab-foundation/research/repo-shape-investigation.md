@@ -1,10 +1,10 @@
 # Investigation: Repository shape and collaboration flow
 
 **Date:** 2026-12-18
-**Status:** Draft
+**Status:** Approved
 **Author(s):** Claude (for Tim)
-**Parent dossier:** `.formwork/plans/draft/game-lab-foundation/dossier.md`
-**Feeds Initiative:** game-lab-foundation (TBD)
+**Parent dossier:** `.formwork/plans/active/game-lab-foundation/dossier.md`
+**Feeds Initiative:** LAB (`../initiative.md`)
 
 ## Problem Statement & Constraints
 
@@ -103,7 +103,7 @@ none — no signal changed (greenfield).
 
 ### ADR-002: The game lab is a pnpm monorepo, grown on demand
 **Date:** 2026-12-18
-**Status:** Proposed
+**Status:** Accepted (Tim, 2026-12-19)
 **Deciders:** Tim
 
 #### Context

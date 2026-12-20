@@ -14,11 +14,11 @@ It is a learning project first and a game project second. A few rules shape ever
 - **Her hand draws the art.** Code only tidies it and moves it around.
 - **Ship small.** A game a friend can play beats a perfect one nobody sees.
 
-AI does have a job here: the parent uses it to prepare lessons, hints and tooling. The reasoning is written up in [the plans](.formwork/plans/draft/game-lab-foundation/dossier.md).
+AI does have a job here: the parent uses it to prepare lessons, hints and tooling. The reasoning is written up in [the plans](.formwork/plans/active/game-lab-foundation/dossier.md).
 
 ## Where it's at
 
-Just getting started (December 2026). So far there is one starter game, `hello-world`, with tests and CI. The planning documents are drafts. Expect things to move around.
+Just getting started (December 2026). So far there is one starter game, `hello-world`, with tests and CI. The plan is written: three milestones that take the lab from this skeleton to a first released game. Nothing beyond the starter is built yet, so expect things to move around.
 
 ## What's in here
 
@@ -86,11 +86,12 @@ The learner pushes her branches, and the parent opens and merges the pull reques
 
 Bigger choices get written down before any code. If you're curious why something is the way it is, start here:
 
-- [The overview](.formwork/plans/draft/game-lab-foundation/dossier.md): what we're building and the decisions so far.
-- [Why Phaser 4](.formwork/plans/draft/game-lab-foundation/research/engine-choice-investigation.md), compared with KAPLAY, Excalibur and Godot.
-- [Why one repo, and how work gets into it](.formwork/plans/draft/game-lab-foundation/research/repo-shape-investigation.md).
-- [Where AI fits, and where it doesn't](.formwork/plans/draft/game-lab-foundation/research/ai-tutor-setup-investigation.md).
-- [The learning path](.formwork/plans/draft/game-lab-foundation/research/learning-path-research.md) from Scratch to TypeScript.
+- [The plan](.formwork/plans/active/game-lab-foundation/initiative.md): what gets built, in what order, and what counts as done.
+- [The research behind it](.formwork/plans/active/game-lab-foundation/dossier.md): what we looked into and the decisions that came out of it.
+- [Why Phaser 4](.formwork/plans/active/game-lab-foundation/research/engine-choice-investigation.md), compared with KAPLAY, Excalibur and Godot.
+- [Why one repo, and how work gets into it](.formwork/plans/active/game-lab-foundation/research/repo-shape-investigation.md).
+- [Where AI fits, and where it doesn't](.formwork/plans/active/game-lab-foundation/research/ai-tutor-setup-investigation.md).
+- [The learning path](.formwork/plans/active/game-lab-foundation/research/learning-path-research.md) from Scratch to TypeScript.
 
 ## Using this yourself
 

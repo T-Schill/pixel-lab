@@ -1,7 +1,7 @@
 # Research Dossier: Game lab foundation
 
 **Date:** 2026-12-18
-**Status:** Under Review
+**Status:** Ready to hand off (graduated into Initiative LAB, [`initiative.md`](./initiative.md), 2026-12-19)
 **Slug:** `game-lab-foundation`
 
 ## Identity
@@ -67,20 +67,20 @@ Later modules (8–11, starting with debugging) stay a backlog her interests reo
 - **Data-driven stats and levels in JSON**, typed by TS interfaces. Introduced in module 5, not day one.
 - **Quest cards with 3-tier hints** in `quests/` replace the earlier `/hint` command idea, since she won't run Claude.
 - **Hosting:** GitHub Pages for previews by default (Cloudflare Pages is equivalent), itch.io (under Tim's account) for releases, deployed by CI with butler.
-- **Public repo, nothing personal in it.** The plans say "the learner" with no name or exact age, her commits use a handle, and anything pushed, including her art, is public for good.
+- **Public repo, nothing personal in it.** The plans say "the learner" with no name or exact age, her commits use a handle, and anything pushed, including her art, is public for good. *Relaxed 2026-12-20:* her first name on her own work is fine; her school, the home address and similar details stay out. See the Initiative's Grounding.
 - **Turborepo and Nx deferred.** pnpm workspaces are enough at this scale.
 - **Backend (e.g. Supabase) and monetization out of scope** for this Initiative.
 
 ## Open Questions
 - [x] Collaboration flow until she's 13: home Forgejo mirror (real PRs now) or Tim syncing her local branches? **Neither: a deploy key and branch PRs.** See the repo-shape Investigation (decided 2026-12-19).
-- [ ] Are they in the EU or UK? It decides whether Gemini via Family Link is even an option (not that the recommendation needs it).
+- [x] Are they in the EU or UK? Dropped 2026-12-19: it only mattered to the Gemini option, which was not chosen.
 - [ ] FlipaClip premium (PNG export) vs the Krita route for animation.
 - [ ] Pixel art or painterly style for game #1? This sets `pixelArt` and frame sizes.
 - [ ] Public itch.io page or family-only at first?
 
 ## Next Step
-**Hands off to:** `formwork-plan` → expected to route to `formwork-plan-initiative`.
-- [ ] Tim reviews the three Investigations, especially the AI-role change (ADR-003).
-- [ ] Optional: `formwork-review-plan` in a fresh context.
-- [x] Move this folder into the new repo's `.formwork/plans/draft/`. Done 2026-12-19: the repo is `T-Schill/pixel-lab` (first drafted as `game-lab`).
-- [ ] Run `formwork-plan` on this folder.
+**Handed off:** `formwork-plan` routed this to `formwork-plan-initiative` on 2026-12-19. The plan is [`initiative.md`](./initiative.md). The open questions above are asked when the Milestone that needs them is planned.
+- [x] Tim reviews the three Investigations, especially the AI-role change (ADR-003). All three accepted 2026-12-19.
+- [x] Optional: `formwork-review-plan` in a fresh context. Done 2026-12-19 on the Initiative; its findings were applied on 2026-12-20.
+- [x] Move this folder into the new repo. Done 2026-12-19: the repo is `T-Schill/pixel-lab` (first drafted as `game-lab`). The folder then graduated from `.formwork/plans/draft/` to `.formwork/plans/active/` with the Initiative.
+- [x] Run `formwork-plan` on this folder. Done 2026-12-19.

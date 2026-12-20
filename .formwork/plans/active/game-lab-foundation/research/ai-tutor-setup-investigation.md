@@ -1,10 +1,10 @@
 # Investigation: AI's role in her learning
 
 **Date:** 2026-12-18
-**Status:** Draft
+**Status:** Approved
 **Author(s):** Claude (for Tim)
-**Parent dossier:** `.formwork/plans/draft/game-lab-foundation/dossier.md`
-**Feeds Initiative:** game-lab-foundation (TBD)
+**Parent dossier:** `.formwork/plans/active/game-lab-foundation/dossier.md`
+**Feeds Initiative:** LAB (`../initiative.md`)
 
 ## Problem Statement & Constraints
 
@@ -78,7 +78,7 @@ The original vision was "VS Code + Claude Code as a tutor for the learner, set u
 
 ### ADR-003: Claude is the parent's teaching assistant; the child's coding loop is AI-free until an age-eligible tool is earned
 **Date:** 2026-12-18
-**Status:** Proposed
+**Status:** Accepted (Tim, 2026-12-19)
 **Deciders:** Tim
 
 #### Context
@@ -114,4 +114,4 @@ The learner turns 13. Or Anthropic's or GitHub's age terms change. Or she's rout
 - Claude Code output styles: https://code.claude.com/docs/en/output-styles
 
 ## Next Step
-**Next action:** Tim accepts or adjusts. Update project memory to reflect the new tutor model.
+**Next action:** None. Tim accepted this on 2026-12-19. Milestone LAB.1 extracts the ADR into `harness/decisions/`.

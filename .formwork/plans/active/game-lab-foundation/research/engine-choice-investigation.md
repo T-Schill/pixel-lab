@@ -1,10 +1,10 @@
 # Investigation: Game engine for the game lab
 
 **Date:** 2026-12-18
-**Status:** Draft
+**Status:** Approved
 **Author(s):** Claude (for Tim)
-**Parent dossier:** `.formwork/plans/draft/game-lab-foundation/dossier.md`
-**Feeds Initiative:** game-lab-foundation (TBD)
+**Parent dossier:** `.formwork/plans/active/game-lab-foundation/dossier.md`
+**Feeds Initiative:** LAB (`../initiative.md`)
 
 ## Problem Statement & Constraints
 
@@ -93,7 +93,7 @@ none — no signal changed (greenfield; no existing code).
 
 ### ADR-001: Phaser 4 + TypeScript is the lab's game engine
 **Date:** 2026-12-18
-**Status:** Proposed
+**Status:** Accepted (Tim, 2026-12-19)
 **Deciders:** Tim
 
 #### Context
@@ -126,5 +126,4 @@ Revisit if, after about 6 weeks, the learner's motivation is dropping because of
 - KAPLAY: https://github.com/kaplayjs/kaplay
 
 ## Next Step
-**Next action:** Tim confirms Phaser 4. The Phaser starter supplement covers the scaffold.
-**On Initiative approval:** Extract the ADR into the repo's decisions folder.
+**Next action:** None. Tim confirmed Phaser 4 on 2026-12-19. Milestone LAB.1 extracts the ADR into `harness/decisions/`.

@@ -185,7 +185,7 @@ importers:
 
   .: {}
 
-  games/hello-world:
+  examples/hello-world:
     dependencies:
       phaser:
         specifier: 4.3.0

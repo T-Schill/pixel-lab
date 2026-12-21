@@ -175,12 +175,12 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 ### Phase LAB.1.1: Rules and ownership
 
 **Deliverables:**
-- [ ] `AGENTS.md` with the teaching rules, the layout, what stays out of the repo, and how to verify a change; `CLAUDE.md` importing it
-- [ ] `harness/decisions/` holding ADR-001, ADR-002 and ADR-003
-- [ ] `.claude/settings.json` denying Claude's edit tools under `games/`
-- [ ] `examples/hello-world/` (moved from `games/`), `games/README.md`, and a workspace that covers both folders
-- [ ] `scripts/check-ownership.mjs` with tests, run by the `check` job
-- [ ] Root `pnpm test` also runs the lab's script tests
+- [x] `AGENTS.md` with the teaching rules, the layout, what stays out of the repo, and how to verify a change; `CLAUDE.md` importing it
+- [x] `harness/decisions/` holding ADR-001, ADR-002 and ADR-003
+- [x] `.claude/settings.json` denying Claude's edit tools under `games/`
+- [x] `examples/hello-world/` (moved from `games/`), `games/README.md`, and a workspace that covers both folders
+- [x] `scripts/check-ownership.mjs` with tests, run by the `check` job
+- [x] Root `pnpm test` also runs the lab's script tests
 
 **Implementation Details:**
 - This Phase has two Tasks with no shared files. They can run in either order.
@@ -192,8 +192,10 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
   - `ADDS CHECKS-new-ci-runs` — WHEN a pull request is opened or updated, or a commit lands on `main`, the `check` job SHALL install with the frozen lockfile and then typecheck, test and build every game in `games/` and `examples/`.
   - `ADDS CHECKS-new-no-result-without-pr` — WHILE a pushed branch has no open pull request, the lab SHALL report no check result for it.
   - `ADDS CHECKS-new-scripts-tested` — WHEN `pnpm test` runs at the repo root, the lab SHALL run the tests of its own scripts as well as every game's tests.
-  - `ADDS CHECKS-new-ownership-fail` — IF a commit in the range under check is not a merge commit, changes a path under `games/` other than `games/README.md` or `games/hello-world/`, and either has `formwork-bot` as its author or carries an AI co-author line, THEN the `check` job SHALL fail and name the commit and the paths.
+  - `ADDS CHECKS-new-ownership-fail` — IF a commit in the range under check changes a path under `games/` other than `games/README.md` or `games/hello-world/`, and either has `formwork-bot` as its author or carries a co-author line naming `formwork-bot` or an AI tool, THEN the `check` job SHALL fail and name the commit and the paths.
   - `ADDS CHECKS-new-ownership-pass` — WHEN no commit in the range under check meets that condition, the ownership check SHALL pass.
+  - `ADDS CHECKS-new-ownership-merge` — WHEN a commit in the range under check is a merge commit, the ownership check SHALL count as changed only the paths where the merge's result differs from every one of its parents.
+  - Amended in the review of pull request 5: `CHECKS-new-ownership-fail` no longer excludes merge commits, and it counts a `formwork-bot` co-author line. `CHECKS-new-ownership-merge` is new. A merge that only brings commits in changes no path of its own, so it still passes.
   - Note for the spec: the `games/hello-world/` exemption exists for the one-time move in this Phase. The name can never be the learner's, because `new-game` refuses it. Once LAB.1 is on `main` the exemption does nothing, and LAB.2 planning may remove it with a `CHANGES` line.
 
 **Review Tool Updates:**
@@ -240,23 +242,23 @@ Phase LAB.1.1 complete
 ```
 
 **Success Criteria:**
-- [ ] The three decisions are records in `harness/decisions/`, each marked Accepted
-- [ ] `AGENTS.md` states the teaching rules, and `CLAUDE.md` imports it
-- [ ] `hello-world` runs from `examples/`, and `games/` holds only its README
-- [ ] The `check` job fails for an agent commit under `games/` and passes for a human one (proved by the script's tests)
-- [ ] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
+- [x] The three decisions are records in `harness/decisions/`, each marked Accepted
+- [x] `AGENTS.md` states the teaching rules, and `CLAUDE.md` imports it
+- [x] `hello-world` runs from `examples/`, and `games/` holds only its README
+- [x] The `check` job fails for an agent commit under `games/` and passes for a human one (proved by the script's tests)
+- [x] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
 
 #### Task LAB.1.1.1: Agent rules and decision records
 
 Writes the rules an agent reads before doing anything here, and files the three accepted decisions where the harness looks for them.
 
 **Deliverables:**
-- [ ] `harness/decisions/0001-phaser-4-typescript-vite.md`
-- [ ] `harness/decisions/0002-pnpm-monorepo-grown-on-demand.md`
-- [ ] `harness/decisions/0003-ai-is-the-parents-teaching-assistant.md`
-- [ ] `AGENTS.md`
-- [ ] `CLAUDE.md`
-- [ ] `.claude/settings.json`
+- [x] `harness/decisions/0001-phaser-4-typescript-vite.md`
+- [x] `harness/decisions/0002-pnpm-monorepo-grown-on-demand.md`
+- [x] `harness/decisions/0003-ai-is-the-parents-teaching-assistant.md`
+- [x] `AGENTS.md`
+- [x] `CLAUDE.md`
+- [x] `.claude/settings.json`
 
 Implementation notes:
 - **Decision records.** Copy each ADR section from its research file: ADR-001 from `research/engine-choice-investigation.md` (ADR Section), ADR-002 from `research/repo-shape-investigation.md` (ADR Section), ADR-003 from `research/ai-tutor-setup-investigation.md` (ADR Section). Keep the Context, Decision, Consequences, Alternatives Considered, Review Trigger and References headings. Put a `**Status:** Accepted (Tim, 2026-12-19)` line and a `**Source:**` line naming the research file at the top of each.
@@ -327,13 +329,13 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 Moves the parent's example out of the learner's folder and adds the check that keeps agent commits out of it.
 
 **Deliverables:**
-- [ ] `examples/hello-world/` moved with `git mv`, history kept
-- [ ] `games/README.md`
-- [ ] `pnpm-workspace.yaml` covering `games/*` and `examples/*`, and a lockfile that matches
-- [ ] `scripts/check-ownership.mjs` and `scripts/check-ownership.test.mjs`
-- [ ] Root `test` script runs the script tests first
-- [ ] The `check` job runs the ownership check
-- [ ] `README.md` shows the new layout
+- [x] `examples/hello-world/` moved with `git mv`, history kept
+- [x] `games/README.md`
+- [x] `pnpm-workspace.yaml` covering `games/*` and `examples/*`, and a lockfile that matches
+- [x] `scripts/check-ownership.mjs` and `scripts/check-ownership.test.mjs`
+- [x] Root `test` script runs the script tests first
+- [x] The `check` job runs the ownership check
+- [x] `README.md` shows the new layout
 
 Implementation notes:
 - **The move.** `git mv games/hello-world examples/hello-world`. Add `"examples/*"` to `pnpm-workspace.yaml` and keep `"games/*"`. Run `pnpm install` so `pnpm-lock.yaml` lists the new path, and commit the lockfile.
@@ -350,6 +352,7 @@ Implementation notes:
 - **`ci.yml`:** set `fetch-depth: 0` on the checkout step, and add a step after install that runs the script with the pull request's base and head commits, or the before and after commits of a push to `main`:
   `BASE: ${{ github.event.pull_request.base.sha || github.event.before }}` and `HEAD: ${{ github.event.pull_request.head.sha || github.sha }}`.
 - **`README.md`:** the folder tree shows `examples/hello-world/`, `games/` as the learner's, and `harness/decisions/`. Every `games/hello-world` mention becomes `examples/hello-world`. Leave the run instructions for LAB.1.2.
+- **Amended in the review of pull request 5.** Two notes above describe the check as first built. Merge commits are no longer skipped: the script lists every commit in `base..head` and reads a merge's own changes with `git diff-tree -c`, because a merge an agent edits on the way in would otherwise pass. A `Co-authored-by:` line naming `formwork-bot` also marks an agent commit. The test case "a merge commit is skipped" became two: a clean merge by the agent passes, and an agent merge that edits `games/` fails.
 
 **Loop:** `generate-test-repair`
 

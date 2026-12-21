@@ -82,7 +82,7 @@ test("a name becomes a title", () => {
 
 test("a copy of the template has its name and title filled in and no placeholder left", (t) => {
   const root = makeLab(t);
-  const gameDir = createGame("my-first-game", { root });
+  const gameDir = createGame("my-first-game", root);
 
   assert.equal(gameDir, join(root, "games", "my-first-game"));
   const files = filesIn(gameDir);
@@ -167,6 +167,8 @@ test("a name already in use is refused, in games/ and in examples/", (t) => {
   assert.equal(again.status, 1);
   assert.equal(again.installs, 0);
   assert.match(again.err, /already a game called "space-cats"/);
+  // The name it shows as an example is one that is still free.
+  assert.match(again.err, /pnpm new-game space-cats-2$/);
 
   const example = run(root, ["hello-world"]);
   assert.equal(example.status, 1);

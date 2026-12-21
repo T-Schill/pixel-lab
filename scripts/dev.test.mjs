@@ -32,8 +32,8 @@ function run(root, argv) {
   const started = [];
   const status = main(argv, {
     root,
-    start: (name) => {
-      started.push(name);
+    run: (args, cwd) => {
+      started.push({ args, cwd });
       return 0;
     },
     print: (line) => out.push(line),
@@ -88,13 +88,15 @@ test("with an unknown name it says so, lists the games and starts nothing", (t) 
   assert.match(result.err, /pnpm dev hello-world/);
 });
 
-test("with the name of a game it starts that game", (t) => {
+test("with the name of a game it starts that game, in the game's own folder", (t) => {
   const root = makeLab(t, { games: ["space-cats"], examples: ["hello-world"] });
+  // A folder whose package.json gives the game another name is still started by its folder name.
+  writeFileSync(join(root, "games", "space-cats", "package.json"), '{ "name": "other-name" }\n');
 
   const example = run(root, ["hello-world"]);
   assert.equal(example.status, 0);
-  assert.deepEqual(example.started, ["hello-world"]);
+  assert.deepEqual(example.started, [{ args: ["dev"], cwd: join(root, "examples", "hello-world") }]);
 
   const game = run(root, ["space-cats"]);
-  assert.deepEqual(game.started, ["space-cats"]);
+  assert.deepEqual(game.started, [{ args: ["dev"], cwd: join(root, "games", "space-cats") }]);
 });

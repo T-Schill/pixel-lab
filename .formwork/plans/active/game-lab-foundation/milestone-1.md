@@ -437,6 +437,7 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 - **`ci.yml`:** after the ownership check and before typecheck, add `pnpm new-game ci-probe` followed by `pnpm install --frozen-lockfile`. The second command proves the lockfile the script wrote is complete. Typecheck, test and build then cover the probe game with everything else. The probe is never committed.
 - **Docs:** `README.md` run instructions use `pnpm dev hello-world`, add `pnpm new-game <name>`, and move "Things to try" to a game of your own. `games/README.md` is not touched: LAB.1.1 already wrote the command into it. `AGENTS.md` gains a layout line for `templates/` and a rule: agents do not run `new-game` to commit a game.
 - The template is a copy. Games made before a template change do not get the change, and no sync is added (Initiative, Notes for Future Sessions).
+- **Amended in the review of pull request 6.** The `dev.mjs` note above describes the command as first built. It now starts a game by running `pnpm dev` in the game's own folder, because `pnpm --filter <name>` matches the name in `package.json`, and a folder whose package had another name was listed and then not started. The example name a refusal shows is one that is free: `space-cats`, then `space-cats-2` once that is taken.
 
 **Spec Updates:**
 - `harness/specs/lab/new-game.md` (no spec exists yet; born from these lines at close-out):

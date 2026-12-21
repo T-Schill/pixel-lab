@@ -75,9 +75,9 @@ function listFiles(dir) {
  * Copies the template to games/<name>/ and fills in the placeholders.
  * Installs nothing. Returns the new folder's path.
  */
-export function createGame(name, { root = REPO_ROOT, templateDir = join(REPO_ROOT, TEMPLATE_FOLDER) } = {}) {
+export function createGame(name, root = REPO_ROOT) {
   const gameDir = join(root, GAME_FOLDERS[0], name);
-  cpSync(templateDir, gameDir, { recursive: true, errorOnExist: true, force: false });
+  cpSync(join(REPO_ROOT, TEMPLATE_FOLDER), gameDir, { recursive: true, errorOnExist: true, force: false });
 
   const title = titleFor(name);
   for (const file of listFiles(gameDir)) {
@@ -108,16 +108,16 @@ export function pnpmCommand(env = process.env, platform = process.platform) {
 }
 
 /** Runs pnpm in `cwd` and shows its output. Returns its exit code. */
-export function runPnpm(args, { cwd = REPO_ROOT, env = process.env } = {}) {
-  const pnpm = pnpmCommand(env);
+export function runPnpm(args, cwd = REPO_ROOT) {
+  const pnpm = pnpmCommand();
   let result;
   if (pnpm.shell) {
     // A shell reads its command as one line, so only plain words may go in it.
     const unsafe = args.find((arg) => !/^[A-Za-z0-9._=-]+$/.test(arg));
     if (unsafe !== undefined) throw new Error(`Cannot pass "${unsafe}" to pnpm.`);
-    result = spawnSync([pnpm.command, ...args].join(" "), { cwd, env, stdio: "inherit", shell: true });
+    result = spawnSync([pnpm.command, ...args].join(" "), { cwd, stdio: "inherit", shell: true });
   } else {
-    result = spawnSync(pnpm.command, [...pnpm.args, ...args], { cwd, env, stdio: "inherit" });
+    result = spawnSync(pnpm.command, [...pnpm.args, ...args], { cwd, stdio: "inherit" });
   }
   if (result.error) throw result.error;
   return result.status ?? 1;
@@ -126,31 +126,39 @@ export function runPnpm(args, { cwd = REPO_ROOT, env = process.env } = {}) {
 function installGame(root) {
   // CI installs with a frozen lockfile unless told otherwise, and a new game
   // has to be added to the lockfile.
-  return runPnpm(["install", "--prefer-offline", "--no-frozen-lockfile"], { cwd: root });
+  return runPnpm(["install", "--prefer-offline", "--no-frozen-lockfile"], root);
 }
 
-function refuse(reason, printError) {
+/** A name to show as an example: one that is free, so it works if she types it. */
+function exampleName(root) {
+  let example = EXAMPLE_NAME;
+  for (let n = 2; findNameInUse(example, root); n += 1) example = `${EXAMPLE_NAME}-${n}`;
+  return example;
+}
+
+function refuse(reason, printError, root) {
   printError(reason);
-  printError(`Try a name like this: pnpm new-game ${EXAMPLE_NAME}`);
+  printError(`Try a name like this: pnpm new-game ${exampleName(root)}`);
   return 1;
 }
 
 export function main(
   argv,
-  { root = REPO_ROOT, templateDir, install = installGame, print = console.log, printError = console.error } = {},
+  { root = REPO_ROOT, install = installGame, print = console.log, printError = console.error } = {},
 ) {
   // `pnpm new-game space cats` arrives as two words: treat it as one name with a space.
   const name = argv.join(" ").trim();
 
   const problem = checkName(name);
-  if (problem) return refuse(problem, printError);
+  if (problem) return refuse(problem, printError, root);
 
   const usedIn = findNameInUse(name, root);
   if (usedIn) {
-    return refuse(`There is already a game called "${name}" in ${usedIn}/, so pick a different name.`, printError);
+    const reason = `There is already a game called "${name}" in ${usedIn}/, so pick a different name.`;
+    return refuse(reason, printError, root);
   }
 
-  createGame(name, { root, templateDir });
+  createGame(name, root);
   print(`Made your game in games/${name}/. Installing its packages...`);
 
   let status;

@@ -46,14 +46,7 @@ export function gameListLines(games) {
   ];
 }
 
-function startGame(name, root) {
-  return runPnpm(["--filter", name, "dev"], { cwd: root });
-}
-
-export function main(
-  argv,
-  { root = REPO_ROOT, start = startGame, print = console.log, printError = console.error } = {},
-) {
+export function main(argv, { root = REPO_ROOT, run = runPnpm, print = console.log, printError = console.error } = {}) {
   const name = argv.join(" ").trim();
   const games = listGames(root);
 
@@ -61,13 +54,16 @@ export function main(
     for (const line of gameListLines(games)) print(line);
     return 0;
   }
-  if (!games.some((game) => game.name === name)) {
+  const game = games.find((entry) => entry.name === name);
+  if (!game) {
     printError(`There is no game called "${name}".`);
     printError("");
     for (const line of gameListLines(games)) printError(line);
     return 1;
   }
-  return start(name, root);
+  // Started in the game's own folder, so the folder's name is the only name
+  // that counts: what its package.json calls the game does not matter.
+  return run(["dev"], join(root, game.folder, game.name));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

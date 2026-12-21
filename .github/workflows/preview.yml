@@ -1,0 +1,52 @@
+name: Preview
+
+# Publishes every game to the preview site on GitHub Pages:
+# https://t-schill.github.io/pixel-lab/
+#
+# It runs when a commit lands on main, or when it is started by hand. Only
+# main is ever published.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The build job only reads the repo. The deploy job asks for more, below.
+permissions:
+  contents: read
+
+# One publish at a time. A newer one waits for the one that is running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # reads the pnpm version from package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/
+
+  deploy:
+    needs: build
+    # A run started by hand can come from any branch. Only main is published.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # to publish to GitHub Pages
+      id-token: write # to prove the publish comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

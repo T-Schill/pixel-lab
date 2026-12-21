@@ -605,12 +605,12 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 ### Phase LAB.1.3: Preview site
 
 **Deliverables:**
-- [ ] `pnpm site` builds every game and assembles `site/` with an index page
-- [ ] `pnpm site:serve` shows that folder on localhost
-- [ ] The `check` job assembles the site on every pull request and attaches it to the run
-- [ ] `.github/workflows/preview.yml` publishes the site on every merge to `main`
-- [ ] GitHub Pages is turned on for the repo, set to deploy from a workflow
-- [ ] `README.md` and `AGENTS.md` describe the preview
+- [x] `pnpm site` builds every game and assembles `site/` with an index page
+- [x] `pnpm site:serve` shows that folder on localhost
+- [x] The `check` job assembles the site on every pull request and attaches it to the run
+- [x] `.github/workflows/preview.yml` publishes the site on every merge to `main`
+- [x] GitHub Pages is turned on for the repo, set to deploy from a workflow
+- [x] `README.md` and `AGENTS.md` describe the preview
 
 **Implementation Details:**
 - **`scripts/build-site.mjs`**, wired as root script `"site": "pnpm -r build && node scripts/build-site.mjs"`:
@@ -704,26 +704,26 @@ Phase LAB.1.3 complete
 ```
 
 **Success Criteria:**
-- [ ] `pnpm site` produces `site/index.html` and one folder per game
-- [ ] Served from localhost, the index and every game load
-- [ ] A missing build or a duplicate name fails by name (proved by the script's tests)
-- [ ] The `check` job assembles the site on every pull request
-- [ ] The preview workflow publishes only from `main`
-- [ ] GitHub Pages is on, set to deploy from a workflow
-- [ ] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
+- [x] `pnpm site` produces `site/index.html` and one folder per game
+- [x] Served from localhost, the index and every game load
+- [x] A missing build or a duplicate name fails by name (proved by the script's tests)
+- [x] The `check` job assembles the site on every pull request
+- [x] The preview workflow publishes only from `main`
+- [x] GitHub Pages is on, set to deploy from a workflow
+- [x] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
 
 #### Task LAB.1.3.1: Site build, local server and publish workflow
 
 The whole Phase is one Task.
 
 **Deliverables:**
-- [ ] `scripts/build-site.mjs` and `scripts/build-site.test.mjs`
-- [ ] `scripts/serve-site.mjs` and `scripts/serve-site.test.mjs`
-- [ ] Root scripts `site` and `site:serve`; `site/` in `.gitignore`
-- [ ] The site step and artifact upload in `.github/workflows/ci.yml`
-- [ ] `.github/workflows/preview.yml`
-- [ ] GitHub Pages turned on, after asking Tim
-- [ ] `README.md` and `AGENTS.md` updated
+- [x] `scripts/build-site.mjs` and `scripts/build-site.test.mjs`
+- [x] `scripts/serve-site.mjs` and `scripts/serve-site.test.mjs`
+- [x] Root scripts `site` and `site:serve`; `site/` in `.gitignore`
+- [x] The site step and artifact upload in `.github/workflows/ci.yml`
+- [x] `.github/workflows/preview.yml`
+- [x] GitHub Pages turned on, after asking Tim
+- [x] `README.md` and `AGENTS.md` updated
 
 **Loop:** `generate-test-repair`
 

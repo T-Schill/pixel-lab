@@ -135,7 +135,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 - `.github/workflows/ci.yml`, `package.json`, `README.md` and `AGENTS.md` are edited by more than one Phase. The Phases stack in order, and each Phase adds its own lines without rewriting an earlier Phase's.
 - LAB.1.3 reads the layout LAB.1.1 creates (`games/*` and `examples/*`), and its name-collision rule relies on LAB.1.2 (`new-game` refuses a name already used in either folder).
 - LAB.1.3 needs GitHub Pages turned on before this Milestone merges to `main`, or the first publish fails. Whoever is talking to Tim asks him, then runs one command with the T-Schill login: the Phase's executor when it runs interactively, or the orchestrating session before LAB.1.3 starts when the Phases run unattended (see LAB.1.3).
-- (Amended 2026-12-21.) The Claude settings deny rule for `games/` is no longer part of this plan. While `.claude/settings.json` still holds it, Claude's edit and write tools are denied under `games/`. Removing the file is Tim's step: an agent does not loosen its own permission settings.
+- (Amended 2026-12-21.) The Claude settings deny rule for `games/` is no longer part of this plan. Tim took the rule out of `.claude/settings.json` himself on 2026-12-21, because an agent does not loosen its own permission settings.
 - The Milestone verification script already exists at `verify/verify-milestone-lab-1.sh`, written with this plan. Phases do not edit it; a needed change is raised with Tim.
 
 **Supersedes research:**
@@ -181,7 +181,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 - [x] `harness/decisions/` holding ADR-001, ADR-002 and ADR-003
 - [x] `examples/hello-world/` (moved from `games/`), `games/README.md`, and a workspace that covers both folders
 - [x] Root `pnpm test` also runs the lab's script tests
-- Removed by the 2026-12-21 amendment: the `games/` ownership check (`scripts/check-ownership.mjs`, its tests and its CI step) and the Claude settings deny rule. This Phase built both. The check was taken out again before the Milestone merged, and the deny rule is Tim's to remove.
+- Removed by the 2026-12-21 amendment: the `games/` ownership check (`scripts/check-ownership.mjs`, its tests and its CI step) and the Claude settings deny rule. This Phase built both. Both were taken out again before the Milestone merged. Tim removed the deny rule himself.
 
 **Implementation Details:**
 - This Phase has two Tasks with no shared files. They can run in either order.
@@ -267,7 +267,7 @@ Implementation notes:
   7. *Phaser*: version 4, not 3, with a pointer to `harness/decisions/0001-phaser-4-typescript-vite.md`.
   Later Phases add lines for what they build. Do not describe things that do not exist yet.
 - **`CLAUDE.md`** is one line, `@AGENTS.md`. Claude Code imports a file named this way and shows no approval prompt for a file inside the repo (Claude Code docs, memory page, "Import additional files": https://code.claude.com/docs/en/memory.md).
-- **`.claude/settings.json`** (dropped from the plan, 2026-12-21). LAB.1.1 created it with a deny rule for `games/`. The rule is no longer wanted, and Tim removes the file himself. `.claude/settings.local.json` stays untracked and personal.
+- **`.claude/settings.json`** (dropped from the plan, 2026-12-21). LAB.1.1 created it with a deny rule for `games/`. The rule is no longer wanted, and Tim removed it himself on 2026-12-21. The file stays, with no rules in it. `.claude/settings.local.json` stays untracked and personal.
 
 **Loop:** `generate-test-repair`
 
@@ -327,7 +327,7 @@ Moves the parent's example out of the learner's folder. (It also added a CI chec
 
 Implementation notes:
 - **The move.** `git mv games/hello-world examples/hello-world`. Add `"examples/*"` to `pnpm-workspace.yaml` and keep `"games/*"`. Run `pnpm install` so `pnpm-lock.yaml` lists the new path, and commit the lockfile.
-- **`games/README.md`**, a few lines for the learner, written once in its final form: this folder is hers, each game is its own folder, and a new game is made with `pnpm new-game <name>` from the top folder. The command itself arrives in LAB.1.2; both reach `main` in the same pull request, so the README is never ahead of the command there. Create it through the shell, not with an edit tool (see Cross-phase coordination). No later Phase edits it.
+- **`games/README.md`**, a few lines for the learner, written once in its final form: this folder is hers, each game is its own folder, and a new game is made with `pnpm new-game <name>` from the top folder. (Its last line was reworded on 2026-12-21 to match the relaxed rule: the code is hers, and she can always ask for help.) The command itself arrives in LAB.1.2; both reach `main` in the same pull request, so the README is never ahead of the command there. Create it through the shell, not with an edit tool (see Cross-phase coordination). No later Phase edits it.
 - **The ownership check (removed, 2026-12-21).** This Task also built `scripts/check-ownership.mjs`, its tests, and a step in the `check` job that failed any agent commit under `games/`. Tim relaxed the rule before the Milestone merged, and all three were removed. The notes that described them are gone from this plan. The commits on `phase/lab-1.1` and the review of pull request 5 hold the history.
 - **Root `package.json`:** `"test": "node --test \"scripts/**/*.test.mjs\" && pnpm -r test"`.
 - **`README.md`:** the folder tree shows `examples/hello-world/`, `games/` as the learner's, and `harness/decisions/`. Every `games/hello-world` mention becomes `examples/hello-world`. Leave the run instructions for LAB.1.2.

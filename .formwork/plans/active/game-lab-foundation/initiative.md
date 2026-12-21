@@ -1,8 +1,8 @@
 # Initiative LAB: Game lab foundation
 
-**Status:** Planning
+**Status:** In progress. LAB.1 is complete (2026-12-21).
 **Research Dossier:** `dossier.md` (graduated into this Initiative folder with its sub-artifacts under `research/`)
-**Active Milestone:** LAB.1 ([`milestone-1.md`](./milestone-1.md)), planned 2026-12-20, not started.
+**Active Milestone:** none. LAB.1 ([`milestone-1.md`](./milestone-1.md)) closed on 2026-12-21. LAB.2 is planned when Tim says she is ready for module 0.
 
 ---
 
@@ -240,9 +240,11 @@ The learner releasing her own game is the point of all this, and it is not on th
 
 | Milestone | Document | Status |
 |---|---|---|
-| LAB.1 | [`milestone-1.md`](./milestone-1.md) | Planned (2026-12-20) |
+| LAB.1 | [`milestone-1.md`](./milestone-1.md) | Complete (2026-12-21) |
 | LAB.2 | *(generated when Milestone LAB.1 is complete and Tim says she is ready for module 0)* | Pending |
 | LAB.3 | *(generated when Milestone LAB.2 is complete and Tim says she is far enough along)* | Pending |
+
+> **Amended 2026-12-21 at Milestone LAB.1 close-out:** LAB.1 closed with its six manual laptop checks still unticked (Tim ticks them in the integration pull request), without the `games/` ownership check that its Key Deliverables above still list (removed 2026-12-21, see Notes for Future Sessions), and with one root dependency, Vite, where its plan had allowed none — affects Milestone LAB.2: its "Why This Order" expects the plan to "reflect how setup on her laptop went in LAB.1", so confirm with Tim that the checks are done and ask how setup went before planning; plan no check that polices `games/`; and the "standard library only" rule for `scripts/` was LAB.1's own constraint, so `pnpm art` may ask for a dependency if it needs one. Re-plan at planning time; nothing below is rewritten.
 
 ---
 

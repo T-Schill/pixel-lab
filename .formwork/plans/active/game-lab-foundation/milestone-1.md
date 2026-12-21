@@ -1,7 +1,7 @@
 # Milestone LAB.1: Lab skeleton
 
 **Initiative:** LAB, Game lab foundation ([`initiative.md`](./initiative.md))
-**Status:** Planned (2026-12-20). Not started.
+**Status:** Complete (2026-12-21). Closed in place: the plan folder stays in `active/` until the Initiative finishes.
 
 ## Overview
 
@@ -1197,16 +1197,16 @@ Close-out runs this script twice. The first run comes before the spec files exis
 ## Definition of Done
 
 **In-PR bookkeeping (staged in the integration PR before merge):**
-- [ ] All Phases complete and committed
+- [x] All Phases complete and committed (pull requests 5, 6, 8 and 9, merged into `milestone/lab-1` on 2026-12-21)
 - [x] The plan was reviewed with formwork-review-plan before Phase 1, or the review was explicitly declined (reviewed in a fresh context on 2026-12-20; its eleven findings were applied the same day, before any Phase started)
-- [ ] `.formwork/plans/active/game-lab-foundation/verify/verify-milestone-lab-1.sh --pre-move` passes with zero failures, and on the run after the specs are created the specs check is a PASS, not PENDING (the moved-state check stays PENDING until the Initiative's folder moves)
-- [ ] All spec files listed across Phase Spec Updates sections are updated: `harness/specs/lab/new-game.md`, `checks.md` and `preview.md` exist
-- [ ] All deltas authored in Phase Spec Updates sections are merged — no unexecuted deltas remain
-- [ ] Review tool configs: not applicable
-- [ ] Project build checks pass (`pnpm typecheck`, `pnpm test`, `pnpm build`)
+- [x] `.formwork/plans/active/game-lab-foundation/verify/verify-milestone-lab-1.sh --pre-move` passes with zero failures, and on the run after the specs are created the specs check is a PASS, not PENDING (the moved-state check stays PENDING until the Initiative's folder moves)
+- [x] All spec files listed across Phase Spec Updates sections are updated: `harness/specs/lab/new-game.md`, `checks.md` and `preview.md` exist
+- [x] All deltas authored in Phase Spec Updates sections are merged — no unexecuted deltas remain
+- [x] Review tool configs: not applicable
+- [x] Project build checks pass (`pnpm typecheck`, `pnpm test`, `pnpm build`)
 - [ ] Every manual check below is ticked by Tim
-- [ ] This Milestone is marked complete in place. The plan folder stays in `.formwork/plans/active/` because LAB.2 and LAB.3 remain; it moves when the Initiative finishes
-- [ ] The Initiative's Milestone Document Index shows LAB.1 as Complete
+- [x] This Milestone is marked complete in place. The plan folder stays in `.formwork/plans/active/` because LAB.2 and LAB.3 remain; it moves when the Initiative finishes
+- [x] The Initiative's Milestone Document Index shows LAB.1 as Complete
 
 **Manual checks (Tim does these by hand and ticks them; close-out waits for them):**
 
@@ -1222,6 +1222,17 @@ None of these needs code from this Milestone, so they can be done at any time.
 If the fallback flow is ever used (Tim syncs her branches by hand), this list is rewritten.
 
 **Post-merge (operational — not a DoD gate):** after the integration PR merges into `main`, the preview workflow publishes for the first time. Open `https://t-schill.github.io/pixel-lab/` and look. If it failed, fix it in a small follow-up; this does not reopen the Milestone. There is no skill or methodology build to redeploy in this repo.
+
+**Close-out record (2026-12-21):**
+
+- **Manual checks.** The six manual checks above were not ticked when close-out was staged. Tim ticks them, and the "Every manual check" item, in the integration pull request before he merges it.
+- **Specs born from the Spec Updates lines**, with the IDs each line was given:
+  - `harness/specs/lab/checks.md`: `CHECKS-new-ci-runs` → CHECKS-001, `CHECKS-new-no-result-without-pr` → CHECKS-002, `CHECKS-new-scripts-tested` → CHECKS-003, `CHECKS-new-template-probe` → CHECKS-004, `CHECKS-new-site-builds` → CHECKS-005, `CHECKS-new-quest-format` → CHECKS-006, `CHECKS-new-quest-hints-are-words` → CHECKS-007.
+  - `harness/specs/lab/new-game.md`: `NEWGAME-new-create` → NEWGAME-001, `NEWGAME-new-lockfile` → NEWGAME-002, `NEWGAME-new-works-unedited` → NEWGAME-003, `NEWGAME-new-refuse` → NEWGAME-004, `NEWGAME-new-next-steps` → NEWGAME-005, `NEWGAME-new-dev` → NEWGAME-006, `NEWGAME-new-dev-list` → NEWGAME-007, `NEWGAME-new-inv-copy` → NEWGAME-INV-1.
+  - `harness/specs/lab/preview.md`: `PREVIEW-new-site` → PREVIEW-001, `PREVIEW-new-subfolder` → PREVIEW-002, `PREVIEW-new-missing-build` → PREVIEW-003, `PREVIEW-new-empty-games` → PREVIEW-004, `PREVIEW-new-serve` → PREVIEW-005, `PREVIEW-new-publish` → PREVIEW-006, `PREVIEW-new-main-only` → PREVIEW-007.
+  - All 22 lines are merged. None is left unexecuted.
+- **Checks that outlive this plan.** None was added. Everything in the verify script that guards against a real regression already runs for good: the script tests under `scripts/`, and the probe game, site and quest steps of the `check` job. The rest of the verify script proves facts about this Milestone (a file exists, a setting is on) and retires with the plan. This follows Tim's choice on 2026-12-21 to keep enforcement light.
+- **For the LAB.2 planner:** one note under the Initiative's Milestone Document Index.
 
 ## Agent Instructions
 

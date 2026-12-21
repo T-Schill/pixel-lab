@@ -47,6 +47,7 @@ pixel-lab/
   scripts/              # the lab's own tools, such as `new-game` and the preview site build
   harness/
     decisions/          # the big choices, written down: what we picked and why
+    specs/              # what the lab's own tools do, one short page each
     guides/             # how-to guides, such as how to write a quest card
   .formwork/plans/      # how the lab is planned: research and the learning path
   .github/workflows/    # CI: checks every pull request, and publishes the preview site

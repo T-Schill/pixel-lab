@@ -19,7 +19,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 /** The folder that is checked when none is given. */
-export const QUESTS_FOLDER = "quests";
+const QUESTS_FOLDER = "quests";
 
 /** Where the format is written down. Printed when a card fails. */
 const GUIDE = "harness/guides/quest-cards.md";
@@ -36,6 +36,9 @@ const HINT_NAMES = ["Hint 1", "Hint 2", "Hint 3"];
 
 /** A line that opens or closes a fenced code block: three or more ` or ~. */
 const FENCE = /^ {0,3}(`{3,}|~{3,})/;
+
+/** A fence anywhere in a hint: at the margin, under a list item, or inside a quote. */
+const HINT_FENCE = /^[\s>]*(`{3,}|~{3,})/;
 
 function sentenceList(items) {
   return items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items.at(-1)}` : items.join("");
@@ -104,13 +107,13 @@ function checkHints(text) {
     if (block.words === "") {
       problems.push(`The hint ${label(block, index)} is empty: a hint needs some words in it.`);
     }
-    if (block.words.split("\n").some((line) => FENCE.test(line))) {
+    if (block.words.split("\n").some((line) => HINT_FENCE.test(line))) {
       problems.push(`The hint ${label(block, index)} has a code block in it: hints are words, never code.`);
     }
   });
 
   const outsideHints = text.replace(/<details\b[^>]*>[\s\S]*?<\/details>/gi, "");
-  if (outsideHints.split("\n").some((line) => FENCE.test(line))) {
+  if (outsideHints.split("\n").some((line) => HINT_FENCE.test(line))) {
     problems.push('There is a code block under "## Hints": hints are words, never code.');
   }
   return problems;

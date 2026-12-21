@@ -24,12 +24,3 @@ This command writes one file: the card. It changes nothing else, and it never to
 6. **Write the card** at `quests/module-<N>/<slug>.md`. Make the module folder if it is not there. The slug is the quest's name in small letters, numbers and dashes. If a card with that name exists, stop and ask Tim before you change it.
 7. **Run the check:** `node scripts/check-quests.mjs`. If it names a problem in your card, fix the card and run it again until it passes. If it names a problem in another card, leave that card alone and tell Tim.
 8. **Show Tim the card.** Give the path and the full text. Say that the file is not committed, so he can edit it, commit it or delete it. Do not commit it yourself unless he asks.
-
-## What a good card does
-
-- The goal is one sentence in her words.
-- She can tick every done-when item herself, by looking at her game or at what she did.
-- The predict-first question has her read code that already exists and say what will happen, before she changes anything.
-- Hint 1 is a question. Hint 2 says where to look. Hint 3 is a near-solution in plain words. No hint holds code, and none gives her a line to copy.
-- It speaks to her as "you", in short, warm, plain sentences a child under 13 can read alone. It names nobody.
-- Nothing on the card is the answer.

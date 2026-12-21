@@ -1,7 +1,7 @@
 // Tests for check-quests.mjs.
 //
 // The cards here are written to a temp folder, never into the lab's own
-// quests/ folder. The last test reads the lab's real cards and changes nothing.
+// quests/ folder.
 
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -9,8 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 
-import { checkCard, checkPath, findCards, main, QUESTS_FOLDER } from "./check-quests.mjs";
-import { REPO_ROOT } from "./new-game.mjs";
+import { checkCard, checkPath, findCards, main } from "./check-quests.mjs";
 
 /** A card that follows every rule. Each broken card below is this one with one thing changed. */
 const GOOD_CARD = `# Quest: Make the cat jump
@@ -190,6 +189,15 @@ test("a code block inside a hint fails, and the hint is named", () => {
   assert.match(checkCard(tildes).join("\n"), /"Hint 2" has a code block/);
   const between = change("<details>\n<summary>Hint 2</summary>", `${fence}\nthe answer\n${fence}\n\n<details>\n<summary>Hint 2</summary>`);
   assert.match(checkCard(between).join("\n"), /code block under "## Hints"/);
+
+  // A fence under a list item or inside a quote is drawn as code too.
+  const hint3 = "Check the key, and check that the cat is standing on the floor. Then push the cat upwards.";
+  const underStep = change(hint3, `1. Type this:\n\n    ${fence}ts\n    body.setVelocityY(-400);\n    ${fence}`);
+  const underBullet = change(hint3, `- Type this:\n\n\t${fence}ts\n\tbody.setVelocityY(-400);\n\t${fence}`);
+  const inQuote = change(hint3, `> ${fence}ts\n> body.setVelocityY(-400);\n> ${fence}`);
+  for (const nested of [underStep, underBullet, inQuote]) {
+    assert.deepEqual(checkCard(nested), ['The hint "Hint 3" has a code block in it: hints are words, never code.']);
+  }
 });
 
 test("code outside the hints is fine, and a heading inside it is not read as a heading", () => {
@@ -327,13 +335,4 @@ test("every problem is printed on a line of its own, with the file and the rule"
   // The path is printed with forward slashes on every platform.
   assert.doesNotMatch(lines[0].slice(lines[0].indexOf("module-3")), /\\/);
   assert.doesNotMatch(result.err, /good-card/);
-});
-
-test("the lab's own quest cards follow the format", () => {
-  const folder = join(REPO_ROOT, QUESTS_FOLDER);
-  const cards = findCards(folder);
-  assert.ok(cards.includes("module-1/start-your-first-game.md"), "the first card is there");
-
-  const result = run(folder);
-  assert.equal(result.status, 0, result.err);
 });

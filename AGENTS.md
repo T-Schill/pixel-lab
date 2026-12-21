@@ -85,16 +85,7 @@ The live site is <https://t-schill.github.io/pixel-lab/>. It updates only from `
 
 ### Quest cards
 
-When you write or change a card under `quests/`, run the quest check:
-
-```sh
-pnpm check-quests                        # checks every card under quests/
-node scripts/check-quests.mjs <folder>   # checks cards somewhere else, such as a draft in a temp folder
-```
-
-It fails and names the card and the rule when a card does not follow the format in `harness/guides/quest-cards.md`, or when a hint holds a fenced code block. Files named `README.md` are not cards and are skipped. The `check` job runs it last (`node scripts/check-quests.mjs`).
-
-The check tests a card's shape only. Whether a card is kind, clear and free of answers is for the writer and the parent to judge.
+When you write or change a card under `quests/`, run `pnpm check-quests`. The `check` job runs the same check last. The format and the check are described in `harness/guides/quest-cards.md`.
 
 ## Commands for the parent
 

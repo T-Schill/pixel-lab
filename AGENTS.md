@@ -39,7 +39,7 @@ Everything pushed here is public for good.
 | `scripts/` | The parent's | The lab's own tools. Plain Node (`.mjs`, standard library only), with `*.test.mjs` tests beside them. The one tool that is not a script here is `pnpm site:serve`, which runs Vite's preview server with the settings in `vite.config.mjs` at the root. |
 | `quests/` | The parent's | Quest cards the learner reads, one small mission each, at `quests/module-<N>/<slug>.md`. `quests/README.md` tells her how a quest works. An agent drafts a card only when the parent asks, and follows `harness/guides/quest-cards.md`. |
 | `harness/` | The parent's | `harness/decisions/` holds the accepted decision records (ADRs). `harness/guides/` holds how-to guides: `quest-cards.md` is the card format and the writing rules. |
-| `.claude/skills/` | The parent's | The parent's Claude commands, one folder each (see Commands for the parent). |
+| `.claude/skills/` | The parent's | The parent's Claude commands for preparing lessons, one folder each: `/quest-draft`, `/hint-tiers`, `/review-her-branch`, `/explain-for-kids`. The `description` at the top of each `SKILL.md` says what the command does. They follow the teaching rules, none writes under `games/`, and the learner never runs them. |
 | `.formwork/plans/` | The parent's | Research, the Initiative and the Milestone plans. Read the active plan before starting planned work. |
 
 `games/*` and `examples/*` are pnpm workspace packages. Each game is its own Vite app. `pnpm dev <name>` at the repo root runs one of them, and `pnpm dev` on its own lists them.
@@ -80,19 +80,6 @@ The live site is <https://t-schill.github.io/pixel-lab/>. It updates only from `
 ### Quest cards
 
 When you write or change a card under `quests/`, run `pnpm check-quests`. The `check` job runs the same check last. The format and the check are described in `harness/guides/quest-cards.md`.
-
-## Commands for the parent
-
-Four Claude commands help the parent prepare lessons. Each is a project skill in `.claude/skills/<name>/SKILL.md`, and each follows the teaching rules above. None of them writes or changes anything under `games/`.
-
-| Command | What it does |
-|---|---|
-| `/quest-draft <module> <topic>` | Drafts one quest card in `quests/module-<N>/`, runs the quest check, and shows the card. It writes the card file only. |
-| `/hint-tiers <where she is stuck>` | Writes three hints in words (a question, where to look, a near-solution) as text for the parent. It writes no file unless the parent asks for the hints to go on a card. |
-| `/review-her-branch <branch>` | Reads what the learner changed under `games/` on a branch and writes notes for the parent: what she did, questions to ask her, and one improvement. It changes no file and writes no corrected code. |
-| `/explain-for-kids <concept>` | Explains one concept for the parent to pass on, with a comparison to the Scratch idea she knows and a question to check it landed. |
-
-The learner never runs these. They are for the parent's sessions on his own computer.
 
 ## How changes land
 

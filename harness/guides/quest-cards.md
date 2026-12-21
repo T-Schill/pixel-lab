@@ -93,7 +93,7 @@ She is asked to try for ten to fifteen minutes, with the debugging steps in `que
 
 ## Writing rules
 
-- **One concept per card.** A card teaches one new idea. If a quest needs two, write two cards.
+- **One concept per card.** A card teaches one new idea. If a quest needs two, write two cards. The first card of module 1 is the one exception: it covers her whole first day (run a game, change a value, save the work), so that she ends the day with something working and committed. It is longer than a card should be, so do not copy its length.
 - **Done-when items she can tick herself.** Each item is something she can see or do without asking anyone: "Pressing SPACE makes the cat jump", not "The jump code is correct". Keep the list short. A box she has ticked (`- [x]`) still passes the check, so a card she has worked through stays valid.
 - **The predict-first question comes before any change.** It asks her to read existing code and say what will happen, before she runs or edits anything. Ask about something she can then try, so she finds out whether she was right.
 - **The card speaks to her as "you" and names nobody.** The goal line is the one place written as "I", because it is the goal in her words. No names, of people or of places, go on a card: this repository is public.

@@ -47,7 +47,7 @@ probe_new_game() {
 
 serve_and_fetch() {
     local port=8123 pid ok=1 dir name asset
-    node scripts/serve-site.mjs --port "$port" > /dev/null 2>&1 &
+    node node_modules/vite/bin/vite.js preview --port "$port" --bypass-lock > /dev/null 2>&1 &
     pid=$!
     for _ in $(seq 1 40); do
         if curl -fsS "http://localhost:$port/" > /dev/null 2>&1; then ok=0; break; fi

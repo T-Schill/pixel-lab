@@ -36,7 +36,7 @@ Everything pushed here is public for good.
 | `games/` | The learner's | Her games, one folder each. Agents leave it alone unless the parent asks (teaching rule 1). |
 | `examples/` | The parent's | Example games she reads and learns from. `examples/hello-world/` is the first. |
 | `templates/` | The parent's | `templates/new-game/` is the starter game that `pnpm new-game <name>` copies into `games/<name>/`. It is not a workspace package, so nothing installs or builds it in place. |
-| `scripts/` | The parent's | The lab's own tools. Plain Node (`.mjs`, standard library only), with `*.test.mjs` tests beside them. |
+| `scripts/` | The parent's | The lab's own tools. Plain Node (`.mjs`, standard library only), with `*.test.mjs` tests beside them. The one tool that is not a script here is `pnpm site:serve`, which runs Vite's preview server with the settings in `vite.config.mjs` at the root. |
 | `quests/` | The parent's | Quest cards the learner reads, one small mission each, at `quests/module-<N>/<slug>.md`. `quests/README.md` tells her how a quest works. An agent drafts a card only when the parent asks, and follows `harness/guides/quest-cards.md`. |
 | `harness/` | The parent's | `harness/decisions/` holds the accepted decision records (ADRs). `harness/guides/` holds how-to guides: `quest-cards.md` is the card format and the writing rules. |
 | `.claude/skills/` | The parent's | The parent's Claude commands, one folder each (see Commands for the parent). |
@@ -71,7 +71,7 @@ pnpm site          # builds every game, then assembles site/ with an index page
 pnpm site:serve    # serves site/ at http://localhost:4173/ (--port <n> for another port)
 ```
 
-`pnpm site` fails and names the game when a game has no build or two games share a name. `site/` is ignored by git: never commit it. Stop `pnpm site:serve` when you are done, and stop only the server you started.
+`pnpm site` fails and names the game when a game has no build or two games share a name. `site/` is ignored by git: never commit it. `pnpm site:serve` is Vite's preview server, and Vite allows one per repo at a time. Stop it when you are done, and stop only the server you started.
 
 The `check` job assembles the site after the build (`node scripts/build-site.mjs`) and attaches it to the run as the `site` artifact, kept for 7 days. That copy also holds the probe game.
 

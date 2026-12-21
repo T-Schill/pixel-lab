@@ -23,6 +23,8 @@ Two differences from the Initiative, both settled with Tim on 2026-12-20. The In
 
 **Amended 2026-12-21 (Tim).** The `games/` rule is a teaching default, not an enforced rule. The CI ownership check that LAB.1.1 built is removed, and the Claude settings deny rule is no longer a deliverable. Tim may use Claude on the learner's games when the two of them work together in his session. ADR-003 carries the relaxed rule. The lines of this plan that described the check and the deny rule were removed or reworded in the same commit, and the three verification blocks that tested them carry declared amendments (LAB.1.1, LAB.1.1.1, LAB.1.1.2).
 
+**Amended 2026-12-21 (Tim), second change.** `pnpm site:serve` runs Vite's preview server, not a hand-written one. LAB.1.3 first built `scripts/serve-site.mjs` (about 450 lines with its tests) because this plan allowed no root dependency. The blind review of pull request 8 found it duplicated Vite's server, and Tim chose to switch. The no-root-dependency rule is lifted for Vite alone, which every game already depends on. The script and its tests are deleted, a root `vite.config.mjs` holds the settings, and two verification blocks carry declared amendments (LAB.1.3, LAB.1.3.1).
+
 **Branch:** `milestone/lab-1`
 **Base:** `main`
 
@@ -95,7 +97,6 @@ README.md                             quests/module-1/           her first card 
 .formwork/                            scripts/
                                         new-game.mjs, dev.mjs    create a game, run a game         (LAB.1.2)
                                         build-site.mjs           assemble the preview site         (LAB.1.3)
-                                        serve-site.mjs           look at the site on localhost     (LAB.1.3)
                                         check-quests.mjs         card format check                 (LAB.1.4)
                                         *.test.mjs               tests for each, run by `pnpm test`
                                       harness/decisions/         0001, 0002, 0003                  (LAB.1.1)
@@ -106,6 +107,7 @@ README.md                             quests/module-1/           her first card 
                                       .github/workflows/ci.yml   + probe game, site, quests
                                       .github/workflows/preview.yml   publish site on merge to main (LAB.1.3)
                                       pnpm-workspace.yaml        games/* and examples/*
+                                      vite.config.mjs            settings for `pnpm site:serve`    (LAB.1.3)
 ```
 
 How the pieces connect:
@@ -127,7 +129,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 
 **Milestone-scoped invariants:**
 - No Phase commits a game under `games/`. Probe games made to prove `new-game` are created in the working tree or in CI and removed; they are never committed.
-- No Phase adds a dependency to the root `package.json`. The lab's scripts are plain Node (`.mjs`, standard library only) and their tests use `node --test`.
+- No Phase adds a dependency to the root `package.json`, with one exception: Vite as a dev dependency, for `pnpm site:serve` (amended 2026-12-21; every game already depends on the same version). The lab's own scripts are plain Node (`.mjs`, standard library only) and their tests use `node --test`.
 - No Phase adds a secret, and no workflow in this Milestone reads one.
 - The preview is not proved live in this Milestone (Tim, 2026-12-20). It is proved locally and by the CI build. No Phase adds a pull-request preview site.
 
@@ -156,6 +158,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 | Who turns GitHub Pages on | Claude, after asking Tim in the session, with the T-Schill `gh` login. It is a repository setting only that account can change | decided | Tim | 2026-12-20 |
 | Build order | Safest order. The learner uses nothing from LAB.1 before it closes: agent rules and checks first, then the template, the preview, the quest cards | decided | Tim | 2026-12-20 |
 | How the preview is proved | Locally (build the site, serve it on localhost, load each game) and by the CI build on every pull request. The live site is not a gate. No pull-request preview sites | decided | Tim | 2026-12-20 |
+| The local preview server | Vite's preview server (`vite preview`, with settings in a root `vite.config.mjs`), not a hand-written one. The blind review of pull request 8 raised it, and Tim chose to switch | decided | Tim | 2026-12-21 |
 | A Claude settings deny rule for `games/` | Withdrawn. LAB.1.1 built it as a second layer under the CI check. Tim relaxed the rule, and neither layer is part of the plan now | decided | Tim | 2026-12-21 |
 | How strictly the `games/` rule is held | As a teaching default, not an enforced rule. No CI check, guard or permission rule polices it. Tim may use Claude on her games when the two of them work together in his session (ADR-003, amended) | decided | Tim | 2026-12-21 |
 | The template and the first card | The template is the `hello-world` game. The first card is "Start your first game" (module 1) | preference | Proposed with the breakdown; Tim approved the breakdown | 2026-12-20 |
@@ -587,8 +590,8 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
   - fails if two games share a folder name;
   - empties `site/`, copies each `dist/` to `site/<name>/`, and writes `site/index.html` with two headed lists, games first and examples second, each entry a relative link (`./<name>/`). When `games/` holds no game, the index says so in one line.
   Games already build with a relative base (`examples/hello-world/vite.config.ts:5`), so they run from a subfolder as they are.
-- **`scripts/serve-site.mjs`**, wired as `"site:serve": "node scripts/serve-site.mjs"`: a small static file server for `site/` using only Node's standard library, on port 4173 unless `--port` is given. It serves `index.html` for a folder path, sets the content type for `.html`, `.js`, `.css`, `.json`, `.png`, `.jpg`, `.svg`, `.ogg`, `.mp3` and `.wav`, and refuses paths that leave `site/`.
-- **Tests** (`scripts/build-site.test.mjs`, `scripts/serve-site.test.mjs`): against a temp layout with fake built games, the site has one folder per game and an index linking each; a game without `dist/` fails by name; a duplicate name fails; the server returns the index and a nested file, and returns 404 for a path outside the folder.
+- **`pnpm site:serve`** (amended 2026-12-21) is wired as `"site:serve": "vite preview"` and runs Vite's preview server on `site/`. A root `vite.config.mjs` holds the settings: `appType: "mpa"` so a wrong address is a 404 and not the home page, `build.outDir: "site"`, and a preview server on `127.0.0.1`, port 4173, with `strictPort`. `pnpm site:serve --port <n>` uses another port, and `http://localhost:<port>/` works as well. Vite is a dev dependency of the root package at the version the games use. This replaces `scripts/serve-site.mjs`, the hand-written server this Phase first built. Two differences from it: Vite allows one preview server per project at a time (the verification blocks pass `--bypass-lock`), and it answers `/<name>` without the closing slash with a 404, where the old server and GitHub Pages redirect.
+- **Tests** (`scripts/build-site.test.mjs`): against a temp layout with fake built games, the site has one folder per game and an index linking each; a game without `dist/` fails by name; a duplicate name fails. The server is Vite's and has no tests of its own here; the verification blocks fetch the index, each game page and each game script through it.
 - **`.gitignore`:** add `site/`.
 - **`ci.yml`:** after build, run `node scripts/build-site.mjs`, then upload `site/` as a run artifact with `actions/upload-artifact` (7 days' retention). The site then includes the CI probe game, which is fine for an artifact.
 - **`.github/workflows/preview.yml`:** triggers `push` to `main` and `workflow_dispatch`. A build job installs with the frozen lockfile, runs `pnpm site`, and uploads `site/` with `actions/upload-pages-artifact`. A deploy job needs the build job, runs only when `github.ref == 'refs/heads/main'`, uses the `github-pages` environment, has `pages: write` and `id-token: write`, and calls `actions/deploy-pages`. A `concurrency` group keeps one publish at a time. The permissions and environment name are from GitHub's docs ("Using custom workflows with GitHub Pages": https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). It does not create a probe game.
@@ -627,7 +630,7 @@ test_condition() {
 pnpm_run() { if command -v pnpm > /dev/null 2>&1; then pnpm "$@"; else corepack pnpm "$@"; fi; }
 serve_and_fetch() {
     local port=8123 pid ok=1 dir name asset
-    node scripts/serve-site.mjs --port "$port" > /dev/null 2>&1 &
+    node node_modules/vite/bin/vite.js preview --port "$port" --bypass-lock > /dev/null 2>&1 &
     pid=$!
     for _ in $(seq 1 40); do
         if curl -fsS "http://localhost:$port/" > /dev/null 2>&1; then ok=0; break; fi
@@ -686,7 +689,7 @@ The whole Phase is one Task.
 
 **Deliverables:**
 - [x] `scripts/build-site.mjs` and `scripts/build-site.test.mjs`
-- [x] `scripts/serve-site.mjs` and `scripts/serve-site.test.mjs`
+- [x] `vite.config.mjs` at the root, and Vite as a root dev dependency (amended 2026-12-21; they replace `scripts/serve-site.mjs` and its tests)
 - [x] Root scripts `site` and `site:serve`; `site/` in `.gitignore`
 - [x] The site step and artifact upload in `.github/workflows/ci.yml`
 - [x] `.github/workflows/preview.yml`
@@ -718,7 +721,7 @@ test_condition() {
 pnpm_run() { if command -v pnpm > /dev/null 2>&1; then pnpm "$@"; else corepack pnpm "$@"; fi; }
 serve_and_fetch() {
     local port=8123 pid ok=1 dir name asset
-    node scripts/serve-site.mjs --port "$port" > /dev/null 2>&1 &
+    node node_modules/vite/bin/vite.js preview --port "$port" --bypass-lock > /dev/null 2>&1 &
     pid=$!
     for _ in $(seq 1 40); do
         if curl -fsS "http://localhost:$port/" > /dev/null 2>&1; then ok=0; break; fi
@@ -738,7 +741,8 @@ serve_and_fetch() {
 
 echo "=== Task Verification: LAB.1.3.1 ==="
 test_condition "root scripts site and site:serve exist" node -e "const s=require('./package.json').scripts;process.exit(s.site&&s['site:serve']?0:1)"
-test_condition "the site scripts have tests" bash -c 'test -f scripts/build-site.test.mjs && test -f scripts/serve-site.test.mjs'
+test_condition "the site build has tests" test -f scripts/build-site.test.mjs
+test_condition "site:serve runs Vite's preview server with the lab's settings" bash -c 'grep -q "\"site:serve\": \"vite preview\"" package.json && test -f vite.config.mjs'
 test_condition "the script tests pass" node --test "scripts/**/*.test.mjs"
 test_condition "pnpm site builds and assembles the site" pnpm_run site
 test_condition "the site has an index and the hello-world game" bash -c 'test -f site/index.html && test -f site/hello-world/index.html'
@@ -1052,7 +1056,7 @@ probe_new_game() {
 
 serve_and_fetch() {
     local port=8123 pid ok=1 dir name asset
-    node scripts/serve-site.mjs --port "$port" > /dev/null 2>&1 &
+    node node_modules/vite/bin/vite.js preview --port "$port" --bypass-lock > /dev/null 2>&1 &
     pid=$!
     for _ in $(seq 1 40); do
         if curl -fsS "http://localhost:$port/" > /dev/null 2>&1; then ok=0; break; fi
@@ -1152,15 +1156,15 @@ Close-out runs this script twice. The first run comes before the spec files exis
 | `examples/hello-world/` | Move | LAB.1.1 | From `games/hello-world/` |
 | `games/README.md` | Create | LAB.1.1 | The learner's folder signpost, written once in its final form |
 | `pnpm-workspace.yaml` | Modify | LAB.1.1 | Add `examples/*` |
-| `pnpm-lock.yaml` | Modify | LAB.1.1 | Follows the move |
-| `package.json` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Root scripts: `test`, `new-game`, `dev`, `site`, `site:serve`, `check-quests` |
+| `pnpm-lock.yaml` | Modify | LAB.1.1, LAB.1.3 | Follows the move; gains the root's Vite entry |
+| `package.json` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Root scripts: `test`, `new-game`, `dev`, `site`, `site:serve`, `check-quests`; Vite as a dev dependency |
 | `.github/workflows/ci.yml` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Probe game, site, quest check |
 | `README.md` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Layout, run instructions, preview address, status |
 | `templates/new-game/` | Create | LAB.1.2 | What `new-game` copies |
 | `scripts/new-game.mjs`, `.test.mjs` | Create | LAB.1.2 | Create a game |
 | `scripts/dev.mjs`, `.test.mjs` | Create | LAB.1.2 | Run one game from the root |
 | `scripts/build-site.mjs`, `.test.mjs` | Create | LAB.1.3 | Assemble the preview site |
-| `scripts/serve-site.mjs`, `.test.mjs` | Create | LAB.1.3 | Show the site on localhost |
+| `vite.config.mjs` | Create | LAB.1.3 | Settings for `pnpm site:serve` (Vite's preview server) |
 | `.gitignore` | Modify | LAB.1.3 | Ignore `site/` |
 | `.github/workflows/preview.yml` | Create | LAB.1.3 | Publish on merge to `main` |
 | `harness/guides/quest-cards.md` | Create | LAB.1.4 | Card format and writing rules |

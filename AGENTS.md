@@ -59,7 +59,7 @@ The `check` job also runs the ownership check:
 node scripts/check-ownership.mjs <base> <head>
 ```
 
-It fails when a non-merge commit in the range changes a path under `games/` and was made by an agent: its author is `formwork-bot`, or its message has a `Co-authored-by:` line naming an AI tool. `games/README.md` is the only file there an agent commit may change. (`games/hello-world/` is also let through, for the one-time move to `examples/`.) Run it yourself after you commit, with `origin/main` and `HEAD`.
+It fails when an agent commit in the range changes anything under `games/` other than `games/README.md`. The exact rules are at the top of the script. Run it yourself after you commit, with `origin/main` and `HEAD`.
 
 ## How changes land
 

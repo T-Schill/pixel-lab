@@ -192,8 +192,10 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
   - `ADDS CHECKS-new-ci-runs` — WHEN a pull request is opened or updated, or a commit lands on `main`, the `check` job SHALL install with the frozen lockfile and then typecheck, test and build every game in `games/` and `examples/`.
   - `ADDS CHECKS-new-no-result-without-pr` — WHILE a pushed branch has no open pull request, the lab SHALL report no check result for it.
   - `ADDS CHECKS-new-scripts-tested` — WHEN `pnpm test` runs at the repo root, the lab SHALL run the tests of its own scripts as well as every game's tests.
-  - `ADDS CHECKS-new-ownership-fail` — IF a commit in the range under check is not a merge commit, changes a path under `games/` other than `games/README.md` or `games/hello-world/`, and either has `formwork-bot` as its author or carries an AI co-author line, THEN the `check` job SHALL fail and name the commit and the paths.
+  - `ADDS CHECKS-new-ownership-fail` — IF a commit in the range under check changes a path under `games/` other than `games/README.md` or `games/hello-world/`, and either has `formwork-bot` as its author or carries a co-author line naming `formwork-bot` or an AI tool, THEN the `check` job SHALL fail and name the commit and the paths.
   - `ADDS CHECKS-new-ownership-pass` — WHEN no commit in the range under check meets that condition, the ownership check SHALL pass.
+  - `ADDS CHECKS-new-ownership-merge` — WHEN a commit in the range under check is a merge commit, the ownership check SHALL count as changed only the paths where the merge's result differs from every one of its parents.
+  - Amended in the review of pull request 5: `CHECKS-new-ownership-fail` no longer excludes merge commits, and it counts a `formwork-bot` co-author line. `CHECKS-new-ownership-merge` is new. A merge that only brings commits in changes no path of its own, so it still passes.
   - Note for the spec: the `games/hello-world/` exemption exists for the one-time move in this Phase. The name can never be the learner's, because `new-game` refuses it. Once LAB.1 is on `main` the exemption does nothing, and LAB.2 planning may remove it with a `CHANGES` line.
 
 **Review Tool Updates:**
@@ -350,6 +352,7 @@ Implementation notes:
 - **`ci.yml`:** set `fetch-depth: 0` on the checkout step, and add a step after install that runs the script with the pull request's base and head commits, or the before and after commits of a push to `main`:
   `BASE: ${{ github.event.pull_request.base.sha || github.event.before }}` and `HEAD: ${{ github.event.pull_request.head.sha || github.sha }}`.
 - **`README.md`:** the folder tree shows `examples/hello-world/`, `games/` as the learner's, and `harness/decisions/`. Every `games/hello-world` mention becomes `examples/hello-world`. Leave the run instructions for LAB.1.2.
+- **Amended in the review of pull request 5.** Two notes above describe the check as first built. Merge commits are no longer skipped: the script lists every commit in `base..head` and reads a merge's own changes with `git diff-tree -c`, because a merge an agent edits on the way in would otherwise pass. A `Co-authored-by:` line naming `formwork-bot` also marks an agent commit. The test case "a merge commit is skipped" became two: a clean merge by the agent passes, and an agent merge that edits `games/` fails.
 
 **Loop:** `generate-test-repair`
 

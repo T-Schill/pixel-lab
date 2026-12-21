@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { isAgentCommit, isProtectedPath, listCommits } from "./check-ownership.mjs";
+import { isAgentCommit, isProtectedPath } from "./check-ownership.mjs";
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "check-ownership.mjs");
 
@@ -124,6 +124,8 @@ test("the co-author line is matched in any letter case, for each AI tool", () =>
   assert.equal(isAgentCommit(byHuman("Add a jump\n\nCO-AUTHORED-BY: Codex <codex@example.com>")), true);
   assert.equal(isAgentCommit(byHuman("Add a jump\n\nCo-authored-by: Gemini <gemini@example.com>")), true);
   assert.equal(isAgentCommit(byHuman("Add a jump\n\nCo-authored-by: A Helper <helper@openai.example.com>")), true);
+  // GitHub writes this line when a person applies a review suggestion the agent account posted.
+  assert.equal(isAgentCommit(byHuman(`Apply a suggestion\n\nCo-authored-by: ${BOT.name} <${BOT.email}>`)), true);
   // A human co-author is not an agent, and neither is a message that only mentions an AI tool.
   assert.equal(isAgentCommit(byHuman("Add a jump\n\nCo-authored-by: A Parent <parent@example.com>")), false);
   assert.equal(isAgentCommit(byHuman("Draw the gemini constellation")), false);
@@ -179,26 +181,39 @@ test("an agent commit that moves a file out of games/ fails", (t) => {
   assert.ok(output.includes("games/space-cats/src/main.ts"));
 });
 
-test("a merge commit is skipped", (t) => {
-  const dir = makeRepo(t);
-
-  // Her branch: a human commit under games/.
+/** Her branch holds a human commit under games/. Main moves on, and is left checked out. */
+function makeHerBranch(dir) {
   git(dir, HUMAN, "switch", "--quiet", "--create", "her-branch");
   commit(dir, HUMAN, "Add my game", { "games/space-cats/src/main.ts": "// mine\n" });
-
-  // Meanwhile main moves on, then the agent account merges her branch.
   git(dir, HUMAN, "switch", "--quiet", "main");
   commit(dir, BOT, "Add a script", { "scripts/tool.mjs": "// tooling\n" });
-  git(dir, BOT, "merge", "--quiet", "--no-ff", "--message", "Merge her-branch", "her-branch");
-  const mergeHash = git(dir, BOT, "rev-parse", "--short", "HEAD");
-  assert.equal(git(dir, BOT, "log", "-1", "--format=%an"), "formwork-bot", "the merge is authored by the agent");
+}
 
-  const hashes = listCommits("base", "HEAD", dir).map((entry) => entry.hash);
-  assert.equal(hashes.length, 2, "her commit and the script commit are checked");
-  assert.ok(!hashes.includes(mergeHash), "the merge commit is not checked");
+test("a clean merge by the agent passes", (t) => {
+  const dir = makeRepo(t);
+  makeHerBranch(dir);
+  git(dir, BOT, "merge", "--quiet", "--no-ff", "--message", "Merge her-branch", "her-branch");
 
   const { code, output } = runCheck(dir, "base", "HEAD");
   assert.equal(code, 0, output);
+  assert.match(output, /3 commit\(s\) checked/, "the merge is checked along with the two commits");
+});
+
+test("an agent merge that edits games/ fails", (t) => {
+  const dir = makeRepo(t);
+  makeHerBranch(dir);
+  git(dir, BOT, "merge", "--quiet", "--no-ff", "--no-commit", "her-branch");
+  const hash = commit(dir, BOT, "Merge her-branch", {
+    "games/space-cats/src/main.ts": "// not hers any more\n",
+    "games/space-cats/src/added.ts": "// not hers\n",
+  });
+
+  const { code, output } = runCheck(dir, "base", "HEAD");
+  assert.equal(code, 1, output);
+  assert.match(output, /1 agent commit\(s\) changed games\//, "only the merge is flagged, not her commit");
+  assert.ok(output.includes(hash.slice(0, 7)), "the output names the merge commit");
+  assert.ok(output.includes("games/space-cats/src/main.ts"), "the output names the file the merge rewrote");
+  assert.ok(output.includes("games/space-cats/src/added.ts"), "the output names the file the merge added");
 });
 
 test("an empty range passes", (t) => {

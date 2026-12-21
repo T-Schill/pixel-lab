@@ -12,4 +12,4 @@ Put your game's name where it says `<name>`. Use small letters, with dashes wher
 
 That makes a new folder here, `games/<name>/`, with a small game that already works. Change it until it is your game.
 
-The code in this folder is written by you. Nobody else writes it, and no AI writes it.
+The code in this folder is yours. You write it, and you can always ask for help.

@@ -9,7 +9,7 @@ The repo today is a starter scaffold: one game in `games/hello-world/`, one CI j
 
 When it is complete:
 
-- An AI agent working here reads written rules (`AGENTS.md`), and a check in CI fails when an agent commit touches the learner's folder.
+- An AI agent working here reads written rules (`AGENTS.md`).
 - `games/` is the learner's and starts empty. The parent's games live in `examples/`.
 - `pnpm new-game <name>` creates a working game of her own, and CI proves on every run that the template still works.
 - Every merge to `main` publishes all games to a preview site on GitHub Pages.
@@ -20,6 +20,12 @@ When it is complete:
 It comes first because everything later runs on it, and none of the Initiative's open questions block it. No Phase waits on the learner.
 
 Two differences from the Initiative, both settled with Tim on 2026-12-20. The Initiative estimated five or six Phases; this plan has four, because the written rules land with the check that enforces them, and the Claude commands land with the card format two of them write. Preview hosting was a default there and is decided here; the Initiative's Grounding row is updated in the same commit as this plan's review fixes.
+
+**Amended 2026-12-21 (Tim).** The `games/` rule is a teaching default, not an enforced rule. The CI ownership check that LAB.1.1 built is removed, and the Claude settings deny rule is no longer a deliverable. Tim may use Claude on the learner's games when the two of them work together in his session. ADR-003 carries the relaxed rule. The lines of this plan that described the check and the deny rule were removed or reworded in the same commit, and the three verification blocks that tested them carry declared amendments (LAB.1.1, LAB.1.1.1, LAB.1.1.2).
+
+**Amended 2026-12-21 (Tim), second change.** `pnpm site:serve` runs Vite's preview server, not a hand-written one. LAB.1.3 first built `scripts/serve-site.mjs` (about 450 lines with its tests) because this plan allowed no root dependency. The blind review of pull request 8 found it duplicated Vite's server, and Tim chose to switch. The no-root-dependency rule is lifted for Vite alone, which every game already depends on. The script and its tests are deleted, a root `vite.config.mjs` holds the settings, and two verification blocks carry declared amendments (LAB.1.3, LAB.1.3.1).
+
+**Amended 2026-12-21 (Tim), review decisions.** Three more questions from the blind review were settled. The `check` job keeps uploading the `site` artifact. The "Commands for the parent" section of `AGENTS.md` is folded into the `.claude/skills/` layout row, which brings the file back under 100 lines. The first quest card stays one card, and the guide names it as the one exception to "one concept per card". No verification block changes for these.
 
 **Branch:** `milestone/lab-1`
 **Base:** `main`
@@ -91,21 +97,19 @@ package.json                          templates/new-game/        what `pnpm new-
 pnpm-workspace.yaml  (games/*)        quests/README.md           how cards work                    (LAB.1.4)
 README.md                             quests/module-1/           her first card                    (LAB.1.4)
 .formwork/                            scripts/
-                                        check-ownership.mjs      who changed games/                (LAB.1.1)
                                         new-game.mjs, dev.mjs    create a game, run a game         (LAB.1.2)
                                         build-site.mjs           assemble the preview site         (LAB.1.3)
-                                        serve-site.mjs           look at the site on localhost     (LAB.1.3)
                                         check-quests.mjs         card format check                 (LAB.1.4)
                                         *.test.mjs               tests for each, run by `pnpm test`
                                       harness/decisions/         0001, 0002, 0003                  (LAB.1.1)
                                       harness/guides/quest-cards.md                                (LAB.1.4)
                                       harness/specs/lab/         new-game, checks, preview         (born at close-out)
                                       AGENTS.md, CLAUDE.md       rules for agents                  (LAB.1.1)
-                                      .claude/settings.json      deny Claude's edits under games/  (LAB.1.1)
                                       .claude/skills/            four commands                     (LAB.1.4)
-                                      .github/workflows/ci.yml   + ownership, probe game, site, quests
+                                      .github/workflows/ci.yml   + probe game, site, quests
                                       .github/workflows/preview.yml   publish site on merge to main (LAB.1.3)
                                       pnpm-workspace.yaml        games/* and examples/*
+                                      vite.config.mjs            settings for `pnpm site:serve`    (LAB.1.3)
 ```
 
 How the pieces connect:
@@ -114,7 +118,7 @@ How the pieces connect:
 pnpm new-game <name> ──copies──> templates/new-game/ ──into──> games/<name>/ ──updates──> pnpm-lock.yaml
 
 pull request ──> ci.yml `check` job:
-    install (frozen) -> ownership check -> probe game from template -> typecheck -> test -> build
+    install (frozen) -> probe game from template -> typecheck -> test -> build
     -> assemble site -> quest format check
 
 merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub Pages
@@ -123,11 +127,11 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 ## Milestone Constraints
 
 **Milestone-scoped overrides:**
-- LAB.1.1 is the only Phase whose commits may touch `games/`: it moves `hello-world` out and adds `games/README.md`. This is the one time an agent commit changes that folder. After LAB.1.1 the standing rule in `AGENTS.md` applies with no exception.
+- LAB.1.1 is the only Phase whose commits may touch `games/`: it moves `hello-world` out and adds `games/README.md`. After LAB.1.1 no Phase of this Milestone changes that folder. (Amended 2026-12-21: outside this Milestone's Phases, the rule in `AGENTS.md` is a default the parent can set aside.)
 
 **Milestone-scoped invariants:**
 - No Phase commits a game under `games/`. Probe games made to prove `new-game` are created in the working tree or in CI and removed; they are never committed.
-- No Phase adds a dependency to the root `package.json`. The lab's scripts are plain Node (`.mjs`, standard library only) and their tests use `node --test`.
+- No Phase adds a dependency to the root `package.json`, with one exception: Vite as a dev dependency, for `pnpm site:serve` (amended 2026-12-21; every game already depends on the same version). The lab's own scripts are plain Node (`.mjs`, standard library only) and their tests use `node --test`.
 - No Phase adds a secret, and no workflow in this Milestone reads one.
 - The preview is not proved live in this Milestone (Tim, 2026-12-20). It is proved locally and by the CI build. No Phase adds a pull-request preview site.
 
@@ -135,7 +139,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 - `.github/workflows/ci.yml`, `package.json`, `README.md` and `AGENTS.md` are edited by more than one Phase. The Phases stack in order, and each Phase adds its own lines without rewriting an earlier Phase's.
 - LAB.1.3 reads the layout LAB.1.1 creates (`games/*` and `examples/*`), and its name-collision rule relies on LAB.1.2 (`new-game` refuses a name already used in either folder).
 - LAB.1.3 needs GitHub Pages turned on before this Milestone merges to `main`, or the first publish fails. Whoever is talking to Tim asks him, then runs one command with the T-Schill login: the Phase's executor when it runs interactively, or the orchestrating session before LAB.1.3 starts when the Phases run unattended (see LAB.1.3).
-- Once `.claude/settings.json` is committed (LAB.1.1), Claude's edit and write tools are denied under `games/`. `games/README.md` is therefore created through the shell (write the file elsewhere, then move it in).
+- (Amended 2026-12-21.) The Claude settings deny rule for `games/` is no longer part of this plan. Tim took the rule out of `.claude/settings.json` himself on 2026-12-21, because an agent does not loosen its own permission settings.
 - The Milestone verification script already exists at `verify/verify-milestone-lab-1.sh`, written with this plan. Phases do not edit it; a needed change is raised with Tim.
 
 **Supersedes research:**
@@ -146,6 +150,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 5. `research/ai-tutor-setup-investigation.md` (What Tim's Claude setup looks like) names a repo `CLAUDE.md` written for Tim → the rules live in `AGENTS.md`, which other tools also read, and `CLAUDE.md` is one line that imports it.
 6. `research/repo-shape-investigation.md` (ADR-002) says nothing personal is committed and names stay out → the record extracted in LAB.1.1 carries the rule Tim relaxed on 2026-12-20: her first name on her own work is fine; her school, the home address, contact details and photos stay out.
 7. `research/learning-path-research.md` (Quest cards) shows a card as loose `Goal:` and `Done when:` lines → cards use fixed headings (see LAB.1.4), because a format check needs something it can test.
+8. `research/ai-tutor-setup-investigation.md` (ADR-003, Decision) says Claude Code is used only for Tim's preparation and the learner's loop is AI-free → the record in `harness/decisions/` was amended on 2026-12-21: her writing her own code is a default, Tim may use Claude on her games when they work together in his session, and nothing enforces the rule.
 
 ## Grounding
 
@@ -155,7 +160,12 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 | Who turns GitHub Pages on | Claude, after asking Tim in the session, with the T-Schill `gh` login. It is a repository setting only that account can change | decided | Tim | 2026-12-20 |
 | Build order | Safest order. The learner uses nothing from LAB.1 before it closes: agent rules and checks first, then the template, the preview, the quest cards | decided | Tim | 2026-12-20 |
 | How the preview is proved | Locally (build the site, serve it on localhost, load each game) and by the CI build on every pull request. The live site is not a gate. No pull-request preview sites | decided | Tim | 2026-12-20 |
-| A Claude settings deny rule for `games/` | Included in LAB.1.1 as a second layer under the CI check | preference | Proposed with the breakdown; Tim approved the breakdown | 2026-12-20 |
+| The local preview server | Vite's preview server (`vite preview`, with settings in a root `vite.config.mjs`), not a hand-written one. The blind review of pull request 8 raised it, and Tim chose to switch | decided | Tim | 2026-12-21 |
+| The `site` artifact on every CI run | Kept. Nothing reads it automatically, but it lets Tim download the built site of any run for 7 days without checking the branch out | decided | Tim | 2026-12-21 |
+| The commands list in `AGENTS.md` | Folded into the `.claude/skills/` layout row: the four names, and a pointer to each skill's own description. The separate section repeated those descriptions | decided | Tim | 2026-12-21 |
+| The first card and "one concept per card" | One card for her first day, covering run, change and save. The guide names it as the one exception to the rule | decided | Tim | 2026-12-21 |
+| A Claude settings deny rule for `games/` | Withdrawn. LAB.1.1 built it as a second layer under the CI check. Tim relaxed the rule, and neither layer is part of the plan now | decided | Tim | 2026-12-21 |
+| How strictly the `games/` rule is held | As a teaching default, not an enforced rule. No CI check, guard or permission rule polices it. Tim may use Claude on her games when the two of them work together in his session (ADR-003, amended) | decided | Tim | 2026-12-21 |
 | The template and the first card | The template is the `hello-world` game. The first card is "Start your first game" (module 1) | preference | Proposed with the breakdown; Tim approved the breakdown | 2026-12-20 |
 | How a change is proved | `pnpm typecheck`, `pnpm test`, `pnpm build` at the root (`package.json:10-12`; the same three run in `.github/workflows/ci.yml:19-21`). Where a bare `pnpm` is missing, `corepack pnpm …` | decided | Repo files | 2026-12-20 |
 | When CI gives a result | On a pull request and on a push to `main` (`.github/workflows/ci.yml:3-6`). A pushed branch has no result until its pull request is opened | decided | Repo file | 2026-12-20 |
@@ -177,10 +187,9 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
 **Deliverables:**
 - [x] `AGENTS.md` with the teaching rules, the layout, what stays out of the repo, and how to verify a change; `CLAUDE.md` importing it
 - [x] `harness/decisions/` holding ADR-001, ADR-002 and ADR-003
-- [x] `.claude/settings.json` denying Claude's edit tools under `games/`
 - [x] `examples/hello-world/` (moved from `games/`), `games/README.md`, and a workspace that covers both folders
-- [x] `scripts/check-ownership.mjs` with tests, run by the `check` job
 - [x] Root `pnpm test` also runs the lab's script tests
+- Removed by the 2026-12-21 amendment: the `games/` ownership check (`scripts/check-ownership.mjs`, its tests and its CI step) and the Claude settings deny rule. This Phase built both. Both were taken out again before the Milestone merged. Tim removed the deny rule himself.
 
 **Implementation Details:**
 - This Phase has two Tasks with no shared files. They can run in either order.
@@ -192,11 +201,7 @@ merge to main ──> preview.yml: build every game -> assemble site/ -> GitHub 
   - `ADDS CHECKS-new-ci-runs` — WHEN a pull request is opened or updated, or a commit lands on `main`, the `check` job SHALL install with the frozen lockfile and then typecheck, test and build every game in `games/` and `examples/`.
   - `ADDS CHECKS-new-no-result-without-pr` — WHILE a pushed branch has no open pull request, the lab SHALL report no check result for it.
   - `ADDS CHECKS-new-scripts-tested` — WHEN `pnpm test` runs at the repo root, the lab SHALL run the tests of its own scripts as well as every game's tests.
-  - `ADDS CHECKS-new-ownership-fail` — IF a commit in the range under check changes a path under `games/` other than `games/README.md` or `games/hello-world/`, and either has `formwork-bot` as its author or carries a co-author line naming `formwork-bot` or an AI tool, THEN the `check` job SHALL fail and name the commit and the paths.
-  - `ADDS CHECKS-new-ownership-pass` — WHEN no commit in the range under check meets that condition, the ownership check SHALL pass.
-  - `ADDS CHECKS-new-ownership-merge` — WHEN a commit in the range under check is a merge commit, the ownership check SHALL count as changed only the paths where the merge's result differs from every one of its parents.
-  - Amended in the review of pull request 5: `CHECKS-new-ownership-fail` no longer excludes merge commits, and it counts a `formwork-bot` co-author line. `CHECKS-new-ownership-merge` is new. A merge that only brings commits in changes no path of its own, so it still passes.
-  - Note for the spec: the `games/hello-world/` exemption exists for the one-time move in this Phase. The name can never be the learner's, because `new-game` refuses it. Once LAB.1 is on `main` the exemption does nothing, and LAB.2 planning may remove it with a `CHANGES` line.
+  - Amended 2026-12-21: the three `CHECKS-new-ownership-*` lines were removed with the check itself. `checks.md` is born without them.
 
 **Review Tool Updates:**
 - N/A — project does not use automated review tools
@@ -217,12 +222,9 @@ pnpm_run() { if command -v pnpm > /dev/null 2>&1; then pnpm "$@"; else corepack 
 echo "=== Phase Verification: LAB.1.1 ==="
 test_condition "three decision records exist" bash -c 'test -f harness/decisions/0001-phaser-4-typescript-vite.md && test -f harness/decisions/0002-pnpm-monorepo-grown-on-demand.md && test -f harness/decisions/0003-ai-is-the-parents-teaching-assistant.md'
 test_condition "AGENTS.md exists and CLAUDE.md imports it" bash -c 'test -f AGENTS.md && grep -qx "@AGENTS.md" CLAUDE.md'
-test_condition "Claude settings deny edits under games/" node -e "const s=JSON.parse(require('fs').readFileSync('.claude/settings.json','utf8'));process.exit(s.permissions.deny.includes('Edit(/games/**)')?0:1)"
 test_condition "hello-world lives in examples/ and not in games/" bash -c 'test -f examples/hello-world/package.json && test ! -e games/hello-world'
 test_condition "games/README.md exists" test -f games/README.md
 test_condition "install works with the frozen lockfile" pnpm_run install --frozen-lockfile
-test_condition "the ownership check passes on this branch" node scripts/check-ownership.mjs origin/main HEAD
-test_condition "the check job runs the ownership check with full history" bash -c 'grep -q "fetch-depth: 0" .github/workflows/ci.yml && grep -q "check-ownership.mjs" .github/workflows/ci.yml'
 test_condition "typecheck passes" pnpm_run typecheck
 test_condition "tests pass, the script tests included" pnpm_run test
 test_condition "build passes" pnpm_run build
@@ -245,7 +247,6 @@ Phase LAB.1.1 complete
 - [x] The three decisions are records in `harness/decisions/`, each marked Accepted
 - [x] `AGENTS.md` states the teaching rules, and `CLAUDE.md` imports it
 - [x] `hello-world` runs from `examples/`, and `games/` holds only its README
-- [x] The `check` job fails for an agent commit under `games/` and passes for a human one (proved by the script's tests)
 - [x] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
 
 #### Task LAB.1.1.1: Agent rules and decision records
@@ -258,24 +259,23 @@ Writes the rules an agent reads before doing anything here, and files the three 
 - [x] `harness/decisions/0003-ai-is-the-parents-teaching-assistant.md`
 - [x] `AGENTS.md`
 - [x] `CLAUDE.md`
-- [x] `.claude/settings.json`
 
 Implementation notes:
 - **Decision records.** Copy each ADR section from its research file: ADR-001 from `research/engine-choice-investigation.md` (ADR Section), ADR-002 from `research/repo-shape-investigation.md` (ADR Section), ADR-003 from `research/ai-tutor-setup-investigation.md` (ADR Section). Keep the Context, Decision, Consequences, Alternatives Considered, Review Trigger and References headings. Put a `**Status:** Accepted (Tim, 2026-12-19)` line and a `**Source:**` line naming the research file at the top of each.
 - **ADR-001 is amended at extraction** (Supersedes research, items 3 and 4). The Decision says the kid-facing helper module is deferred until real friction shows up, and that read-before-write lessons, the template and the quest cards soften the first weeks instead. Its line on scaffolding says the lab's template follows `hello-world`'s layout. Add an "Amended at extraction (2026-12-20)" note saying what changed and why.
 - **ADR-002 is amended at extraction** (Supersedes research, items 1 and 6). The Decision names `examples/` for the parent's games beside `games/` for the learner's. The lines on personal details carry the relaxed rule. Add the same kind of note.
-- **ADR-003** is extracted as written.
+- **ADR-003** is extracted as written. (Amended 2026-12-21: the record was then amended in place. Its own "Amended 2026-12-21" section says what changed.)
 - **`AGENTS.md`**, at most about 80 lines, written for any AI agent working for the parent. Sections:
-  1. *What this is*: two lines, and that the learner does not use AI tools (ADR-003).
-  2. *Teaching rules*, numbered: (1) Her code is hers: never create, edit, complete or fix anything under `games/`. (2) Never complete a quest's TODO. (3) Hints come in three tiers and are words, never code. (4) Review her code for understanding, not style, one improvement at a time, as notes for the parent and never as edits. (5) Explanations are written for the parent to relay in his own words.
+  1. *What this is*: two lines, and that the learner has no AI tool of her own (ADR-003).
+  2. *Teaching rules*, numbered, and stated as defaults the parent can set aside (amended 2026-12-21): (1) Her code is hers: nothing under `games/` is created, edited, completed or fixed unless the parent asks. (2) A quest's TODO is left for the learner unless the parent asks. (3) Hints come in three tiers and are words, never code. (4) Review her code for understanding, not style, one improvement at a time, as notes for the parent and never as edits. (5) Explanations are written for the parent to relay in his own words.
   3. *What stays out of this public repo*: her school, the home address, contact details, photos. Documents say "the learner". Her art is public once pushed.
   4. *Layout*: `games/` (hers), `examples/` (the parent's), `scripts/`, `harness/`, `.formwork/plans/`.
-  5. *How to verify a change*: `pnpm typecheck`, `pnpm test`, `pnpm build`; `corepack pnpm …` where the bare command is missing; CI runs on pull requests and on `main`; the ownership check and what it flags.
+  5. *How to verify a change*: `pnpm typecheck`, `pnpm test`, `pnpm build`; `corepack pnpm …` where the bare command is missing; CI runs on pull requests and on `main`.
   6. *How changes land*: a branch and a pull request, `main` is protected, commits are made as `formwork-bot`, admin actions need the parent.
   7. *Phaser*: version 4, not 3, with a pointer to `harness/decisions/0001-phaser-4-typescript-vite.md`.
   Later Phases add lines for what they build. Do not describe things that do not exist yet.
 - **`CLAUDE.md`** is one line, `@AGENTS.md`. Claude Code imports a file named this way and shows no approval prompt for a file inside the repo (Claude Code docs, memory page, "Import additional files": https://code.claude.com/docs/en/memory.md).
-- **`.claude/settings.json`** holds `{"permissions": {"deny": ["Edit(/games/**)"]}}`. A leading `/` anchors the pattern to the project folder, and an Edit rule also covers Claude's write tool (Claude Code docs, permissions page, "How path patterns match": https://code.claude.com/docs/en/permissions.md). Open that page and confirm the pattern before committing. It does not stop shell commands; the CI check is the enforcement. Do not touch `.claude/settings.local.json`, which is untracked and personal.
+- **`.claude/settings.json`** (dropped from the plan, 2026-12-21). LAB.1.1 created it with a deny rule for `games/`. The rule is no longer wanted, and Tim removed it himself on 2026-12-21. The file stays, with no rules in it. `.claude/settings.local.json` stays untracked and personal.
 
 **Loop:** `generate-test-repair`
 
@@ -287,7 +287,6 @@ Implementation notes:
 - `harness/decisions/0003-ai-is-the-parents-teaching-assistant.md` — ADR-003 record
 - `AGENTS.md` — the rules for agents
 - `CLAUDE.md` — imports `AGENTS.md`
-- `.claude/settings.json` — the deny rule
 
 **Task Verification:**
 
@@ -311,7 +310,6 @@ test_condition "AGENTS.md names games/ and examples/" bash -c 'grep -q "games/" 
 test_condition "AGENTS.md says how to verify a change" bash -c 'grep -q "pnpm typecheck" AGENTS.md && grep -q "corepack pnpm" AGENTS.md'
 test_condition "AGENTS.md is short (100 lines or fewer)" bash -c 'test "$(wc -l < AGENTS.md)" -le 100'
 test_condition "CLAUDE.md imports AGENTS.md" grep -qx "@AGENTS.md" CLAUDE.md
-test_condition "Claude settings deny edits under games/" node -e "const s=JSON.parse(require('fs').readFileSync('.claude/settings.json','utf8'));process.exit(s.permissions.deny.includes('Edit(/games/**)')?0:1)"
 test_condition "the personal Claude settings file is not tracked" bash -c '! git ls-files --error-unmatch .claude/settings.local.json'
 
 if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "\n$ERROR_COUNT check(s) failed."; exit 1; fi
@@ -326,33 +324,21 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 
 #### Task LAB.1.1.2: examples/ and the ownership check
 
-Moves the parent's example out of the learner's folder and adds the check that keeps agent commits out of it.
+Moves the parent's example out of the learner's folder. (It also added a CI check that kept agent commits out of that folder. The 2026-12-21 amendment removed the check.)
 
 **Deliverables:**
 - [x] `examples/hello-world/` moved with `git mv`, history kept
 - [x] `games/README.md`
 - [x] `pnpm-workspace.yaml` covering `games/*` and `examples/*`, and a lockfile that matches
-- [x] `scripts/check-ownership.mjs` and `scripts/check-ownership.test.mjs`
 - [x] Root `test` script runs the script tests first
-- [x] The `check` job runs the ownership check
 - [x] `README.md` shows the new layout
 
 Implementation notes:
 - **The move.** `git mv games/hello-world examples/hello-world`. Add `"examples/*"` to `pnpm-workspace.yaml` and keep `"games/*"`. Run `pnpm install` so `pnpm-lock.yaml` lists the new path, and commit the lockfile.
-- **`games/README.md`**, a few lines for the learner, written once in its final form: this folder is hers, each game is its own folder, and a new game is made with `pnpm new-game <name>` from the top folder. The command itself arrives in LAB.1.2; both reach `main` in the same pull request, so the README is never ahead of the command there. Create it through the shell, not with an edit tool (see Cross-phase coordination). No later Phase edits it.
-- **`scripts/check-ownership.mjs`**, called as `node scripts/check-ownership.mjs <base> <head>`:
-  - lists the non-merge commits in `base..head` with their author, message and changed paths (`git log --no-merges`);
-  - calls a commit an *agent commit* when its author name or email contains `formwork-bot`, or its message has a `Co-authored-by:` line (any letter case) containing one of `anthropic`, `claude`, `copilot`, `openai`, `codex`, `gemini`;
-  - flags an agent commit that changes any path under `games/` except `games/README.md` and paths under `games/hello-world/`;
-  - prints each flagged commit (short hash, author, paths) and one sentence saying why this matters, then exits 1; otherwise prints one line and exits 0;
-  - with a missing argument or a ref that does not resolve, prints usage and exits 2.
-  Merge commits are skipped on purpose: a pull request merged by an agent account brings her commits in without writing her code. The committer is ignored for the same reason; only the author counts.
-- **`scripts/check-ownership.test.mjs`** uses `node:test`. Each test builds a throwaway git repository in a temp folder with commits by named authors, then runs the script against it. Every test commit sets `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in the child process's environment. Agent sessions here export those variables, so `git -c user.name=…` does not change the author, and a CI machine has no git identity at all. Cases: a human commit under `games/` passes; a `formwork-bot` commit under `games/` fails; a human-authored commit with an AI co-author line under `games/` fails; a `formwork-bot` commit that only touches `examples/` passes; a `formwork-bot` commit touching only `games/README.md` and `games/hello-world/` passes; a merge commit is skipped.
+- **`games/README.md`**, a few lines for the learner, written once in its final form: this folder is hers, each game is its own folder, and a new game is made with `pnpm new-game <name>` from the top folder. (Its last line was reworded on 2026-12-21 to match the relaxed rule: the code is hers, and she can always ask for help.) The command itself arrives in LAB.1.2; both reach `main` in the same pull request, so the README is never ahead of the command there. Create it through the shell, not with an edit tool (see Cross-phase coordination). No later Phase edits it.
+- **The ownership check (removed, 2026-12-21).** This Task also built `scripts/check-ownership.mjs`, its tests, and a step in the `check` job that failed any agent commit under `games/`. Tim relaxed the rule before the Milestone merged, and all three were removed. The notes that described them are gone from this plan. The commits on `phase/lab-1.1` and the review of pull request 5 hold the history.
 - **Root `package.json`:** `"test": "node --test \"scripts/**/*.test.mjs\" && pnpm -r test"`.
-- **`ci.yml`:** set `fetch-depth: 0` on the checkout step, and add a step after install that runs the script with the pull request's base and head commits, or the before and after commits of a push to `main`:
-  `BASE: ${{ github.event.pull_request.base.sha || github.event.before }}` and `HEAD: ${{ github.event.pull_request.head.sha || github.sha }}`.
 - **`README.md`:** the folder tree shows `examples/hello-world/`, `games/` as the learner's, and `harness/decisions/`. Every `games/hello-world` mention becomes `examples/hello-world`. Leave the run instructions for LAB.1.2.
-- **Amended in the review of pull request 5.** Two notes above describe the check as first built. Merge commits are no longer skipped: the script lists every commit in `base..head` and reads a merge's own changes with `git diff-tree -c`, because a merge an agent edits on the way in would otherwise pass. A `Co-authored-by:` line naming `formwork-bot` also marks an agent commit. The test case "a merge commit is skipped" became two: a clean merge by the agent passes, and an agent merge that edits `games/` fails.
 
 **Loop:** `generate-test-repair`
 
@@ -366,9 +352,6 @@ Implementation notes:
 - `pnpm-workspace.yaml` — workspace list
 - `pnpm-lock.yaml` — follows the move
 - `package.json` — root `test` script
-- `scripts/check-ownership.mjs` — the check
-- `scripts/check-ownership.test.mjs` — its tests
-- `.github/workflows/ci.yml` — runs the check
 - `README.md` — layout
 
 **Task Verification:**
@@ -390,12 +373,7 @@ test_condition "hello-world is gone from games/" test ! -e games/hello-world
 test_condition "games/README.md exists and names the new-game command" grep -q "pnpm new-game" games/README.md
 test_condition "the workspace covers games/* and examples/*" bash -c 'grep -q "games/\*" pnpm-workspace.yaml && grep -q "examples/\*" pnpm-workspace.yaml'
 test_condition "install works with the frozen lockfile" pnpm_run install --frozen-lockfile
-test_condition "the ownership check has tests" test -f scripts/check-ownership.test.mjs
 test_condition "the script tests pass" node --test "scripts/**/*.test.mjs"
-test_condition "the ownership check passes on this branch" node scripts/check-ownership.mjs origin/main HEAD
-test_condition "the ownership check rejects a missing argument with exit code 2" bash -c 'node scripts/check-ownership.mjs; test "$?" -eq 2'
-test_condition "the check job fetches full history" grep -q "fetch-depth: 0" .github/workflows/ci.yml
-test_condition "the check job runs the ownership check" grep -q "check-ownership.mjs" .github/workflows/ci.yml
 test_condition "README no longer points at games/hello-world" bash -c '! grep -q "games/hello-world" README.md'
 test_condition "typecheck passes" pnpm_run typecheck
 test_condition "tests pass" pnpm_run test
@@ -406,9 +384,7 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 
 **Definition of Done:**
 - All task verification checks pass
-- The script's tests cover all six cases listed above
 - `git log --follow examples/hello-world/src/main.ts` still shows the file's history from before the move
-- After the Phase's commit, `node scripts/check-ownership.mjs origin/main HEAD` is run again and passes. The run inside verification happens before that commit exists, so only the second run covers the move itself
 
 ---
 
@@ -434,7 +410,7 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
   Export the name check and the copy-and-fill step as functions so they can be tested without installing.
 - **`scripts/dev.mjs`**, wired as root script `"dev": "node scripts/dev.mjs"` (replacing `package.json:9`): `pnpm dev <name>` starts that game's dev server with `pnpm --filter <name> dev`, starting pnpm the same way `new-game.mjs` does. With no name or an unknown one, it lists the games in `games/` and `examples/` and shows the command.
 - **Tests** (`scripts/new-game.test.mjs`, `scripts/dev.test.mjs`, `node:test`): good and bad names; a copy into a temp folder has no placeholder left and has the right package name and title; a name already in use is refused; the list of games is read correctly from a temp layout.
-- **`ci.yml`:** after the ownership check and before typecheck, add `pnpm new-game ci-probe` followed by `pnpm install --frozen-lockfile`. The second command proves the lockfile the script wrote is complete. Typecheck, test and build then cover the probe game with everything else. The probe is never committed.
+- **`ci.yml`:** after install and before typecheck, add `pnpm new-game ci-probe` followed by `pnpm install --frozen-lockfile`. The second command proves the lockfile the script wrote is complete. Typecheck, test and build then cover the probe game with everything else. The probe is never committed.
 - **Docs:** `README.md` run instructions use `pnpm dev hello-world`, add `pnpm new-game <name>`, and move "Things to try" to a game of your own. `games/README.md` is not touched: LAB.1.1 already wrote the command into it. `AGENTS.md` gains a layout line for `templates/` and a rule: agents do not run `new-game` to commit a game.
 - The template is a copy. Games made before a template change do not get the change, and no sync is added (Initiative, Notes for Future Sessions).
 - **Amended in the review of pull request 6.** The `dev.mjs` note above describes the command as first built. It now starts a game by running `pnpm dev` in the game's own folder, because `pnpm --filter <name>` matches the name in `package.json`, and a folder whose package had another name was listed and then not started. The example name a refusal shows is one that is free: `space-cats`, then `space-cats-2` once that is taken.
@@ -619,8 +595,8 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
   - fails if two games share a folder name;
   - empties `site/`, copies each `dist/` to `site/<name>/`, and writes `site/index.html` with two headed lists, games first and examples second, each entry a relative link (`./<name>/`). When `games/` holds no game, the index says so in one line.
   Games already build with a relative base (`examples/hello-world/vite.config.ts:5`), so they run from a subfolder as they are.
-- **`scripts/serve-site.mjs`**, wired as `"site:serve": "node scripts/serve-site.mjs"`: a small static file server for `site/` using only Node's standard library, on port 4173 unless `--port` is given. It serves `index.html` for a folder path, sets the content type for `.html`, `.js`, `.css`, `.json`, `.png`, `.jpg`, `.svg`, `.ogg`, `.mp3` and `.wav`, and refuses paths that leave `site/`.
-- **Tests** (`scripts/build-site.test.mjs`, `scripts/serve-site.test.mjs`): against a temp layout with fake built games, the site has one folder per game and an index linking each; a game without `dist/` fails by name; a duplicate name fails; the server returns the index and a nested file, and returns 404 for a path outside the folder.
+- **`pnpm site:serve`** (amended 2026-12-21) is wired as `"site:serve": "vite preview"` and runs Vite's preview server on `site/`. A root `vite.config.mjs` holds the settings: `appType: "mpa"` so a wrong address is a 404 and not the home page, `build.outDir: "site"`, and a preview server on `127.0.0.1`, port 4173, with `strictPort`. `pnpm site:serve --port <n>` uses another port, and `http://localhost:<port>/` works as well. Vite is a dev dependency of the root package at the version the games use. This replaces `scripts/serve-site.mjs`, the hand-written server this Phase first built. Two differences from it: Vite allows one preview server per project at a time (the verification blocks pass `--bypass-lock`), and it answers `/<name>` without the closing slash with a 404, where the old server and GitHub Pages redirect.
+- **Tests** (`scripts/build-site.test.mjs`): against a temp layout with fake built games, the site has one folder per game and an index linking each; a game without `dist/` fails by name; a duplicate name fails. The server is Vite's and has no tests of its own here; the verification blocks fetch the index, each game page and each game script through it.
 - **`.gitignore`:** add `site/`.
 - **`ci.yml`:** after build, run `node scripts/build-site.mjs`, then upload `site/` as a run artifact with `actions/upload-artifact` (7 days' retention). The site then includes the CI probe game, which is fine for an artifact.
 - **`.github/workflows/preview.yml`:** triggers `push` to `main` and `workflow_dispatch`. A build job installs with the frozen lockfile, runs `pnpm site`, and uploads `site/` with `actions/upload-pages-artifact`. A deploy job needs the build job, runs only when `github.ref == 'refs/heads/main'`, uses the `github-pages` environment, has `pages: write` and `id-token: write`, and calls `actions/deploy-pages`. A `concurrency` group keeps one publish at a time. The permissions and environment name are from GitHub's docs ("Using custom workflows with GitHub Pages": https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). It does not create a probe game.
@@ -659,7 +635,7 @@ test_condition() {
 pnpm_run() { if command -v pnpm > /dev/null 2>&1; then pnpm "$@"; else corepack pnpm "$@"; fi; }
 serve_and_fetch() {
     local port=8123 pid ok=1 dir name asset
-    node scripts/serve-site.mjs --port "$port" > /dev/null 2>&1 &
+    node node_modules/vite/bin/vite.js preview --port "$port" --bypass-lock > /dev/null 2>&1 &
     pid=$!
     for _ in $(seq 1 40); do
         if curl -fsS "http://localhost:$port/" > /dev/null 2>&1; then ok=0; break; fi
@@ -718,7 +694,7 @@ The whole Phase is one Task.
 
 **Deliverables:**
 - [x] `scripts/build-site.mjs` and `scripts/build-site.test.mjs`
-- [x] `scripts/serve-site.mjs` and `scripts/serve-site.test.mjs`
+- [x] `vite.config.mjs` at the root, and Vite as a root dev dependency (amended 2026-12-21; they replace `scripts/serve-site.mjs` and its tests)
 - [x] Root scripts `site` and `site:serve`; `site/` in `.gitignore`
 - [x] The site step and artifact upload in `.github/workflows/ci.yml`
 - [x] `.github/workflows/preview.yml`
@@ -750,7 +726,7 @@ test_condition() {
 pnpm_run() { if command -v pnpm > /dev/null 2>&1; then pnpm "$@"; else corepack pnpm "$@"; fi; }
 serve_and_fetch() {
     local port=8123 pid ok=1 dir name asset
-    node scripts/serve-site.mjs --port "$port" > /dev/null 2>&1 &
+    node node_modules/vite/bin/vite.js preview --port "$port" --bypass-lock > /dev/null 2>&1 &
     pid=$!
     for _ in $(seq 1 40); do
         if curl -fsS "http://localhost:$port/" > /dev/null 2>&1; then ok=0; break; fi
@@ -770,7 +746,8 @@ serve_and_fetch() {
 
 echo "=== Task Verification: LAB.1.3.1 ==="
 test_condition "root scripts site and site:serve exist" node -e "const s=require('./package.json').scripts;process.exit(s.site&&s['site:serve']?0:1)"
-test_condition "the site scripts have tests" bash -c 'test -f scripts/build-site.test.mjs && test -f scripts/serve-site.test.mjs'
+test_condition "the site build has tests" test -f scripts/build-site.test.mjs
+test_condition "site:serve runs Vite's preview server with the lab's settings" bash -c 'grep -q "\"site:serve\": \"vite preview\"" package.json && test -f vite.config.mjs'
 test_condition "the script tests pass" node --test "scripts/**/*.test.mjs"
 test_condition "pnpm site builds and assembles the site" pnpm_run site
 test_condition "the site has an index and the hello-world game" bash -c 'test -f site/index.html && test -f site/hello-world/index.html'
@@ -800,11 +777,11 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 ### Phase LAB.1.4: Quest cards and Claude commands
 
 **Deliverables:**
-- [ ] `quests/` with a README for the learner and her first card
-- [ ] `harness/guides/quest-cards.md`, the format and the writing rules
-- [ ] `scripts/check-quests.mjs` with tests, run by the `check` job
-- [ ] Four Claude commands as project skills: `quest-draft`, `hint-tiers`, `review-her-branch`, `explain-for-kids`
-- [ ] `README.md` and `AGENTS.md` describe them
+- [x] `quests/` with a README for the learner and her first card
+- [x] `harness/guides/quest-cards.md`, the format and the writing rules
+- [x] `scripts/check-quests.mjs` with tests, run by the `check` job
+- [x] Four Claude commands as project skills: `quest-draft`, `hint-tiers`, `review-her-branch`, `explain-for-kids`
+- [x] `README.md` and `AGENTS.md` describe them
 
 **Implementation Details:**
 - This Phase has two Tasks. LAB.1.4.2 depends on LAB.1.4.1, because two commands write cards in the format the first Task fixes.
@@ -867,26 +844,26 @@ Phase LAB.1.4 complete
 ```
 
 **Success Criteria:**
-- [ ] The first card exists and passes the format check
-- [ ] A card that breaks the format, or puts code in a hint, fails the check by file and rule (proved by the script's tests)
-- [ ] The `check` job runs the format check
-- [ ] The four commands exist and point at `AGENTS.md` for the teaching rules
-- [ ] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
+- [x] The first card exists and passes the format check
+- [x] A card that breaks the format, or puts code in a hint, fails the check by file and rule (proved by the script's tests)
+- [x] The `check` job runs the format check
+- [x] The four commands exist and point at `AGENTS.md` for the teaching rules
+- [x] `pnpm typecheck`, `pnpm test` and `pnpm build` pass at the root
 
 #### Task LAB.1.4.1: Card format, format check and the first card
 
 Fixes what a quest card looks like, checks it in CI, and gives the learner her first quest.
 
 **Deliverables:**
-- [ ] `harness/guides/quest-cards.md`
-- [ ] `quests/README.md`
-- [ ] `quests/module-1/start-your-first-game.md`
-- [ ] `scripts/check-quests.mjs` and `scripts/check-quests.test.mjs`
-- [ ] Root script `check-quests`; a step in the `check` job
-- [ ] `README.md` shows `quests/`, links to the first card, and says where things stand
+- [x] `harness/guides/quest-cards.md`
+- [x] `quests/README.md`
+- [x] `quests/module-1/start-your-first-game.md`
+- [x] `scripts/check-quests.mjs` and `scripts/check-quests.test.mjs`
+- [x] Root script `check-quests`; a step in the `check` job
+- [x] `README.md` shows `quests/`, links to the first card, and says where things stand
 
 Implementation notes:
-- **`harness/guides/quest-cards.md`**, for the parent and for agents: the format above with one complete example; the three hint tiers and what each is for (`research/learning-path-research.md`, Supporting practices); one concept per card; "done when" items she can tick herself; the predict-first question comes before any change; the card speaks to her as "you" and names nobody; how to run the check.
+- **`harness/guides/quest-cards.md`**, for the parent and for agents: the format above with one complete example; the three hint tiers and what each is for (`research/learning-path-research.md`, Supporting practices); one concept per card, with the first card of module 1 named as the one exception (amended 2026-12-21); "done when" items she can tick herself; the predict-first question comes before any change; the card speaks to her as "you" and names nobody; how to run the check.
 - **`quests/README.md`**, for the learner, short: what a quest is, tick the boxes as you go, answer the predict question first, try for ten to fifteen minutes and use the debugging steps before opening Hint 1, open hints one at a time.
 - **The first card** is module 1 ("Runs a game from the terminal, changes a value, commits it"). Goal: your own game runs, and you changed how it plays. Done-when items: made a game with `pnpm new-game`, ran it with `pnpm dev`, changed `speed` in `src/scenes/GameScene.ts` and saw the difference, made a branch, committed the game folder together with `pnpm-lock.yaml`, pushed the branch. Predict first: what will happen to the square if `speed` is doubled? Hints follow the three tiers. Stretch: change `POINTS_PER_STAR` in `src/rules/score.ts`, run `pnpm test`, and explain why a test still passes.
 - **`scripts/check-quests.mjs`**, called as `node scripts/check-quests.mjs [folder]` with `quests` as the default folder: checks every `.md` file below the folder except files named `README.md`, against the six format rules and the path rule (`module-<N>/<slug>.md`, slug in lowercase letters, digits and hyphens). Prints one line per problem, giving the file and the rule in plain words, and exits 1 if there is any; otherwise prints how many cards passed and exits 0. A folder with no cards passes. Files with Windows line endings (CRLF) are read the same as files with Unix ones; git on Tim's PC checks text files out with CRLF.
@@ -959,11 +936,11 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 Gives Tim the commands he uses to prepare lessons, each bound to the teaching rules.
 
 **Deliverables:**
-- [ ] `.claude/skills/quest-draft/SKILL.md`
-- [ ] `.claude/skills/hint-tiers/SKILL.md`
-- [ ] `.claude/skills/review-her-branch/SKILL.md`
-- [ ] `.claude/skills/explain-for-kids/SKILL.md`
-- [ ] `AGENTS.md` lists the commands and the quest check
+- [x] `.claude/skills/quest-draft/SKILL.md`
+- [x] `.claude/skills/hint-tiers/SKILL.md`
+- [x] `.claude/skills/review-her-branch/SKILL.md`
+- [x] `.claude/skills/explain-for-kids/SKILL.md`
+- [x] `AGENTS.md` lists the commands and the quest check
 
 Implementation notes:
 - **Format.** Claude Code recommends project skills at `.claude/skills/<name>/SKILL.md` for new custom commands; the folder name is the command name (Claude Code docs, skills page: https://code.claude.com/docs/en/skills.md). Open that page's frontmatter reference before writing and use only fields it lists. Each file needs at least `name` and `description`, and takes what Tim types through `$ARGUMENTS`.
@@ -972,7 +949,7 @@ Implementation notes:
 - **`hint-tiers <where she is stuck>`**: writes three hints for the situation Tim describes (a question, where to look, a near-solution in words) as text for Tim. It follows the same guide and writes no file unless Tim asks for the hints to go on a card.
 - **`review-her-branch <branch>`**: reads the difference between `main` and the branch under `games/`, and writes notes for Tim: what she did, two or three questions to ask her that test understanding, and one improvement to suggest. It changes no file and writes no corrected code.
 - **`explain-for-kids <concept>`**: explains one concept for Tim to relay, with a comparison to the Scratch idea she already knows (`research/learning-path-research.md`, Skills map) and one question he can ask her to check it landed.
-- **`AGENTS.md`:** a short "Commands for the parent" list with the four names and one line each, a layout line for `quests/` and `.claude/skills/`, and the quest check under how to verify.
+- **`AGENTS.md`:** a layout line for `quests/`, a layout line for `.claude/skills/` that names the four commands and points at each skill's own description, and the quest check under how to verify. (Amended 2026-12-21: this was first a separate "Commands for the parent" list with one line each. It repeated the skills' descriptions, so it was folded into the layout line.)
 - **Dry run.** Follow `quest-draft`'s steps by hand once to write a throwaway card into a temp folder, run `node scripts/check-quests.mjs <that folder>`, confirm it passes, and delete it. Do not commit it.
 
 **Loop:** `generate-test-repair`
@@ -982,7 +959,7 @@ Implementation notes:
 **Trace:**
 1. Tim types `/quest-draft 2 move with arrow keys` — starts in a Claude Code session at the repo root on a branch; `harness/guides/quest-cards.md` and `scripts/check-quests.mjs` exist (LAB.1.4.1).
 2. Claude reads `AGENTS.md` and the guide — both files exist; the rules load.
-3. Claude writes `quests/module-2/<slug>.md` — `quests/module-2/` may not exist yet and is created; nothing under `games/` is touched, and the deny rule would block it.
+3. Claude writes `quests/module-2/<slug>.md` — `quests/module-2/` may not exist yet and is created; nothing under `games/` is touched.
 4. Claude runs `node scripts/check-quests.mjs` — the new card is on disk; the check passes or names the rule to fix.
 5. Claude shows Tim the card — the file is uncommitted; Tim edits or commits it.
 
@@ -1084,7 +1061,7 @@ probe_new_game() {
 
 serve_and_fetch() {
     local port=8123 pid ok=1 dir name asset
-    node scripts/serve-site.mjs --port "$port" > /dev/null 2>&1 &
+    node node_modules/vite/bin/vite.js preview --port "$port" --bypass-lock > /dev/null 2>&1 &
     pid=$!
     for _ in $(seq 1 40); do
         if curl -fsS "http://localhost:$port/" > /dev/null 2>&1; then ok=0; break; fi
@@ -1117,9 +1094,6 @@ test_condition "three decision records exist, each marked Accepted" bash -c 'for
 test_condition "AGENTS.md exists and CLAUDE.md imports it" bash -c 'test -f AGENTS.md && grep -qx "@AGENTS.md" CLAUDE.md'
 test_condition "hello-world lives in examples/ and not in games/" bash -c 'test -f examples/hello-world/package.json && test ! -e games/hello-world'
 test_condition "games/README.md exists" test -f games/README.md
-test_condition "the ownership check has tests and runs in the check job" bash -c 'test -f scripts/check-ownership.test.mjs && grep -q "check-ownership.mjs" .github/workflows/ci.yml'
-test_condition "the ownership check passes against main" node scripts/check-ownership.mjs origin/main HEAD
-test_condition "Claude settings deny edits under games/" node -e "const s=JSON.parse(require('fs').readFileSync('.claude/settings.json','utf8'));process.exit(s.permissions.deny.includes('Edit(/games/**)')?0:1)"
 
 echo ""
 echo "Phase LAB.1.2: New-game template"
@@ -1184,20 +1158,18 @@ Close-out runs this script twice. The first run comes before the spec files exis
 | `harness/decisions/0003-ai-is-the-parents-teaching-assistant.md` | Create | LAB.1.1 | ADR-003 |
 | `AGENTS.md` | Create | LAB.1.1 | Rules for agents; later Phases add lines |
 | `CLAUDE.md` | Create | LAB.1.1 | Imports `AGENTS.md` |
-| `.claude/settings.json` | Create | LAB.1.1 | Deny Claude's edits under `games/` |
 | `examples/hello-world/` | Move | LAB.1.1 | From `games/hello-world/` |
 | `games/README.md` | Create | LAB.1.1 | The learner's folder signpost, written once in its final form |
 | `pnpm-workspace.yaml` | Modify | LAB.1.1 | Add `examples/*` |
-| `pnpm-lock.yaml` | Modify | LAB.1.1 | Follows the move |
-| `package.json` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Root scripts: `test`, `new-game`, `dev`, `site`, `site:serve`, `check-quests` |
-| `scripts/check-ownership.mjs`, `.test.mjs` | Create | LAB.1.1 | Who changed `games/` |
-| `.github/workflows/ci.yml` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Ownership check, probe game, site, quest check |
+| `pnpm-lock.yaml` | Modify | LAB.1.1, LAB.1.3 | Follows the move; gains the root's Vite entry |
+| `package.json` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Root scripts: `test`, `new-game`, `dev`, `site`, `site:serve`, `check-quests`; Vite as a dev dependency |
+| `.github/workflows/ci.yml` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Probe game, site, quest check |
 | `README.md` | Modify | LAB.1.1, LAB.1.2, LAB.1.3, LAB.1.4 | Layout, run instructions, preview address, status |
 | `templates/new-game/` | Create | LAB.1.2 | What `new-game` copies |
 | `scripts/new-game.mjs`, `.test.mjs` | Create | LAB.1.2 | Create a game |
 | `scripts/dev.mjs`, `.test.mjs` | Create | LAB.1.2 | Run one game from the root |
 | `scripts/build-site.mjs`, `.test.mjs` | Create | LAB.1.3 | Assemble the preview site |
-| `scripts/serve-site.mjs`, `.test.mjs` | Create | LAB.1.3 | Show the site on localhost |
+| `vite.config.mjs` | Create | LAB.1.3 | Settings for `pnpm site:serve` (Vite's preview server) |
 | `.gitignore` | Modify | LAB.1.3 | Ignore `site/` |
 | `.github/workflows/preview.yml` | Create | LAB.1.3 | Publish on merge to `main` |
 | `harness/guides/quest-cards.md` | Create | LAB.1.4 | Card format and writing rules |
@@ -1214,8 +1186,7 @@ Close-out runs this script twice. The first run comes before the spec files exis
 | Risk | Mitigation |
 |------|------------|
 | Agent modifies files outside Phase scope | Explicit file lists in each Task; `Files Owned` on the two-Task Phases |
-| An agent commit lands under `games/` during this Milestone | Only LAB.1.1 may touch it, for the move. From LAB.1.1 on, the ownership check runs on every Phase pull request, and the deny rule blocks Claude's edit tools there |
-| The ownership check has a gap: a commit Tim makes himself with AI help and no co-author line passes | Accepted. `AGENTS.md` states the rule, and Tim reviews every pull request. The check is a tripwire, not a lock |
+| An agent commit lands under `games/` during this Milestone | No Phase's file list includes `games/` after the move in LAB.1.1, and `AGENTS.md` tells an agent to leave the folder alone unless the parent asks. Nothing enforces it (amended 2026-12-21). Tim reviews every pull request |
 | `new-game` leaves the lockfile in a state CI rejects | The script updates the lockfile itself; the `check` job repeats a frozen install after creating the probe game; the template pins the same versions as `hello-world` so no new package is resolved |
 | The first publish fails after merge because Pages is off or an action version is wrong | Pages is turned on in LAB.1.3 and checked by the verification script. Action versions are read from each action's latest release. The live site is not a gate (Tim, 2026-12-20); a failure is fixed in a small follow-up |
 | A verification run leaves a probe game or a changed lockfile behind | The probe function always removes the folder and restores the lockfile, and a separate check confirms nothing is left |
@@ -1268,7 +1239,6 @@ Rules particular to this repo:
 
 - Read the Milestone Constraints and Grounding sections before the first edit.
 - Commits, pushes and pull requests are made as `formwork-bot`. The Grounding table says how: the session's environment covers git, and a `gh` command made as the bot sets `GH_TOKEN` for that one command. Do not switch the active `gh` account, and never print or store a token. Admin calls need Tim: ask in the session first.
-- After each Phase's commit, run `node scripts/check-ownership.mjs origin/main HEAD` again. The run inside Phase verification happens before that commit exists.
 - After LAB.1.1, change nothing under `games/`. Never commit a game there.
 - Use `corepack pnpm …` where a bare `pnpm` is missing.
 - The learner is "the learner" in everything you write. Her school, an address, contact details and photos never go in this repo.
@@ -1278,7 +1248,7 @@ Rules particular to this repo:
 
 | Order | Phase | Key Deliverables |
 |-------|-------|-----------------|
-| 1 | LAB.1.1: Rules and ownership | `AGENTS.md`, decision records, `examples/`, the ownership check, the deny rule |
+| 1 | LAB.1.1: Rules and ownership | `AGENTS.md`, decision records, `examples/` |
 | 2 | LAB.1.2: New-game template | `templates/new-game/`, `pnpm new-game`, `pnpm dev <name>`, the CI probe game |
 | 3 | LAB.1.3: Preview site | `pnpm site`, `pnpm site:serve`, the site in CI, the publish workflow, Pages on |
 | 4 | LAB.1.4: Quest cards and Claude commands | Card format, guide, format check, first card, four commands |

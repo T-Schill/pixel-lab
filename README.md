@@ -8,17 +8,26 @@ A parent and a young learner making games together, in the open. The learner is 
 
 It is a learning project first and a game project second. A few rules shape everything in here:
 
-- **Her code is hers.** The learner writes her own game code, by hand. No AI writes it for her.
+- **Her code is hers.** The learner writes her own game code. AI is the parent's tool, and now and then the two of them use it together on a game.
 - **Read before you write.** New ideas start with predicting what existing code does, then changing it, then making something new.
 - **Real habits from the start.** Branches, pull requests, tests and CI, scaled down to fit a small game.
 - **Her hand draws the art.** Code only tidies it and moves it around.
 - **Ship small.** A game a friend can play beats a perfect one nobody sees.
 
-AI does have a job here: the parent uses it to prepare lessons, hints and tooling. The reasoning is written up in [the plans](.formwork/plans/active/game-lab-foundation/dossier.md).
+AI's main job here is helping the parent prepare lessons, hints and tooling. The reasoning is written up in [a decision record](harness/decisions/0003-ai-is-the-parents-teaching-assistant.md).
 
 ## Where it's at
 
-Just getting started (December 2026). So far there is one starter game, `hello-world`, with tests and CI. The plan is written: three milestones that take the lab from this skeleton to a first released game. Nothing beyond the starter is built yet, so expect things to move around.
+The lab's skeleton is built (December 2026). The plan has three milestones that take the lab to a first released game, and the skeleton is the first of them. So far there is:
+
+- one example game, `hello-world`, to read and learn from;
+- `pnpm new-game`, which makes a new game that already works;
+- a preview site that publishes every game, so a game can be played from a link;
+- quest cards, the small missions the learner works through, starting with [Start your first game](quests/module-1/start-your-first-game.md);
+- checks on every pull request: the tests, the builds and the quest-card format;
+- written rules for the AI that helps the parent, and four commands he uses to prepare lessons.
+
+The learner's own games come next. Expect things to move around as we learn what works.
 
 ## What's in here
 
@@ -31,15 +40,23 @@ pixel-lab/
       src/scenes/       # scenes are screens or levels
       src/rules/        # game rules in plain TypeScript, with tests
       public/assets/    # pictures and sounds go here
+  quests/               # quest cards: small missions for the learner, one card each
+    README.md           # how a quest works
+    module-1/           # the cards for module 1, the toolbelt
   templates/new-game/   # the starter game that `pnpm new-game` copies
-  scripts/              # the lab's own tools, such as the check that keeps AI out of games/
-  harness/decisions/    # the big choices, written down: what we picked and why
+  scripts/              # the lab's own tools, such as `new-game` and the preview site build
+  harness/
+    decisions/          # the big choices, written down: what we picked and why
+    guides/             # how-to guides, such as how to write a quest card
   .formwork/plans/      # how the lab is planned: research and the learning path
   .github/workflows/    # CI: checks every pull request, and publishes the preview site
+  .claude/skills/       # the parent's commands for preparing lessons with Claude
   AGENTS.md             # the rules an AI agent follows when it works in this repo
 ```
 
-More folders (a shared `packages/kit`, `quests/`) get added when we actually need them, not before.
+The first quest card is [Start your first game](quests/module-1/start-your-first-game.md), and [`quests/README.md`](quests/README.md) says how a quest works.
+
+More folders (such as a shared `packages/kit`) get added when we actually need them, not before.
 
 ## Run it yourself
 
@@ -74,6 +91,7 @@ Then, every day:
 | `pnpm build` | Makes every finished game, each in its own `dist/` folder, ready to upload. |
 | `pnpm site` | Builds every game and puts them all in one folder, `site/`, with a front page that links to each. |
 | `pnpm site:serve` | Shows that folder at <http://localhost:4173/>, so you can see the preview site before it is published. |
+| `pnpm check-quests` | Checks that every quest card in `quests/` follows the card format. |
 
 Stop `pnpm dev` and `pnpm site:serve` with **Ctrl + C**.
 
@@ -127,7 +145,7 @@ Bigger choices get written down before any code. If you're curious why something
 - [The research behind it](.formwork/plans/active/game-lab-foundation/dossier.md): what we looked into and the decisions that came out of it.
 - [Why Phaser 4](.formwork/plans/active/game-lab-foundation/research/engine-choice-investigation.md), compared with KAPLAY, Excalibur and Godot.
 - [Why one repo, and how work gets into it](.formwork/plans/active/game-lab-foundation/research/repo-shape-investigation.md).
-- [Where AI fits, and where it doesn't](.formwork/plans/active/game-lab-foundation/research/ai-tutor-setup-investigation.md).
+- [Where AI fits](harness/decisions/0003-ai-is-the-parents-teaching-assistant.md), and the [research behind that](.formwork/plans/active/game-lab-foundation/research/ai-tutor-setup-investigation.md), which the decision has since relaxed.
 - [The learning path](.formwork/plans/active/game-lab-foundation/research/learning-path-research.md) from Scratch to TypeScript.
 
 ## Using this yourself

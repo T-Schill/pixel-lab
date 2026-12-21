@@ -31,6 +31,7 @@ pixel-lab/
       src/scenes/       # scenes are screens or levels
       src/rules/        # game rules in plain TypeScript, with tests
       public/assets/    # pictures and sounds go here
+  templates/new-game/   # the starter game that `pnpm new-game` copies
   scripts/              # the lab's own tools, such as the check that keeps AI out of games/
   harness/decisions/    # the big choices, written down: what we picked and why
   .formwork/plans/      # how the lab is planned: research and the learning path
@@ -38,7 +39,7 @@ pixel-lab/
   AGENTS.md             # the rules an AI agent follows when it works in this repo
 ```
 
-More folders (a shared `packages/kit`, a `templates/new-game`, `quests/`) get added when we actually need them, not before.
+More folders (a shared `packages/kit`, `quests/`) get added when we actually need them, not before.
 
 ## Run it yourself
 
@@ -65,16 +66,29 @@ Then, every day:
 
 | Command | What it does |
 |---|---|
-| `pnpm dev` | Runs the game and opens it in your browser. Save a file and the game reloads. |
+| `pnpm dev hello-world` | Runs the example game and opens it in your browser. Save a file and the game reloads. |
+| `pnpm new-game <name>` | Makes a new game of your own in `games/<name>/`. It starts as a small game that already works. |
+| `pnpm dev <name>` | Runs the game with that name. `pnpm dev` on its own lists the games. |
 | `pnpm test` | Checks the game rules still work. |
 | `pnpm typecheck` | Asks TypeScript to look for mistakes. |
-| `pnpm build` | Makes the finished game in `examples/hello-world/dist/`, ready to upload. |
+| `pnpm build` | Makes every finished game, each in its own `dist/` folder, ready to upload. |
 
 Stop `pnpm dev` with **Ctrl + C**.
 
-## Things to try in hello-world
+A game's name uses small letters, numbers and dashes, like `space-cats`. When you commit a new game, commit two things together: its folder and `pnpm-lock.yaml`.
 
-- Change `speed` in `src/scenes/HelloScene.ts`. What happens?
+## Things to try in a game of your own
+
+Make a game first, then run it:
+
+```sh
+pnpm new-game my-first-game
+pnpm dev my-first-game
+```
+
+It starts as a copy of `hello-world`, and it is yours to change. In `games/my-first-game/`:
+
+- Change `speed` in `src/scenes/GameScene.ts`. What happens?
 - Change `POINTS_PER_STAR` in `src/rules/score.ts`, then run `pnpm test`. Why does a test still pass?
 - Change the colours. They look like `0x4dd0e1`: red, green, blue in hexadecimal.
 

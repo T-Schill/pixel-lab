@@ -33,11 +33,14 @@ Everything pushed here is public for good.
 |---|---|---|
 | `games/` | The learner's | Her games, one folder each. Off limits to agents (teaching rule 1). |
 | `examples/` | The parent's | Example games she reads and learns from. `examples/hello-world/` is the first. |
+| `templates/` | The parent's | `templates/new-game/` is the starter game that `pnpm new-game <name>` copies into `games/<name>/`. It is not a workspace package, so nothing installs or builds it in place. |
 | `scripts/` | The parent's | The lab's own tools. Plain Node (`.mjs`, standard library only), with `*.test.mjs` tests beside them. |
 | `harness/` | The parent's | `harness/decisions/` holds the accepted decision records (ADRs). |
 | `.formwork/plans/` | The parent's | Research, the Initiative and the Milestone plans. Read the active plan before starting planned work. |
 
-`games/*` and `examples/*` are pnpm workspace packages. Each game is its own Vite app.
+`games/*` and `examples/*` are pnpm workspace packages. Each game is its own Vite app. `pnpm dev <name>` at the repo root runs one of them, and `pnpm dev` on its own lists them.
+
+**`pnpm new-game` is the learner's command.** An agent never runs it to commit a game. To test the template, make a probe game, check it, then delete its folder and put `pnpm-lock.yaml` back before you commit. The template is a copy: a game made before a template change does not get the change, and an agent does not carry it across.
 
 ## How to verify a change
 
@@ -60,6 +63,8 @@ node scripts/check-ownership.mjs <base> <head>
 ```
 
 It fails when an agent commit in the range changes anything under `games/` other than `games/README.md`. The exact rules are at the top of the script. Run it yourself after you commit, with `origin/main` and `HEAD`.
+
+The `check` job then makes a probe game from the template (`pnpm new-game ci-probe`), installs again with the frozen lockfile, and checks the probe with every other game. The probe exists only on the CI machine.
 
 ## How changes land
 

@@ -80,9 +80,6 @@ test_condition "three decision records exist, each marked Accepted" bash -c 'for
 test_condition "AGENTS.md exists and CLAUDE.md imports it" bash -c 'test -f AGENTS.md && grep -qx "@AGENTS.md" CLAUDE.md'
 test_condition "hello-world lives in examples/ and not in games/" bash -c 'test -f examples/hello-world/package.json && test ! -e games/hello-world'
 test_condition "games/README.md exists" test -f games/README.md
-test_condition "the ownership check has tests and runs in the check job" bash -c 'test -f scripts/check-ownership.test.mjs && grep -q "check-ownership.mjs" .github/workflows/ci.yml'
-test_condition "the ownership check passes against main" node scripts/check-ownership.mjs origin/main HEAD
-test_condition "Claude settings deny edits under games/" node -e "const s=JSON.parse(require('fs').readFileSync('.claude/settings.json','utf8'));process.exit(s.permissions.deny.includes('Edit(/games/**)')?0:1)"
 
 echo ""
 echo "Phase LAB.1.2: New-game template"

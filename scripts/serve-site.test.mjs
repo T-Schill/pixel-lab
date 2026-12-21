@@ -104,6 +104,9 @@ test("a folder asked for without its last slash is sent to the address with it",
 
   // Extra slashes at the front must not turn the address into another website's.
   assert.equal((await get(port, "//hello-world")).headers.location, "/hello-world/");
+
+  // What follows the "?" goes along, so the game still gets it.
+  assert.equal((await get(port, "/hello-world?level=2&mode=fast")).headers.location, "/hello-world/?level=2&mode=fast");
 });
 
 test("it returns 404 for a file that is not there", async (t) => {
@@ -112,6 +115,18 @@ test("it returns 404 for a file that is not there", async (t) => {
 
   assert.equal((await get(port, "/no-such-game/")).status, 404);
   assert.equal((await get(port, "/hello-world/assets/missing.js")).status, 404);
+});
+
+test("a name too long for the computer to look up is a 404, and the server keeps running", async (t) => {
+  const { site } = makeLab(t);
+  const port = await start(t, createSiteServer(site));
+
+  // Longer than the 255 a file name may have. Some systems answer the lookup
+  // with an error and not with "no such file".
+  assert.equal((await get(port, `/${"a".repeat(300)}`)).status, 404);
+  assert.equal((await get(port, `/hello-world/${"a".repeat(300)}/game.js`)).status, 404);
+
+  assert.equal((await get(port, "/")).status, 200);
 });
 
 test("it returns 404 for a path outside the site folder", async (t) => {

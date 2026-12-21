@@ -68,7 +68,8 @@ export function parsePort(argv) {
  *   { status: 200, file }      the file to send
  *   { status: 301, location }  a folder asked for without its last slash
  *   { status: 400 }            an address that cannot be read
- *   { status: 404 }            no such file, or a path that leaves site/
+ *   { status: 404 }            no such file, a path that leaves site/, or a
+ *                              path the computer cannot look up
  */
 export function resolveRequest(siteDir, requestUrl) {
   const rawPath = requestUrl.split(/[?#]/, 1)[0];
@@ -85,23 +86,30 @@ export function resolveRequest(siteDir, requestUrl) {
   if (parts.includes("..")) return { status: 404 };
 
   let file = join(siteDir, ...parts);
-  let stats = statSync(file, { throwIfNoEntry: false });
-  if (stats?.isDirectory()) {
-    if (!path.endsWith("/")) {
-      // Without the last slash, the page's own links (./assets/...) would
-      // point at the wrong folder.
-      return { status: 301, location: `/${parts.map(encodeURIComponent).join("/")}/` };
+  try {
+    let stats = statSync(file, { throwIfNoEntry: false });
+    if (stats?.isDirectory()) {
+      if (!path.endsWith("/")) {
+        // Without the last slash, the page's own links (./assets/...) would
+        // point at the wrong folder. What follows a "?" goes along unchanged.
+        const query = /^[^?#]*(\?[^#]*)/.exec(requestUrl)?.[1] ?? "";
+        return { status: 301, location: `/${parts.map(encodeURIComponent).join("/")}/${query}` };
+      }
+      file = join(file, "index.html");
+      stats = statSync(file, { throwIfNoEntry: false });
     }
-    file = join(file, "index.html");
-    stats = statSync(file, { throwIfNoEntry: false });
+    if (!stats?.isFile()) return { status: 404 };
+
+    // A link inside site/ must not lead to a file outside it.
+    const realSite = realpathSync(siteDir);
+    if (!realpathSync(file).startsWith(realSite + sep)) return { status: 404 };
+
+    return { status: 200, file, size: stats.size };
+  } catch {
+    // The computer could not look the path up at all (a name too long for it,
+    // for one). That must not stop the server.
+    return { status: 404 };
   }
-  if (!stats?.isFile()) return { status: 404 };
-
-  // A link inside site/ must not lead to a file outside it.
-  const realSite = realpathSync(siteDir);
-  if (!realpathSync(file).startsWith(realSite + sep)) return { status: 404 };
-
-  return { status: 200, file, size: stats.size };
 }
 
 function sendText(response, status, text, headers = {}) {

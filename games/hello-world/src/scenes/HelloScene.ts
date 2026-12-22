@@ -8,7 +8,7 @@ export class HelloScene extends Phaser.Scene {
   private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
   private scoreText!: Phaser.GameObjects.Text;
   private score = 0;
-  private speed = 300; // pixels per second. Try changing this!
+  private speed = 4000; // pixels per second. Try changing this!
 
   constructor() {
     super("hello");
@@ -23,7 +23,7 @@ export class HelloScene extends Phaser.Scene {
     this.physics.add.existing(this.player);
     (this.player.body as Phaser.Physics.Arcade.Body).setCollideWorldBounds(true);
 
-    this.star = this.add.star(200, 200, 5, 10, 22, 0xffe066);
+    this.star = this.add.star(200, 200, 10, 10, 22, 0x00e066);
     this.physics.add.existing(this.star);
 
     this.physics.add.overlap(this.player, this.star, () => this.catchStar());

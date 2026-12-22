@@ -1216,9 +1216,9 @@ None of these needs code from this Milestone, so they can be done at any time.
 
 - [x] Her laptop's toolchain runs a game (`hello-world` starts with `pnpm dev`) (Tim, 2026-12-22)
 - [x] Her GitHub account is a collaborator on the repo, and her commits show her handle and no personal email (confirmed 2026-12-22)
-- [ ] A push to `main` from her laptop is rejected
+- [x] A push to `main` from her laptop is rejected (Tim, 2026-12-22)
 - [x] One branch-to-pull-request round trip works: she pushes a branch, a pull request is opened for it, the `check` job runs (confirmed 2026-12-22 on pull request 11)
-- [ ] Tim's GitHub account keeps its email private (confirmed 2026-12-20: the merge commit of pull request 4 carries the noreply address; tick after one more look)
+- [x] Tim's GitHub account keeps its email private (confirmed 2026-12-20: the merge commit of pull request 4 carries the noreply address; tick after one more look) (Tim, 2026-12-22)
 - [ ] Tim has read and installed the Phaser agent skills on his own PC. They are third-party instructions and are not committed here
 
 If the fallback flow is ever used (Tim syncs her branches by hand), this list is rewritten.

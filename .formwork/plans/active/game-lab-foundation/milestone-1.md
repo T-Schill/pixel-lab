@@ -27,6 +27,8 @@ Two differences from the Initiative, both settled with Tim on 2026-12-20. The In
 
 **Amended 2026-12-21 (Tim), review decisions.** Three more questions from the blind review were settled. The `check` job keeps uploading the `site` artifact. The "Commands for the parent" section of `AGENTS.md` is folded into the `.claude/skills/` layout row, which brings the file back under 100 lines. The first quest card stays one card, and the guide names it as the one exception to "one concept per card". No verification block changes for these.
 
+**Amended 2026-12-22 (Tim).** The learner works from a starter GitHub account added to the repo as a collaborator, in place of a deploy key on her laptop. The second and fourth manual checks in the Definition of Done are reworded to match. ADR-002 carries the change.
+
 **Branch:** `milestone/lab-1`
 **Base:** `main`
 
@@ -1213,9 +1215,9 @@ Close-out runs this script twice. The first run comes before the spec files exis
 None of these needs code from this Milestone, so they can be done at any time.
 
 - [ ] Her laptop's toolchain runs a game (`hello-world` starts with `pnpm dev`)
-- [ ] The deploy key is installed on her laptop, and her git name and email are the handle she chose
+- [ ] Her GitHub account is a collaborator on the repo, and her commits show her handle and no personal email
 - [ ] A push to `main` from her laptop is rejected
-- [ ] One branch-to-pull-request round trip works: she pushes a branch, Tim opens the pull request, the `check` job runs
+- [ ] One branch-to-pull-request round trip works: she pushes a branch, a pull request is opened for it, the `check` job runs
 - [ ] Tim's GitHub account keeps its email private (confirmed 2026-12-20: the merge commit of pull request 4 carries the noreply address; tick after one more look)
 - [ ] Tim has read and installed the Phaser agent skills on his own PC. They are third-party instructions and are not committed here
 

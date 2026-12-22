@@ -85,7 +85,7 @@ When you write or change a card under `quests/`, run `pnpm check-quests`. The `c
 
 - Work on a branch and open a pull request. `main` is protected: nobody pushes to it directly, and a pull request merges only once `check` is green.
 - Agent commits, pushes and pull requests are made as `formwork-bot`. Do not commit as the parent, and do not switch the active `gh` account.
-- The parent merges. Admin actions (repository settings, rulesets, GitHub Pages, collaborators, deploy keys) need the parent's own account: ask first, and never work around a refusal.
+- The parent merges. Admin actions (repository settings, rulesets, GitHub Pages, collaborators) need the parent's own account: ask first, and never work around a refusal.
 - Never print, log or store a token.
 
 ## Phaser

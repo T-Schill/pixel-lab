@@ -138,7 +138,7 @@ This is how the two of us make changes. `main` is protected, so nobody pushes to
 2. We commit the work and push the branch: `git push -u origin my-change`
 3. A pull request gets opened. It can merge once the CI check is green.
 
-The learner pushes her branches, and the parent opens and merges the pull requests.
+A learner works from a GitHub account that is added to the repo as a collaborator: a new starter account, or one they already have. The parent merges the pull requests.
 
 Bigger choices get written down before any code. If you're curious why something is the way it is, start here:
 

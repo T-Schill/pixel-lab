@@ -1214,7 +1214,7 @@ Close-out runs this script twice. The first run comes before the spec files exis
 
 None of these needs code from this Milestone, so they can be done at any time.
 
-- [ ] Her laptop's toolchain runs a game (`hello-world` starts with `pnpm dev`)
+- [x] Her laptop's toolchain runs a game (`hello-world` starts with `pnpm dev`) (Tim, 2026-12-22)
 - [x] Her GitHub account is a collaborator on the repo, and her commits show her handle and no personal email (confirmed 2026-12-22)
 - [ ] A push to `main` from her laptop is rejected
 - [x] One branch-to-pull-request round trip works: she pushes a branch, a pull request is opened for it, the `check` job runs (confirmed 2026-12-22 on pull request 11)

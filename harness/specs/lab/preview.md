@@ -29,5 +29,5 @@ One site that holds every built game, with a front page that links to each: how 
 | PREVIEW-003 | `scripts/build-site.test.mjs` | "a game that has not been built fails by name and leaves the old site alone" and "two games with the same name fail by name". |
 | PREVIEW-004 | `scripts/build-site.test.mjs` | "with no games yet it still works, and the index says so". |
 | PREVIEW-005 | `judgment` | The server is Vite's preview server, set up in `vite.config.mjs`, and has no test here. Checked by hand on 2026-12-21: the index, a game page and its script answer 200, and three ways of asking for a file outside `site/` answer 404. |
-| PREVIEW-006 | `judgment` | Not seen yet. The first publish happens when Milestone LAB.1 merges to `main`. Look at the live site then, and correct this line and the workflow together if it behaves differently. |
+| PREVIEW-006 | `judgment` | Checked by hand on 2026-12-22, when Milestone LAB.1 merged to `main`: the first publish ran, and the front page and `/hello-world/` both answered 200. |
 | PREVIEW-007 | `judgment` | Read from `.github/workflows/preview.yml`: it runs on a `push` to `main` or when started by hand, never on a pull request, and the deploy job runs only when the ref is `refs/heads/main`. |

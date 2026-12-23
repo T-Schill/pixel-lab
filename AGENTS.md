@@ -34,7 +34,7 @@ Everything pushed here is public for good.
 | Path | Whose | What |
 |---|---|---|
 | `games/` | The learner's | Her games, one folder each. Agents leave it alone unless the parent asks (teaching rule 1). |
-| `examples/` | The parent's | Example games she reads and learns from. `examples/hello-world/` is the first. |
+| `examples/` | The parent's | Example games she reads and learns from. `examples/hello-world/` is the first. `examples/deck-the-roofs/` is a small run-and-jump game: its settings are in `src/tuning.ts`, and `ASSETS.md` records where its sounds and drawings came from. |
 | `templates/` | The parent's | `templates/new-game/` is the starter game that `pnpm new-game <name>` copies into `games/<name>/`. It is not a workspace package, so nothing installs or builds it in place. |
 | `scripts/` | The parent's | The lab's own tools. Plain Node (`.mjs`, standard library only), with `*.test.mjs` tests beside them. The one tool that is not a script here is `pnpm site:serve`, which runs Vite's preview server with the settings in `vite.config.mjs` at the root. |
 | `quests/` | The parent's | Quest cards the learner reads, one small mission each, at `quests/module-<N>/<slug>.md`. `quests/README.md` tells her how a quest works. An agent drafts a card only when the parent asks, and follows `harness/guides/quest-cards.md`. |

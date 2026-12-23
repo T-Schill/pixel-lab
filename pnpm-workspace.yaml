@@ -1,4 +1,6 @@
-# Every folder under games/ is its own little app.
+# Every folder under games/ and examples/ is its own little app.
+# games/ holds the learner's games. examples/ holds the parent's.
 # Add packages/* here later, when two games want to share code.
 packages:
   - "games/*"
+  - "examples/*"

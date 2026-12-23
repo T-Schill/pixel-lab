@@ -1,8 +1,8 @@
 # Initiative LAB: Game lab foundation
 
-**Status:** Planning
+**Status:** In progress. LAB.1 is complete (2026-12-21).
 **Research Dossier:** `dossier.md` (graduated into this Initiative folder with its sub-artifacts under `research/`)
-**Active Milestone:** None yet. LAB.1 is planned next.
+**Active Milestone:** none. LAB.1 ([`milestone-1.md`](./milestone-1.md)) closed on 2026-12-21. LAB.2 is planned when Tim says she is ready for module 0.
 
 ---
 
@@ -28,8 +28,8 @@ Without this work each new game and each lesson is improvised, the habits the la
 | Time budget | 1–2 sessions a week together plus some solo time | preference | Default, unanswered | 2026-12-18 |
 | Repo home | Public `T-Schill/pixel-lab` on Tim's personal GitHub account, GitHub Free | decided | Tim | 2026-12-19 |
 | What stays out of the repo | The learner's first name on her own work is acceptable. Her school, home address and similar identifying details stay out. She picks a handle for her commits. Tim teaches this as a habit; there is no automated guard, so it stays light for her | decided | Tim | 2026-12-20 |
-| Collaboration flow until 13 | A repo-scoped deploy key on her laptop. She pushes branches; Tim opens and merges the pull requests. The ruleset on `main` requires a pull request and a passing `check` job, with zero required approvals | decided | Tim | 2026-12-19 |
-| Engine, repo shape, AI role | The three decisions in `research/` are accepted: Phaser 4 + TypeScript + Vite (ADR-001), a pnpm monorepo grown on demand (ADR-002), Claude is the parent's teaching assistant and the learner's loop is AI-free (ADR-003) | decided | Tim | 2026-12-19 |
+| Collaboration flow | The learner works from a starter GitHub account that is added to the repo as a collaborator. She pushes branches, and Tim merges the pull requests. The ruleset on `main` requires a pull request and a passing `check` job, with zero required approvals. (Amended 2026-12-22: this replaced a deploy key on her laptop, which took more setup than it was worth) | decided | Tim | 2026-12-22 |
+| Engine, repo shape, AI role | The three decisions in `research/` are accepted: Phaser 4 + TypeScript + Vite (ADR-001), a pnpm monorepo grown on demand (ADR-002), Claude is the parent's tool and the learner writes her own code by default (ADR-003, amended 2026-12-21: a teaching default that nothing enforces; Tim may use Claude on her games when they work together in his session) | decided | Tim | 2026-12-19 |
 | What the plans cover | The parent's side only: tooling, CI, the game template, the art pipeline, quest cards, the Claude setup. Her progress is tracked by quest cards, not Phases | decided | Tim | 2026-12-19 |
 | Done when | Everything she needs to ship game one is in place, and the release path is proved end to end with a test game. Her real release is her milestone and does not gate this plan. Modules 8–11 are a backlog outside this Initiative | decided | Tim | 2026-12-19 |
 | Steps on her laptop | Tim does them by hand as manual checks. Claude never runs there, and no Phase waits on Claude verifying them | decided | Tim | 2026-12-19 |
@@ -38,7 +38,7 @@ Without this work each new game and each lesson is improvised, the habits the la
 | When later Milestones are planned | Planning LAB.2 and LAB.3 each starts when Tim says she is far enough along, not the moment the previous Milestone closes | preference | Review default, not objected to | 2026-12-20 |
 | Whose games are whose | `games/` is the learner's. `examples/` is the parent's: `hello-world`, the Santa game, and the test games that prove the pipeline and the release | preference | Review default, not objected to | 2026-12-20 |
 | Kid-facing helper module | Deferred. ADR-001 names one; none is built until she hits real friction, because a helper written ahead of that is a guess | preference | Review default, not objected to | 2026-12-20 |
-| Preview hosting | GitHub Pages. Cloudflare Pages is the equivalent alternative | preference | Default, unanswered | 2026-12-19 |
+| Preview hosting | GitHub Pages, public at `https://t-schill.github.io/pixel-lab/`. Proved locally and by the CI build; no pull-request preview sites (see `milestone-1.md`, Grounding) | decided | Tim | 2026-12-20 |
 | How a change is proved | `pnpm typecheck`, `pnpm test`, `pnpm build` at the root (`package.json` scripts; the same three run in `.github/workflows/ci.yml:19-21`). On Tim's PC pnpm is reached through corepack (`corepack pnpm -r …`) until `corepack enable` is run | decided | Repo files; observed 2026-12-19 | 2026-12-19 |
 | Art style for game one (pixel art or painterly) | Not chosen. It is the learner's call. The pipeline takes it as a per-character setting, so it blocks nothing | open | Dossier | 2026-12-20 |
 | Animation tool | FlipaClip premium (PNG export) or Krita. Not chosen | open | Dossier | 2026-12-19 |
@@ -54,14 +54,14 @@ The dossier's question about EU or UK residency is dropped: it only mattered to 
 ## Goals
 
 - **Primary:** Build the parent's side of the lab so the learner can go from her first session to a game released on itch.io: a game template, a preview site, quest cards, an art pipeline and a release path.
-- **Secondary:** Give Claude written rules for this repo, and a check that enforces the main one, so AI help stays on the parent's side and the learner's code stays hers (ADR-003).
+- **Secondary:** Give Claude written rules for this repo, so AI help stays mainly on the parent's side and the learner's code stays hers by default (ADR-003, amended 2026-12-21: the rules are defaults and nothing enforces them).
 - **Secondary:** Start the living harness: the three decisions as records, and a spec for each lab capability once it exists.
 - **Secondary:** Make starting a new game one command plus one commit, with CI and the preview picking it up on their own.
 - **Out of scope:** The learner's game code and art. No agent commit touches `games/`.
 - **Out of scope:** Learning modules 8–11 (debugging, second game and shared kit, planning her own game, stretch topics). They stay a backlog her interests reorder.
 - **Out of scope:** `packages/kit` and the kid-facing helper module. Shared code is extracted when a second game repeats code from the first (ADR-002). The helper waits for real friction.
 - **Out of scope:** Any backend, accounts, leaderboards or monetization.
-- **Out of scope:** An AI assistant in the learner's loop. Revisited at 13 (ADR-003).
+- **Out of scope:** An AI assistant of the learner's own. Revisited at 13 (ADR-003). Tim using Claude on her games in a shared session is his call and needs no plan.
 - **Out of scope:** Automated scanning for names or personal details (Tim, 2026-12-20).
 
 ## Architecture Impact
@@ -185,7 +185,7 @@ No spec exists yet, so every harness row is a create. The capability names and I
 | `harness/decisions/0002-pnpm-monorepo-grown-on-demand.md` | Create (extracted from `research/repo-shape-investigation.md`, ADR-002) | LAB.1 |
 | `harness/decisions/0003-ai-is-the-parents-teaching-assistant.md` | Create (extracted from `research/ai-tutor-setup-investigation.md`, ADR-003) | LAB.1 |
 | `harness/specs/lab/new-game.md` | Create | LAB.1 |
-| `harness/specs/lab/checks.md` (the CI job, the quest-card format check, the `games/` ownership check) | Create | LAB.1 |
+| `harness/specs/lab/checks.md` (the CI job, the quest-card format check) | Create | LAB.1 |
 | `harness/specs/lab/preview.md` | Create | LAB.1 |
 | `harness/guides/quest-cards.md` | Create | LAB.1 |
 | `AGENTS.md` (teaching rules, how to verify), with `CLAUDE.md` importing it | Create | LAB.1 |
@@ -201,13 +201,13 @@ No spec exists yet, so every harness row is a create. The capability names and I
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
 | Agent drift during implementation — Milestone documents or Phase scope drift away from the Initiative's stated goals | Medium | Medium | `formwork-plan-milestone` human approval gate before each Milestone document is written; per-Phase scope guard in `formwork-implement-next-phase`; surface conflicts to the user instead of amending silently. |
-| An agent writes or completes the learner's code, so it is no longer hers | Medium | High | `games/` is hers and `examples/` is the parent's. A check in the `check` job (LAB.1) fails when a commit by `formwork-bot`, or one carrying an AI co-author line, touches `games/`. `AGENTS.md` states the rule: never complete a quest's TODO, hints are words and never code. Tim reviews every pull request. |
+| An agent writes or completes the learner's code when nobody asked it to | Medium | Medium | `games/` is hers and `examples/` is the parent's. `AGENTS.md` states the default: leave her code and a quest's TODO alone unless the parent asks, and hints are words, not code. Nothing enforces it (amended 2026-12-21: the CI check LAB.1 built was removed). Tim reviews every pull request. |
 | Identifying details reach the public repo (her school, the home address, contact details) | Low | High | Tim teaches what stays out as a habit, and she picks a handle for her commits. Her first name on her own work is accepted. Plans keep saying "the learner". Tim sees each branch when he opens its pull request, which is after it is public; that gap is accepted in exchange for keeping her workflow light (Tim, 2026-12-20). |
-| The deploy key can do more than push her branches: it can push tags, change workflow files on a branch, and delete or overwrite other branches | Low | High | Until LAB.3 there is no secret in the repo and nothing releases on a tag, so the exposure is a deleted branch. LAB.3 must not store the butler key as a plain repo secret: it sits in a protected environment with a required reviewer, a ruleset restricts release tags, and the release job confirms the tagged commit is on `main`. Tim can revoke the key at any time. |
+| A collaborator account can do more than push the learner's branches: it can push tags, change workflow files on a branch, and delete or overwrite other branches | Low | High | Until LAB.3 there is no secret in the repo and nothing releases on a tag, so the exposure is a deleted branch. LAB.3 must not store the butler key as a plain repo secret: it sits in a protected environment with a required reviewer, a ruleset restricts release tags, and the release job confirms the tagged commit is on `main`. Tim can remove a collaborator at any time. |
 | Her art becomes public for good once pushed | High | Medium | Stated in the art conventions guide (LAB.2). Tim confirms with her before the first art push. Pipeline proofs use placeholder frames. |
 | Tooling is built too far ahead of her and has to be rewritten | Medium | Low | Each later Milestone is planned only when Tim says she is far enough along. Quest decks are starter decks that Tim revises between sessions. |
 | The Phaser 4 atlas format differs from what the packer writes | Low | Medium | LAB.2 proves the first atlas in a running example game before anything else builds on it (`research/phaser-starter-research.md`, Approximate / Uncertain Areas). |
-| The deploy-key flow is later judged to sit outside GitHub's 13+ rule | Low | Medium | Fallback already chosen: she commits locally and Tim syncs her branches (flow F1 in `research/repo-shape-investigation.md`). The scripts and CI do not depend on which flow is used; the laptop checklist would be rewritten. |
+| The learner loses the use of her GitHub account | Low | Medium | Fallback already chosen: she commits locally and Tim syncs her branches (flow F1 in `research/repo-shape-investigation.md`). The scripts and CI do not depend on which flow is used; the laptop checklist would be rewritten. |
 | A fast-moving toolchain breaks the template (TypeScript 7, Vite 8, Phaser minor releases) | Medium | Low | Phaser is pinned exactly (`games/hello-world/package.json:13`). The lockfile is committed and CI installs with `--frozen-lockfile` (`.github/workflows/ci.yml:18`). CI builds a game from the template on every run. |
 | Tim becomes the bottleneck between sessions | Medium | Medium | Three-tier hint cards and the debugging checklist let her get unstuck alone. Accepted trade-off of ADR-003. |
 
@@ -229,8 +229,8 @@ No spec exists yet, so every harness row is a create. The capability names and I
 - [ ] The release path is proved end to end with a test game: a tag produces a playable build on a draft itch.io page, confirmed by Tim by hand
 - [ ] `pnpm art` turns a folder of PNG frames into an atlas that an example game loads and animates
 - [ ] Starter quest decks exist for modules 0–7: at least one card for each "What she builds" entry in the module table (`research/learning-path-research.md`, Module sequence), and every card passes the format check
-- [ ] `AGENTS.md` states the teaching rules, and the `games/` ownership check runs in the `check` job
-- [ ] Tim has ticked the LAB.1 manual checklist
+- [ ] `AGENTS.md` states the teaching rules
+- [x] Tim has ticked the LAB.1 manual checklist (2026-12-22)
 
 The learner releasing her own game is the point of all this, and it is not on this list on purpose. It happens at her pace.
 
@@ -240,23 +240,29 @@ The learner releasing her own game is the point of all this, and it is not on th
 
 | Milestone | Document | Status |
 |---|---|---|
-| LAB.1 | *(generated when this Initiative is approved)* | Pending |
+| LAB.1 | [`milestone-1.md`](./milestone-1.md) | Complete (2026-12-21) |
 | LAB.2 | *(generated when Milestone LAB.1 is complete and Tim says she is ready for module 0)* | Pending |
 | LAB.3 | *(generated when Milestone LAB.2 is complete and Tim says she is far enough along)* | Pending |
+
+> **Amended 2026-12-21 at Milestone LAB.1 close-out:** LAB.1 closed with its six manual laptop checks still unticked (Tim ticks them in the integration pull request), without the `games/` ownership check that its Key Deliverables above still list (removed 2026-12-21, see Notes for Future Sessions), and with one root dependency, Vite, where its plan had allowed none — affects Milestone LAB.2: its "Why This Order" expects the plan to "reflect how setup on her laptop went in LAB.1", so confirm with Tim that the checks are done and ask how setup went before planning; plan no check that polices `games/`; and the "standard library only" rule for `scripts/` was LAB.1's own constraint, so `pnpm art` may ask for a dependency if it needs one. Re-plan at planning time; nothing below is rewritten. (2026-12-22: Tim ticked all six checks before the merge. Setup on her laptop needed three changes from the plan: pnpm installed under her own login, PowerShell's script policy relaxed for her account, and a collaborator account in place of the deploy key.)
 
 ---
 
 ## Notes for Future Sessions
+
+- **The `games/` rule was relaxed (Tim, 2026-12-21).** LAB.1 first built a CI check and a Claude settings rule that kept AI agents out of the learner's games. Tim removed both before LAB.1 merged: this is a hobby project for fun, and he may use Claude on her games when the two of them work together in his session. The rule is now a teaching default written in `AGENTS.md` and ADR-003. Do not plan a check, hook or permission rule that polices it, in LAB.2, LAB.3 or after.
+
+- **The collaboration flow changed (Tim, 2026-12-22).** A learner now works from a GitHub account added to the repo as a collaborator, not through a deploy key. ADR-002 carries the change. Plan nothing around deploy keys or SSH setup on her laptop.
 
 - **Open questions and who asks them.** The animation tool, the tablet-to-laptop route and the Santa game's location are asked when LAB.2 is planned. itch.io page visibility is asked when LAB.3 is planned. Art style is hers and blocks nothing. None is assumed anywhere in this document.
 - **Facts the LAB.1 planner needs** (found by review, 2026-12-20):
   - CI installs with `--frozen-lockfile` (`.github/workflows/ci.yml:18`), so a new game folder fails CI until `pnpm-lock.yaml` lists it. `new-game` has to update the lockfile, and she commits that root file along with her game.
   - The root `dev` script is wired to one game (`package.json`, `"dev": "pnpm --filter hello-world dev"`) and the README tells readers to run it. It needs a game name, or to go.
   - `templates/` is outside the workspace, so nothing checks it today.
-  - CI runs on pull requests and on pushes to `main` (`.github/workflows/ci.yml:3-6`). A branch she pushes gets no result until Tim opens its pull request. The checks spec should describe that as it is.
+  - CI runs on pull requests and on pushes to `main` (`.github/workflows/ci.yml:3-6`). A branch she pushes gets no result until its pull request is open. The checks spec should describe that as it is.
 - **The LAB.1 manual checklist.** It lives in the LAB.1 Milestone document, and close-out waits for Tim's ticks:
   - her laptop toolchain runs a game;
-  - the deploy key is installed, and her git name and email are the handle she chose;
+  - her GitHub account is a collaborator on the repo, and her commits show her handle and no personal email (reworded 2026-12-22);
   - a push to `main` from her laptop is rejected;
   - one branch-to-pull-request round trip works;
   - Tim's GitHub account keeps its email private, so merges made on the website use the noreply address;
@@ -264,7 +270,7 @@ The learner releasing her own game is the point of all this, and it is not on th
   If the fallback flow (F1) is ever used, this checklist is rewritten.
 - **ADR-001 is amended when extracted.** Its Decision says kid-facing simplification "lives in a lab-owned helper module" (`research/engine-choice-investigation.md`, ADR-001). The record should say the helper is deferred until real friction shows up, and what softens the first weeks instead: read-before-write lessons, the template and the quest cards. Its line about scaffolding from the official template should match what `hello-world` actually is.
 - **Per-game release setup is manual.** An itch.io page has to be set to HTML by its owner once per game. That belongs on a LAB.3 checklist, not in a script.
-- **An option left for LAB.1 planning.** The review suggested deny rules for `games/` in a committed Claude settings file, as a second layer under the CI check. It is Tim's decision whether to add it.
+- **An option left for LAB.1 planning.** The review suggested deny rules for `games/` in a committed Claude settings file, as a second layer under the CI check. It is Tim's decision whether to add it. (Settled 2026-12-21: no. See the first note in this section.)
 - **Milestone 3 could split.** Modules 3–5 (decks and examples) and modules 6–7 (full art pipeline and release) are separable. They were kept as one to avoid a fourth plan document, verify script and integration pull request. If LAB.3 planning shows the release work should wait for her, split it then as an explicit amendment.
 - **The template is a copy.** Games created before a template change do not receive it. Do not add a sync mechanism without asking.
 - **Tim's PC.** `corepack enable` has not been run there, so a bare `pnpm` is not on the path. Use `corepack pnpm …` or run the enable step first.

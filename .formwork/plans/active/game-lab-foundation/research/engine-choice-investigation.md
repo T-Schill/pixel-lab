@@ -102,6 +102,9 @@ The family game lab needs one 2D engine that the learner (under 13, strong Scrat
 #### Decision
 Standardize on Phaser 4 (pinned minor version) with TypeScript and Vite, scaffolded from the official `@phaserjs/game` Vite+TS template. Kid-facing simplification lives in a lab-owned helper module, not in a different engine.
 
+> **Superseded by plan:** the extracted record says the lab's template follows `hello-world`'s layout, and that the helper module is deferred until real friction shows up — [milestone-1.md](../milestone-1.md)
+> § Milestone Constraints › Supersedes research, items 3 and 4.
+
 #### Consequences
 ##### Positive
 - The biggest 2D web community and example base. The everyday API is largely shared with v3.

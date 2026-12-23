@@ -183,9 +183,13 @@ settings:
 
 importers:
 
-  .: {}
+  .:
+    devDependencies:
+      vite:
+        specifier: ^8.4.4
+        version: 8.4.4
 
-  games/hello-world:
+  examples/hello-world:
     dependencies:
       phaser:
         specifier: 4.3.0

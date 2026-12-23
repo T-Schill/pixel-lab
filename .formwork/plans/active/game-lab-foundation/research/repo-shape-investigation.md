@@ -35,6 +35,9 @@ pixel-lab/
   quests/               # challenge cards (see learning-path research)
   .github/workflows/    # CI: typecheck, test, build, deploy
 ```
+> **Superseded by plan:** `playground/` is not built; the parent's games live in `examples/` — [milestone-1.md](../milestone-1.md)
+> § Milestone Constraints › Supersedes research, item 1.
+
 Start with **one game and no kit**. Extract `packages/kit` only when the second game duplicates code. That extraction is itself a great lesson for her.
 **Pros:** One clone, one CI, one place for plans. Shared code without publishing. Mirrors how real studios and teams organize. Each game stays an independent app, so it's swappable.
 **Cons:** Workspace config is something Tim must own and hide. pnpm is one more tool to learn.
@@ -111,6 +114,9 @@ Tim and the learner (under 13) will build several small browser games together f
 
 #### Decision
 Use one public `pixel-lab` repository (`T-Schill/pixel-lab`) as a pnpm workspace. Each game is an independent Vite + Phaser app under `games/`. Shared code moves into `packages/kit` only once a second game needs it. Plans live in `.formwork/plans/`, decisions in `harness/decisions/` (the Formwork defaults). Until the learner is 13 her work reaches the repo through a repo-scoped deploy key on her laptop: she pushes branches, and Tim opens and merges the pull requests. It never goes through Tim's account credentials. A ruleset on `main` requires a pull request and passing CI. Because the repo is public, nothing personal is committed.
+
+> **Superseded by plan:** the extracted record adds `examples/` for the parent's games, and carries the relaxed rule on personal details (her first name on her own work is fine; her school, the home address, contact details and photos stay out) — [milestone-1.md](../milestone-1.md)
+> § Milestone Constraints › Supersedes research, items 1 and 6.
 
 #### Consequences
 ##### Positive

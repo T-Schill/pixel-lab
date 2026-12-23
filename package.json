@@ -6,9 +6,16 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter hello-world dev",
+    "dev": "node scripts/dev.mjs",
+    "new-game": "node scripts/new-game.mjs",
     "build": "pnpm -r build",
-    "test": "pnpm -r test",
+    "site": "pnpm -r build && node scripts/build-site.mjs",
+    "site:serve": "vite preview",
+    "check-quests": "node scripts/check-quests.mjs",
+    "test": "node --test \"scripts/**/*.test.mjs\" && pnpm -r test",
     "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
   }
 }

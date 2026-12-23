@@ -2,7 +2,7 @@
 import Phaser from "phaser";
 import { loadBestScore, saveBestScore } from "../bestScore";
 import { cratePlaces, elfStartX, groundY, housePlaces, levelHeight, levelWidth } from "../level";
-import { Elf } from "../objects/Elf";
+import { Elf, loadElf } from "../objects/Elf";
 import { Grump } from "../objects/Grump";
 import { House, loadOrnaments } from "../objects/House";
 import { makeLights, type Light } from "../objects/Light";
@@ -25,6 +25,7 @@ export class PlayScene extends Phaser.Scene {
   // preload() runs first. It fetches the pictures and sounds.
   preload() {
     loadScenery(this);
+    loadElf(this);
     loadOrnaments(this);
     loadSounds(this);
   }

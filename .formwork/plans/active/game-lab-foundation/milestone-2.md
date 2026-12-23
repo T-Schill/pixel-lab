@@ -458,10 +458,10 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 ### Phase LAB.2.2: `pnpm art`
 
 **Deliverables:**
-- [ ] `pnpm art <game>`, which turns each character's numbered PNG frames into an atlas, with tests
-- [ ] The elf's placeholder walk cycle, made with the tool and walking in Deck the Roofs
-- [ ] `harness/guides/art-conventions.md`, the drawing guide
-- [ ] `README.md` and `AGENTS.md` describe the tool
+- [x] `pnpm art <game>`, which turns each character's numbered PNG frames into an atlas, with tests
+- [x] The elf's placeholder walk cycle, made with the tool and walking in Deck the Roofs
+- [x] `harness/guides/art-conventions.md`, the drawing guide
+- [x] `README.md` and `AGENTS.md` describe the tool
 
 **Implementation Details:**
 - Two Tasks, in order: the tool with its tests, then its first real use and the guide.
@@ -522,16 +522,16 @@ Phase LAB.2.2 complete
 ```
 
 **Success Criteria:**
-- [ ] A folder of numbered PNG frames becomes an atlas with one command
-- [ ] The elf walks in the game, from the atlas, without sliding or jumping about inside his frame
-- [ ] A mistake in the frames or settings gets a plain sentence that names the file, and nothing is written
-- [ ] The guide covers the canvas, both drawing apps, the cloud folder, and what stays out of a picture
+- [x] A folder of numbered PNG frames becomes an atlas with one command
+- [x] The elf walks in the game, from the atlas, without sliding or jumping about inside his frame
+- [x] A mistake in the frames or settings gets a plain sentence that names the file, and nothing is written
+- [x] The guide covers the canvas, both drawing apps, the cloud folder, and what stays out of a picture
 
 #### Task LAB.2.2.1: The art tool
 
 **Deliverables:**
-- [ ] `scripts/art.mjs` and `scripts/art.test.mjs`
-- [ ] Root `package.json`: the `art` script, and `sharp` as a dev dependency; `pnpm-lock.yaml` updated
+- [x] `scripts/art.mjs` and `scripts/art.test.mjs`
+- [x] Root `package.json`: the `art` script, and `sharp` as a dev dependency; `pnpm-lock.yaml` updated
 
 Implementation notes:
 - **What it reads.** `<game>/art/<character>/character.json` and `<game>/art/<character>/<animation>/*.png`. The settings file has three keys: `frameWidth` and `frameHeight` (whole numbers from 8 to 512) and `pixelArt` (true or false, false when left out). Character and animation names use small letters, numbers and dashes. Other files, such as `.DS_Store` or a drawing app's own project file, are ignored.
@@ -597,10 +597,10 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 #### Task LAB.2.2.2: The elf walks, and the drawing guide
 
 **Deliverables:**
-- [ ] `examples/deck-the-roofs/art/elf/` with `character.json` and one walk cycle of placeholder frames
-- [ ] The atlas made from it, and the game using it
-- [ ] `harness/guides/art-conventions.md`
-- [ ] `ASSETS.md`, `README.md` and `AGENTS.md` lines
+- [x] `examples/deck-the-roofs/art/elf/` with `character.json` and one walk cycle of placeholder frames
+- [x] The atlas made from it, and the game using it
+- [x] `harness/guides/art-conventions.md`
+- [x] `ASSETS.md`, `README.md` and `AGENTS.md` lines
 
 Implementation notes:
 - **The frames.** Four to eight simple frames of an elf walking to the right, clearly a placeholder, on a transparent canvas larger than the frame size, as a drawing app would export them. Draw them with a throwaway script (SVG through `sharp` works) that is not committed. Name them the way an app might, such as `frame_0001.png`, so the tool's ordering is used for real. Painterly, 128 × 128 unless the game needs another size.

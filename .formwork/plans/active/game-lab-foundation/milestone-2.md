@@ -868,14 +868,14 @@ It cannot check that the game is fun, that a card is kind and clear, or that the
 - [x] All deltas authored in Phase Spec Updates sections are merged — no unexecuted deltas remain
 - [x] Review tool configs: not applicable
 - [x] Project build checks pass (`pnpm typecheck`, `pnpm test`, `pnpm build`)
-- [ ] Every manual check below is ticked by Tim
+- [x] Every manual check below is ticked by Tim
 - [x] This Milestone is marked complete in place. The plan folder stays in `.formwork/plans/active/` because LAB.3 remains
 - [x] The Initiative's Milestone Document Index shows LAB.2 as Complete
 
 **Manual checks (Tim, on the integration pull request before he merges it):**
 
 - [x] Tim has played Deck the Roofs (`pnpm dev deck-the-roofs`), and the numbers in `tuning.ts` are ones he is happy with (played 2026-12-23: the grump is too easy, and Tim chose to leave him as he is until the second slice)
-- [ ] Tim has read the nine cards as she would read them
+- [x] Tim has read the nine cards as she would read them (2026-12-23)
 
 **For Tim, whenever it suits. Nothing waits on these:**
 

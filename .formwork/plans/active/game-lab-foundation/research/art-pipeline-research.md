@@ -24,6 +24,18 @@ Tablet (FlipaClip / Ibis Paint X / Krita)
        • write public/assets/<character>.png + .json
   └─ Phaser: this.load.atlas(...) ; this.anims.create({ frames: generateFrameNames(...) })
 ```
+> **Superseded by plan:** frames live inside each game, in `<game>/art/<character>/<animation>/`, not in `art/raw/` — [milestone-2.md](../milestone-2.md)
+> § Milestone Constraints › Supersedes research, item 1.
+
+> **Superseded by plan:** the tool lays frames out in a grid with `sharp`; free-tex-packer is not used — [milestone-2.md](../milestone-2.md)
+> § Milestone Constraints › Supersedes research, item 2.
+
+> **Superseded by plan:** the folder names are the contract; a frame's file may have any name with a number in it — [milestone-2.md](../milestone-2.md)
+> § Milestone Constraints › Supersedes research, item 3.
+
+> **Superseded by plan:** all frames of a character are cropped to one shared box, not each trimmed by itself — [milestone-2.md](../milestone-2.md)
+> § Milestone Constraints › Supersedes research, item 4.
+
 - **Naming convention is the contract.** She learns folder and file naming as an engineering skill, and the script relies on it.
 - **Free path if FlipaClip premium isn't wanted:** export a transparent GIF and let the script split the frames (ffmpeg or sharp). GIF limits colour to 256 and gives 1-bit transparency, so soft edges look jaggy. Alternatively use Krita (free, has an Android/tablet build) for frame animation with PNG-sequence export. *Medium.*
 - **Still art** (tiles, backgrounds, UI): Ibis Paint X or Krita → PNG. Tiles drawn on a fixed grid (e.g. 32×32 or 64×64) for Tiled.

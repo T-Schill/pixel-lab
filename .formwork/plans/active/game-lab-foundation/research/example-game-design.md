@@ -137,7 +137,26 @@ In the original, `boss_damage_light` marked the boss's first stage. Using it for
 | Houses, trees, ground | To be made. Plain shapes first | Not started |
 | Photos from the original | | Not used. They stay out of the repo |
 
-The ornament kinds are bauble, bell, bow, candy cane, holly, present, snowflake, sparkle and star. Each file has its drop shadow built in, with padding for it: to show an ornament at size `n`, draw the file at `n × 1.3`. Bring in only the files a slice uses.
+The ornament kinds are bauble, bell, bow, candy cane, holly, present, snowflake, sparkle and star. Each file has its drop shadow built in, with padding for it: to show an ornament at size `n`, draw the file at `n × 1.3`.
+
+### Bringing the assets in
+
+The sounds and drawings are copied into the repo by the Phase that builds each slice. They are copied, not moved: the originals stay in the folder outside the repo (companion document, "Where it is").
+
+| From the outside folder | To, under `examples/deck-the-roofs/public/assets/` |
+|---|---|
+| `assets/sounds/<name>.mp3` | `sounds/<name>.mp3` |
+| `assets/art-from-code/ornaments/<kind>-<n>.svg` | `ornaments/<kind>-<n>.svg` |
+| `assets/art-from-code/sleigh.svg` | `sleigh.svg` |
+| `assets/images/` (the photos) | Never copied |
+
+- **Keep the file names.** The sound table above and the ornament numbering depend on them.
+- **Copy only what the slice uses.** Slice 1 takes six sounds (`christmas_cannon`, `decorate_stage_1` to `_3`, `fully_decorated`, `boss_damage_light`), the sleigh, and the ornaments it shows. Slice 2 takes the other eight sounds and any further ornaments. Everything together is about 430 KB.
+- **Commit them.** CI and the preview site cannot see the outside folder, so the game only builds there if the files are in the repo.
+- **Do it on Tim's PC.** That is where the outside folder is. A session running anywhere else cannot reach it, so the copy is its own early task in the Phase.
+- **Clean the sleigh file.** `sleigh.svg` carries seven `class` attributes left over from the original's stylesheet. They do nothing once the file is loaded as a picture, so remove them when copying. The 81 ornament files have none.
+- **Say where they came from.** Add a short `ASSETS.md` beside the game's `package.json`: one line for each group of files, saying where it came from and that Tim cleared it on 2026-12-22. New art made for the game is added to the same file.
+- **Look before committing.** No photo, no file from the original's source, and nothing that names the page the original sat on.
 
 ## How the code is laid out
 

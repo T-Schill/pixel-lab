@@ -55,7 +55,7 @@ echo "=== Milestone LAB.2 Starting State Verification ==="
 echo ""
 echo "Prerequisites"
 test_condition "LAB.1 is marked complete" grep -q "| LAB.1 .*| Complete" .formwork/plans/active/game-lab-foundation/initiative.md
-test_condition "this plan is on the pushed milestone branch" git cat-file -e origin/milestone/lab-2:.formwork/plans/active/game-lab-foundation/milestone-2.md
+test_condition "this plan is on the pushed milestone branch" bash -c 'git ls-tree --name-only origin/milestone/lab-2 -- .formwork/plans/active/game-lab-foundation/milestone-2.md | grep -q milestone-2.md'
 test_condition "Node is 22 or newer" node -e "process.exit(+process.versions.node.split('.')[0] >= 22 ? 0 : 1)"
 test_condition "install works with the frozen lockfile" pnpm_run install --frozen-lockfile
 test_condition "typecheck passes" pnpm_run typecheck

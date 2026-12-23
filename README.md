@@ -44,6 +44,7 @@ pixel-lab/
       src/tuning.ts     # every number you might want to change
       src/level.ts      # where the ground, crates and houses are
       src/objects/      # the elf, the lights, the houses and the grump
+      art/              # the drawings the elf is made from
       ASSETS.md         # where its pictures and sounds came from
   quests/               # quest cards: small missions for the learner, one card each
     README.md           # how a quest works
@@ -53,7 +54,7 @@ pixel-lab/
   harness/
     decisions/          # the big choices, written down: what we picked and why
     specs/              # what the lab's own tools do, one short page each
-    guides/             # how-to guides, such as how to write a quest card
+    guides/             # how-to guides: how to draw for the lab, how to write a quest card
   .formwork/plans/      # how the lab is planned: research and the learning path
   .github/workflows/    # CI: checks every pull request, and publishes the preview site
   .claude/skills/       # the parent's commands for preparing lessons with Claude
@@ -92,6 +93,7 @@ Then, every day:
 | `pnpm dev hello-world` | Runs the example game and opens it in your browser. Save a file and the game reloads. |
 | `pnpm new-game <name>` | Makes a new game of your own in `games/<name>/`. It starts as a small game that already works. |
 | `pnpm dev <name>` | Runs the game with that name. `pnpm dev` on its own lists the games. |
+| `pnpm art <game>` | Turns the drawings in that game's `art/` folder into pictures the game can animate. [How to draw for the lab](harness/guides/art-conventions.md) says how to make them. |
 | `pnpm test` | Checks the game rules still work. |
 | `pnpm typecheck` | Asks TypeScript to look for mistakes. |
 | `pnpm build` | Makes every finished game, each in its own `dist/` folder, ready to upload. |

@@ -18,7 +18,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { listGames } from "./dev.mjs";
+import sharp from "sharp";
+
+import { gameListLines, listGames } from "./dev.mjs";
 import { REPO_ROOT } from "./new-game.mjs";
 
 const GAP = 2; // see-through pixels between frames, so neighbours do not bleed
@@ -114,7 +116,7 @@ function listFrames(dir, path) {
 }
 
 /** Opens a picture as plain red, green, blue and alpha, whatever kind of PNG it is. */
-function openPicture(sharp, file) {
+function openPicture(file) {
   return sharp(file).toColourspace("srgb").ensureAlpha();
 }
 
@@ -122,10 +124,10 @@ function openPicture(sharp, file) {
  * Looks at every pixel of a frame. Returns its canvas size, the box around
  * what is drawn (null when nothing is) and whether every pixel is solid.
  */
-async function measure(sharp, frame) {
+async function measure(frame) {
   let picture;
   try {
-    picture = await openPicture(sharp, frame.file).raw().toBuffer({ resolveWithObject: true });
+    picture = await openPicture(frame.file).raw().toBuffer({ resolveWithObject: true });
   } catch {
     throw new ArtProblem(`${frame.path} cannot be opened as a picture. Export it again.`);
   }
@@ -184,9 +186,9 @@ function fitPixelArt(canvas, { frameWidth, frameHeight }, path) {
 }
 
 /** Cuts and shrinks one frame, and stands it at the bottom of its cell, in the middle. */
-function drawCell(sharp, frame, fit, { frameWidth, frameHeight }) {
+function drawCell(frame, fit, { frameWidth, frameHeight }) {
   const left = Math.floor((frameWidth - fit.width) / 2);
-  return openPicture(sharp, frame.file)
+  return openPicture(frame.file)
     .extract(fit.cut)
     .resize(fit.width, fit.height, { fit: "fill", kernel: fit.kernel })
     .extend({
@@ -201,7 +203,7 @@ function drawCell(sharp, frame, fit, { frameWidth, frameHeight }) {
 }
 
 /** Makes one character's atlas in memory: { name, png, json, animations, warning }. */
-async function buildCharacter(sharp, dir, name, path) {
+async function buildCharacter(dir, name, path) {
   checkName(name, path);
   const settings = readSettings(join(dir, "character.json"), `${path}/character.json`);
   const { frameWidth, frameHeight } = settings;
@@ -227,7 +229,7 @@ async function buildCharacter(sharp, dir, name, path) {
 
   const measured = [];
   for (const frame of frames) {
-    const size = await measure(sharp, frame);
+    const size = await measure(frame);
     const first = measured[0] ?? size;
     if (size.width !== first.width || size.height !== first.height) {
       throw new ArtProblem(
@@ -251,7 +253,7 @@ async function buildCharacter(sharp, dir, name, path) {
   for (const [i, frame] of frames.entries()) {
     const x = (i % columns) * (frameWidth + GAP);
     const y = Math.floor(i / columns) * (frameHeight + GAP);
-    const cell = await drawCell(sharp, frame, fit, settings);
+    const cell = await drawCell(frame, fit, settings);
     for (let row = 0; row < frameHeight; row++) {
       cell.copy(atlas, ((y + row) * width + x) * 4, row * frameWidth * 4, (row + 1) * frameWidth * 4);
     }
@@ -281,29 +283,19 @@ function solidWarning(solid) {
   return `Careful: ${which} no see-through parts. The background was probably exported too. Turn it off and export again.`;
 }
 
-function gameLines(games) {
-  if (games.length === 0) return ["There are no games yet.", "Make one like this: pnpm new-game space-cats"];
-  return [
-    "Which game's drawings do you want to use? Here are the games:",
-    "",
-    ...games.map((game) => `  ${game.name}   (in ${game.folder}/)`),
-    "",
-    `Use its drawings like this: pnpm art ${games[0].name}`,
-  ];
-}
-
 export async function main(argv, { root = REPO_ROOT, print = console.log, printError = console.error } = {}) {
   const gameName = argv.join(" ").trim();
   const games = listGames(root);
+  const gameLines = gameListLines(games, "Which game's drawings do you want to use?", "Use its drawings like this: pnpm art");
   if (gameName === "") {
-    for (const line of gameLines(games)) print(line);
+    for (const line of gameLines) print(line);
     return 0;
   }
   const game = games.find((entry) => entry.name === gameName);
   if (!game) {
     printError(`There is no game called "${gameName}".`);
     printError("");
-    for (const line of gameLines(games)) printError(line);
+    for (const line of gameLines) printError(line);
     return 1;
   }
 
@@ -315,21 +307,11 @@ export async function main(argv, { root = REPO_ROOT, print = console.log, printE
     return 1;
   }
 
-  let sharp;
-  try {
-    // Loaded only now, so that listing the games works without it.
-    sharp = (await import("sharp")).default;
-  } catch {
-    printError('A tool this needs is not installed. Run "pnpm install" in the top pixel-lab folder, then try again.');
-    return 1;
-  }
-  sharp.cache(false); // or Windows keeps the frames locked
-
   const built = [];
   const problems = [];
   for (const name of characters) {
     try {
-      built.push(await buildCharacter(sharp, join(artDir, name), name, `${gamePath}/art/${name}`));
+      built.push(await buildCharacter(join(artDir, name), name, `${gamePath}/art/${name}`));
     } catch (error) {
       if (!(error instanceof ArtProblem)) throw error;
       problems.push(error.message);

@@ -37,7 +37,7 @@ export class Elf extends Phaser.Physics.Arcade.Sprite {
     this.lights = lights;
     this.keys = scene.input.keyboard!.createCursorKeys();
     this.setDepth(5).setCollideWorldBounds(true);
-    // The part that bumps into things is the elf's coat, not the whole picture.
+    // The part that bumps into things is as wide as the coat and as tall as the picture.
     this.body!.setSize(24, 56);
     makeWalk(scene);
   }

@@ -32,17 +32,17 @@ export function listGames(root = REPO_ROOT) {
   });
 }
 
-/** The lines that show which games there are and how to run one. */
-export function gameListLines(games) {
+/** The lines that show which games there are and how to use one. "pnpm art" asks its own question. */
+export function gameListLines(games, question = "Which game do you want to run?", example = "Run one like this: pnpm dev") {
   if (games.length === 0) {
     return ["There are no games yet.", "Make one like this: pnpm new-game space-cats"];
   }
   return [
-    "Which game do you want to run? Here are the games:",
+    `${question} Here are the games:`,
     "",
     ...games.map((game) => `  ${game.name}   (in ${game.folder}/)`),
     "",
-    `Run one like this: pnpm dev ${games[0].name}`,
+    `${example} ${games[0].name}`,
   ];
 }
 

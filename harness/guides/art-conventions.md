@@ -21,7 +21,7 @@ Keep everything except the arms and legs in nearly the same place from one frame
 
 ## 2. Pixel art or painterly?
 
-You choose this once for each character, with one setting.
+You choose this once for each character.
 
 **Painterly** means smooth lines and brush strokes. The tool finds the space your character uses in all its frames, cuts away the rest, and shrinks every frame by the same amount. It stands the feet on the bottom edge for you.
 
@@ -30,9 +30,19 @@ You choose this once for each character, with one setting.
 - The canvas is exactly the frame size, or a whole number of times bigger. For a frame of 32 × 32, a canvas of 32 × 32, 64 × 64 or 128 × 128 works, and 100 × 100 does not. On a bigger canvas, draw each pixel as a bigger square.
 - The tool does not cut anything away. Your character comes out exactly where you drew it, so put the feet on the bottom edge of the canvas yourself.
 
+The game has to keep the squares sharp too, or they can look blurry. In your game's `src/main.ts`, find the line that starts with `backgroundColor`. Add this on a new line under it:
+
+```ts
+  pixelArt: true,
+```
+
+This changes every picture in the game, not just this character.
+
 ## 3. Getting the frames out of your app
 
 You want **one PNG picture for each frame**, with a transparent background and a number in each name. The names can be anything, because the tool goes by the last number in each one: `frame2.png` comes before `frame10.png`.
+
+Do you want just one **still picture**, with no animation? Then you need one PNG, and its name needs no number. Look for "One still picture" under your app.
 
 ### FlipaClip
 
@@ -47,6 +57,10 @@ A canvas size of your own, up to 1920 × 1920, is a [paid feature](https://suppo
 
 *Not checked yet:* the help page does not say how the files are named, or whether they come in one zip file. If you get a zip file, unpack it on the laptop first.
 
+**One still picture:** tap the frame you are on, and choose **PNG** in its menu. This comes from [FlipaClip's page about the new version](https://support.flipaclip.com/article/114-whatsnew), checked in December 2026. The page says it does not work on an iPad or iPhone yet.
+
+*Not checked yet:* the page does not say if the background comes out see-through. If it does not, try the steps above with an animation that has only one frame.
+
 ### Krita on a laptop
 
 These steps come from Krita's help pages about [rendering an animation](https://docs.krita.org/en/reference_manual/render_animation.html) and [saving with transparency](https://docs.krita.org/en/tutorials/saving-for-the-web.html), checked in December 2026.
@@ -59,9 +73,15 @@ These steps come from Krita's help pages about [rendering an animation](https://
 
 *Not checked yet:* the help pages show that last setting for saving one picture. We expect the same one here, but have not tried it.
 
+**One still picture:** hide the background layer in the same way. Then choose **File → Export…**, save it as a PNG, and tick **Store alpha channel (transparency)**. Your Krita file stays as it was. This comes from the page about saving with transparency, above, and the one about [saving and exporting](https://docs.krita.org/en/user_manual/autosave.html), checked in December 2026.
+
 ### Krita on a tablet
 
 **This may not work.** Krita's help page says a tablet can save the frames into a folder you pick. But some people got an error, or found frames missing, and we have not tried it yet. If it goes wrong, open your Krita file on the laptop and use the steps above.
+
+**One still picture:** try the same steps as on a laptop.
+
+*Not checked yet:* the help pages we read do not say if saving one picture is different on a tablet.
 
 ## 4. Getting the frames to the laptop
 

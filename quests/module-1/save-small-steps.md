@@ -67,4 +67,4 @@ Only start the second change when the first one is committed. If you do both cha
 
 ## Stretch
 
-Type `git log --oneline -5`. It shows your last five commits, with the newest at the top. Could a friend tell what you did, only from your messages?
+Type `git log --oneline -5`. It shows the last five commits, with the newest at the top. Some of them may be somebody else's. Find yours. Could a friend tell what you did, only from your messages?

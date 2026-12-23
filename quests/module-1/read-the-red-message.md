@@ -4,9 +4,7 @@
 
 Every game maker sees red messages, every day. A red message is called an **error**. It is not telling you off. It is telling you where to look.
 
-This quest is in your own game. In your terminal, go to your game's folder. From the top folder you type `cd games/` with your game's name straight after it. Then run your game with `pnpm dev`. Then open `src/scenes/GameScene.ts` in VS Code.
-
-Now break it! Find the line near the top that says `super("game");`. Delete the second quote mark, the one just before the `)`. Save the file.
+This quest is in your own game. If Deck the Roofs is still running, stop it with **Ctrl + C** first. In your terminal, go to your game's folder. From the top folder you type `cd games/` with your game's name straight after it. Then run your game with `pnpm dev`. Then open `src/scenes/GameScene.ts` in VS Code.
 
 ## Done when
 
@@ -17,9 +15,11 @@ Now break it! Find the line near the top that says `super("game");`. Delete the 
 
 ## Predict first
 
-Before you delete the quote mark, guess. Will the whole game stop working, or only a part of it? Which line number do you think the message will say? VS Code shows the line numbers on the left.
+Find the line near the top that says `super("game");`. You are going to delete the second quote mark, the one just before the `)`. Do not do it yet!
 
-Say your guess out loud, or write it down.
+Will the whole game stop working, or only a part of it? Which line number do you think the message will say? VS Code shows the line numbers on the left.
+
+Say your guess out loud, or write it down. Then break it! Delete that quote mark, and save the file.
 
 ## Hints
 

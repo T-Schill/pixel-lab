@@ -2,7 +2,12 @@
 
 **Goal:** The square is gone. I play as a picture I drew.
 
-First, draw your character. One picture is enough for this quest. Give it a see-through background, and save it as a PNG. Parts 1, 3 and 4 of [How to draw for the lab](../../harness/guides/art-conventions.md) help you draw it and get it to your laptop.
+First, draw your character. One picture is enough for this quest. Give it a see-through background, and save it as a PNG. [How to draw for the lab](../../harness/guides/art-conventions.md) helps you. You do not need all of it yet:
+
+- **Part 1** helps you draw.
+- **Part 2** is only for pixel art. The end of it shows a line to add to `src/main.ts` in your game, so the little squares stay sharp.
+- **Part 3** helps you save your picture. Find your drawing app there, and look for "One still picture".
+- **Part 4** gets it to your laptop. Do steps 1 and 2, then stop. The rest is for a later quest.
 
 **Read part 6 of that guide too.** Pictures you push to GitHub are public, and that is for good.
 
@@ -12,7 +17,7 @@ This quest is in your own game. Run it with `pnpm dev` in your game's folder, an
 
 A game has to fetch a picture before it can show it. That is called **loading**. Loading has a place of its own, called `preload()`. Phaser runs it once, before `create()`. Your game does not have a `preload()` yet, so you will write one.
 
-When you commit, your picture shows up in `git status` under "Untracked files". That means Git has not seen this file before. Pick it with `git add`, like any other file.
+When you commit, your picture shows up in `git status` under "Untracked files". That means Git has not seen this file before. Pick it with `git add`, like any other file. If you changed `src/main.ts`, pick that one too.
 
 ## Done when
 

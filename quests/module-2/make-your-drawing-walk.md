@@ -14,7 +14,7 @@ This is the biggest quest so far, so it comes in three parts. You can do them on
 pnpm art my-game
 ```
 
-It tells you what your frames are called now. Write that down, you need it in part 3. If it says that something is not installed, type `pnpm install` and try again.
+It tells you what your frames are called now. Write that down, you need it in part 3.
 
 **Part 3: Make it walk.** Now go to `src/scenes/GameScene.ts` in your own game. The elf in Deck the Roofs walks in the same way, so you have an example to read. To run your game from the top folder, type `pnpm dev` and your game's name.
 

@@ -32,7 +32,7 @@ You know where the title is on the screen, and you know its two numbers. Which n
 <details>
 <summary>Hint 2</summary>
 
-Open `src/main.ts`. It says how wide and how high your game is. Those are the biggest x and the biggest y that you can still see.
+Open `src/main.ts`. It says how wide and how high your game is. Those two numbers are edges of the screen. If you put something right on one of those edges, some of it is cut off, or all of it.
 
 Then look in `create()` for the lines that start with `this.scoreText` and `this.star`. Each one makes something, and its first two numbers are the place.
 
@@ -41,9 +41,9 @@ Then look in `create()` for the lines that start with `this.scoreText` and `this
 <details>
 <summary>Hint 3</summary>
 
-x counts from the left side of the screen, and y counts from the top. So a bigger y is lower down, and the corner at the top left is where both are zero.
+Change one number at a time, save and look. Make the title's y a bit bigger, and see which way it went. Then do the same with its x. Now you know which way each number counts. Which corner would you reach if you made both of them smaller and smaller?
 
-Change one number, save and look. For the title, make the y nearly as big as the height of the game. For the star, look at your spot. Is it more or less than half of the way across? More or less than half of the way down? That gives you a good first guess, and then you can move it closer.
+For the title, keep going the way that takes it down, and stop a little before the edge. For the star, look at your spot. Is it more or less than half of the way across? More or less than half of the way down? That gives you a good first guess, and then you can move it closer.
 
 Do not start the star in the middle, because your square is there and catches it straight away.
 

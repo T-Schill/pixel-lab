@@ -54,8 +54,6 @@ For an easy grump, make him slow to walk, slow to undo, and gone for a long time
 
 Change one number, save, and play a little before you change the next one. That way you know which number did what. If the unfair grump still loses, make him undo a house much faster.
 
-Does he zoom from side to side and never stop at a house? Then he walks so fast that he runs right past it. Make him a bit slower, and he gets more dangerous!
-
 </details>
 
 ## Stretch

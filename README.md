@@ -24,7 +24,7 @@ The plan has three milestones that take the lab to a first released game. Two ar
 - `pnpm new-game`, which makes a new game that already works;
 - a preview site that publishes every game, so a game can be played from a link;
 - `pnpm art`, which turns a drawn walk into pictures a game can animate, and a guide to drawing for it;
-- ten quest cards, the small missions the learner works through, from changing one number to making her own drawing walk. [They are listed in order](quests/README.md#your-quests-in-order);
+- quest cards, the small missions the learner works through, from changing one number to making her own drawing walk. [They are listed in order](quests/README.md#your-quests-in-order);
 - checks on every pull request: the tests, the builds and the quest-card format;
 - written rules for the AI that helps the parent, and four commands he uses to prepare lessons.
 

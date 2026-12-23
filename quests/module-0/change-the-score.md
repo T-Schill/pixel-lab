@@ -32,14 +32,14 @@ What happens to the score when a light lands? What is different when that light 
 <details>
 <summary>Hint 1</summary>
 
-Which file has the word `score` in it many times? When does the score go up while you play?
+Two lines, one under the other, change the score. What does the second one have that the first one does not?
 
 </details>
 
 <details>
 <summary>Hint 2</summary>
 
-Open `src/scenes/PlayScene.ts` in the same game. Near the top is a line that starts with `import`. It brings the names in from `tuning.ts`. Now look further down for the part called `lightLands`. It runs each time a light lands on a house.
+In `src/scenes/PlayScene.ts`, find the part called `lightLands`. Look for the word `justFinished`, and for the line that gives it its value. That line uses `decorate`, which is in another file. Open `src/objects/House.ts` and read the note above `decorate`.
 
 </details>
 

@@ -2,8 +2,6 @@
 
 A quest is a small mission for your game. Each quest is one card. The card tells you the goal, and how you will know you are done.
 
-Your first quest is [Start your first game](module-1/start-your-first-game.md).
-
 ## Your quests, in order
 
 Each quest uses something from the ones before it, so go from top to bottom. Take as long as you like.

@@ -34,15 +34,17 @@ Everything pushed here is public for good.
 | Path | Whose | What |
 |---|---|---|
 | `games/` | The learner's | Her games, one folder each. Agents leave it alone unless the parent asks (teaching rule 1). |
-| `examples/` | The parent's | Example games she reads and learns from. `examples/hello-world/` is the first. |
+| `examples/` | The parent's | Example games she reads and learns from. `examples/hello-world/` is the first. `examples/deck-the-roofs/` is a small run-and-jump game: its settings are in `src/tuning.ts`, and `ASSETS.md` records where its sounds and drawings came from. |
 | `templates/` | The parent's | `templates/new-game/` is the starter game that `pnpm new-game <name>` copies into `games/<name>/`. It is not a workspace package, so nothing installs or builds it in place. |
-| `scripts/` | The parent's | The lab's own tools. Plain Node (`.mjs`, standard library only), with `*.test.mjs` tests beside them. The one tool that is not a script here is `pnpm site:serve`, which runs Vite's preview server with the settings in `vite.config.mjs` at the root. |
+| `scripts/` | The parent's | The lab's own tools. Plain Node (`.mjs`), with `*.test.mjs` tests beside them. They use the standard library only, except `art.mjs` (`pnpm art <game>`), which uses `sharp` to work on pictures. The one tool that is not a script here is `pnpm site:serve`, which runs Vite's preview server with the settings in `vite.config.mjs` at the root. |
 | `quests/` | The parent's | Quest cards the learner reads, one small mission each, at `quests/module-<N>/<slug>.md`. `quests/README.md` tells her how a quest works. An agent drafts a card only when the parent asks, and follows `harness/guides/quest-cards.md`. |
-| `harness/` | The parent's | `harness/decisions/` holds the accepted decision records (ADRs). `harness/specs/lab/` says what the lab's tools do today (`new-game.md`, `checks.md`, `preview.md`): when you change one of those tools, update its spec in the same change. `harness/guides/` holds how-to guides: `quest-cards.md` is the card format and the writing rules. |
+| `harness/` | The parent's | `harness/decisions/` holds the accepted decision records (ADRs). `harness/specs/lab/` says what the lab's tools do today (`new-game.md`, `checks.md`, `preview.md`, `art-pipeline.md`): when you change one of those tools, update its spec in the same change. `harness/guides/` holds how-to guides: `quest-cards.md` is the card format and the writing rules, and `art-conventions.md` tells the learner how to draw for the lab and use `pnpm art`. |
 | `.claude/skills/` | The parent's | The parent's Claude commands for preparing lessons, one folder each: `/quest-draft`, `/hint-tiers`, `/review-her-branch`, `/explain-for-kids`. The `description` at the top of each `SKILL.md` says what the command does. They follow the teaching rules, none writes under `games/`, and the learner never runs them. |
 | `.formwork/plans/` | The parent's | Research, the Initiative and the Milestone plans. Read the active plan before starting planned work. |
 
 `games/*` and `examples/*` are pnpm workspace packages. Each game is its own Vite app. `pnpm dev <name>` at the repo root runs one of them, and `pnpm dev` on its own lists them.
+
+**`art/` inside a game holds the original drawings**, and `pnpm art <game>` only reads them. It makes the files in that game's `public/assets/atlas/`: never edit those by hand or put anything else there. Commit the drawings and the atlas together, because CI and the preview site do not run the tool.
 
 **`pnpm new-game` is the learner's command.** An agent never runs it to commit a game. To test the template, make a probe game, check it, then delete its folder and put `pnpm-lock.yaml` back before you commit. The template is a copy: a game made before a template change does not get the change, and an agent does not carry it across.
 

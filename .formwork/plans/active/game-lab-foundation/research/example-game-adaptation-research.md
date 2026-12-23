@@ -93,6 +93,9 @@ One piece of its advice is reversed. It recommended no physics engine, because o
 
 **LAB.2.** The deliverable "the Santa game brought into `examples/`" becomes "the first slice of a new example game". It is a build, not a copy, so LAB.2 is likely 4–5 Phases where the Initiative estimated 3–4.
 
+> **Superseded by plan:** LAB.2 has three Phases — [milestone-2.md](../milestone-2.md)
+> § Milestone Constraints › Supersedes research, item 5.
+
 - The module 0 cards are written against the first slice. The module table says she changes "speed, gifts, score"; in this game that is speed, ornaments and score, plus the grump's two numbers.
 - LAB.2 also has to prove `pnpm art` with "an example game that loads and animates placeholder frames for one character and one walk cycle". The first slice's hero can be that character, which makes one game out of two deliverables. The Milestone planner decides.
 - The first slice brings in the first sounds and drawings from outside. LAB.3 was to state "a rule for sounds and other third-party assets". LAB.2 needs one line of it early: where each asset came from and that Tim cleared it (the design brief has the list).

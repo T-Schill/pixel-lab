@@ -23,4 +23,4 @@ This command writes one file: the card. It changes nothing else, and it never to
 5. **Pick one concept.** A card teaches one new idea. If the topic needs two, tell Tim, draft the first, and name the second as a card to draft next.
 6. **Write the card** at `quests/module-<N>/<slug>.md`. Make the module folder if it is not there. The slug is the quest's name in small letters, numbers and dashes. If a card with that name exists, stop and ask Tim before you change it.
 7. **Run the check:** `node scripts/check-quests.mjs`. If it names a problem in your card, fix the card and run it again until it passes. If it names a problem in another card, leave that card alone and tell Tim.
-8. **Show Tim the card.** Give the path and the full text. Say that the file is not committed, so he can edit it, commit it or delete it. Do not commit it yourself unless he asks.
+8. **Show Tim the card.** Give the path and the full text. Give him the line to add to the list in `quests/README.md` too, and say where in the list it goes. Say that the file is not committed, so he can edit it, commit it or delete it. Do not commit it yourself unless he asks.

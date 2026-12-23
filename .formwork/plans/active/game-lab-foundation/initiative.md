@@ -1,8 +1,8 @@
 # Initiative LAB: Game lab foundation
 
-**Status:** In progress. LAB.1 is complete (2026-12-21).
+**Status:** In progress. LAB.1 (2026-12-21) and LAB.2 (2026-12-23) are complete.
 **Research Dossier:** `dossier.md` (graduated into this Initiative folder with its sub-artifacts under `research/`)
-**Active Milestone:** none. LAB.1 ([`milestone-1.md`](./milestone-1.md)) closed on 2026-12-21. LAB.2 is being planned (Tim, 2026-12-22).
+**Active Milestone:** none. LAB.1 ([`milestone-1.md`](./milestone-1.md)) closed on 2026-12-21. LAB.2 ([`milestone-2.md`](./milestone-2.md)) closed on 2026-12-23. LAB.3 is planned when Tim says the learner is far enough along.
 
 ---
 
@@ -41,8 +41,9 @@ Without this work each new game and each lesson is improvised, the habits the la
 | Preview hosting | GitHub Pages, public at `https://t-schill.github.io/pixel-lab/`. Proved locally and by the CI build; no pull-request preview sites (see `milestone-1.md`, Grounding) | decided | Tim | 2026-12-20 |
 | How a change is proved | `pnpm typecheck`, `pnpm test`, `pnpm build` at the root (`package.json` scripts; the same three run in `.github/workflows/ci.yml:19-21`). On Tim's PC pnpm is reached through corepack (`corepack pnpm -r …`) until `corepack enable` is run | decided | Repo files; observed 2026-12-19 | 2026-12-19 |
 | Art style for game one (pixel art or painterly) | Not chosen. It is the learner's call. The pipeline takes it as a per-character setting, so it blocks nothing | open | Dossier | 2026-12-20 |
-| Animation tool | FlipaClip premium (PNG export) or Krita. Not chosen | open | Dossier | 2026-12-19 |
-| How frames get from her tablet to her laptop | Cloud sync folder or USB. Not chosen | open | `research/art-pipeline-research.md`, Open Questions | 2026-12-20 |
+| Animation tool | She tries both FlipaClip premium and Krita. The drawing guide covers both, and `pnpm art` accepts either one's file names | decided | Tim | 2026-12-22 |
+| How frames get from her tablet to her laptop | A cloud folder on both devices | decided | Tim | 2026-12-22 |
+| Where her frames live in the repo | Inside the game they belong to, `<game>/art/<character>/<animation>/`, not in a top-level `art/` folder | decided | Tim (approved the LAB.2 breakdown) | 2026-12-22 |
 | The Santa sleigh game | It is not ported. Its source stays outside this repo as reference, and the lab gets a new run-and-jump game in its spirit, called Deck the Roofs: one player, a grump who undoes decorations, built in two slices across LAB.2 and LAB.3. Its 14 sounds and its ornament and sleigh drawings are Tim's to publish, and its photos stay out (`research/example-game-adaptation-research.md`, `research/example-game-design.md`) | decided | Tim | 2026-12-22 |
 | itch.io page visibility | Public or family-only at first. Not chosen | open | Dossier | 2026-12-19 |
 | A co-creator (a friend) later | Not planned for. It would change accounts and repo access, so it gets its own plan if it comes up | open | `research/learning-path-research.md`, Open Questions | 2026-12-20 |
@@ -79,7 +80,7 @@ After:
                                   and the test games that prove the art pipeline and the release
   templates/new-game/             what `pnpm new-game <name>` copies             (LAB.1)
   quests/                         quest cards, grouped by module                 (LAB.1 format, LAB.2–3 decks)
-  art/raw/<character>/<anim>/     exported frames                                (LAB.2)
+  <game>/art/<character>/<anim>/  exported frames, inside each game (amended 2026-12-22, was art/raw/)   (LAB.2)
   scripts/                        new-game and art pipeline scripts              (LAB.1, LAB.2)
   harness/decisions/              ADR-001 to ADR-003 as records                  (LAB.1)
   harness/specs/                  one spec per lab capability                    (each Milestone)
@@ -106,7 +107,7 @@ A game is created by copying the template, so a game made early does not change 
 ### Milestone-Specific Dependencies
 
 - **Milestone LAB.1:** GitHub Pages turned on for the repo (an admin setting, so Tim's account). The learner's laptop available to Tim for the manual checks.
-- **Milestone LAB.2:** LAB.1 complete, and Tim says she is set up and ready for module 0. Answers to two open questions: the animation tool and how frames travel from tablet to laptop. (Amended 2026-12-22: the third question, where the Santa game lives, is answered. The game is not ported, and Tim has cleared the sounds and drawings that enter the repo. See Grounding.)
+- **Milestone LAB.2:** LAB.1 complete, and Tim says she is set up and ready for module 0. (Amended 2026-12-22: all of this is met. Tim says she is ready, and the three open questions are answered: the animation tool, how frames travel from tablet to laptop, and the Santa game, which is not ported. See Grounding.)
 - **Milestone LAB.3:** LAB.2 complete, and Tim says she is far enough through modules 0–2 for modules 3–7 to be planned with what was learned. An itch.io account under Tim's name and a butler API key, both set up by Tim. An answer on page visibility.
 
 ## Branching Strategy
@@ -152,9 +153,9 @@ Each Milestone leaves `main` working, so no long-lived Initiative branch is need
 - The naming and frame-size convention she draws to, written as a guide, including that art is public once pushed and what stays out of the repo.
 - Atlas loading as a worked example in `examples/` and a quest card she types in herself. The template is not changed for this, because her game already exists by then.
 
-**Why This Order:** Its plan cannot be written today. It needs the animation tool, the transfer route and the Santa game's location, and it should reflect how setup on her laptop went in LAB.1. (2026-12-22: the Santa game question is answered; the other two are still open.)
+**Why This Order:** Its plan cannot be written today. It needs the animation tool, the transfer route and the Santa game's location, and it should reflect how setup on her laptop went in LAB.1. (2026-12-22: all three questions are answered.)
 
-**Estimated Scope:** 4–5 Phases (amended 2026-12-22 from 3–4: the example game is now a build, not a copy)
+**Estimated Scope:** 3 Phases (as planned in `milestone-2.md`, 2026-12-22; estimated at 3–4, then 4–5)
 
 ---
 
@@ -241,12 +242,14 @@ The learner releasing her own game is the point of all this, and it is not on th
 | Milestone | Document | Status |
 |---|---|---|
 | LAB.1 | [`milestone-1.md`](./milestone-1.md) | Complete (2026-12-21) |
-| LAB.2 | *(generated when Milestone LAB.1 is complete and Tim says she is ready for module 0)* | Pending |
+| LAB.2 | [`milestone-2.md`](./milestone-2.md) | Complete (2026-12-23) |
 | LAB.3 | *(generated when Milestone LAB.2 is complete and Tim says she is far enough along)* | Pending |
 
 > **Amended 2026-12-21 at Milestone LAB.1 close-out:** LAB.1 closed with its six manual laptop checks still unticked (Tim ticks them in the integration pull request), without the `games/` ownership check that its Key Deliverables above still list (removed 2026-12-21, see Notes for Future Sessions), and with one root dependency, Vite, where its plan had allowed none — affects Milestone LAB.2: its "Why This Order" expects the plan to "reflect how setup on her laptop went in LAB.1", so confirm with Tim that the checks are done and ask how setup went before planning; plan no check that polices `games/`; and the "standard library only" rule for `scripts/` was LAB.1's own constraint, so `pnpm art` may ask for a dependency if it needs one. Re-plan at planning time; nothing below is rewritten. (2026-12-22: Tim ticked all six checks before the merge. Setup on her laptop needed three changes from the plan: pnpm installed under her own login, PowerShell's script policy relaxed for her account, and a collaborator account in place of the deploy key.)
 
 > **Amended 2026-12-22, before LAB.2 planning (Tim):** the Santa game is not brought into `examples/`. It is too large to be first reading and was built as a layer over a web page, so the lab gets a new run-and-jump game in its spirit instead, built in two slices — affects Milestone LAB.2: its first Key Deliverable is now the first slice, its estimate is 4–5 Phases, and the first slice's hero can double as the `pnpm art` proof character; affects Milestone LAB.3: its worked examples are the second slice. The planner reads `research/example-game-adaptation-research.md` first and gives `research/example-game-design.md` to the Phases that build the game. The Key Deliverables and Dependencies above carry dated amendments.
+
+> **Amended 2026-12-23 at Milestone LAB.2 close-out:** two things came out differently from what LAB.3's description expects. `pnpm art` already handles several characters and several animations each, and already refuses bad names and frame sizes (`harness/specs/lab/art-pipeline.md`, ART-001 and ART-006). And Tim played the first slice of Deck the Roofs and found the grump far too easy: one light sends him off for at least four seconds. Tim left him as he is for now — affects Milestone LAB.3: of "the art pipeline grown to a whole game", only tiles is still missing; and the second slice has to make the grump a real opponent, not only add his attacks. Before planning it, ask Tim whether the learner has ideas for the grump after playing. Also ask how exporting frames from FlipaClip and Krita went, because nobody had tried the drawing guide's steps in either app when LAB.2 closed. Re-plan at planning time; nothing below is rewritten.
 
 ---
 
@@ -258,7 +261,7 @@ The learner releasing her own game is the point of all this, and it is not on th
 
 - **The example game is new, not a port (Tim, 2026-12-22).** The original Santa game's source, its handover documents and its photos stay outside this repo. Read them for a number or a behaviour; write new code. The grump is the lab's own character, not one from a book or a film. Do not plan a port, a second player, or mouse control.
 
-- **Open questions and who asks them.** The animation tool and the tablet-to-laptop route are asked when LAB.2 is planned (the Santa game's location was answered on 2026-12-22). itch.io page visibility is asked when LAB.3 is planned. Art style is hers and blocks nothing. None is assumed anywhere in this document.
+- **Open questions and who asks them.** The animation tool, the tablet-to-laptop route and the Santa game's location were answered on 2026-12-22, when LAB.2 was planned. itch.io page visibility is asked when LAB.3 is planned. Art style is hers and blocks nothing. None is assumed anywhere in this document.
 - **Facts the LAB.1 planner needs** (found by review, 2026-12-20):
   - CI installs with `--frozen-lockfile` (`.github/workflows/ci.yml:18`), so a new game folder fails CI until `pnpm-lock.yaml` lists it. `new-game` has to update the lockfile, and she commits that root file along with her game.
   - The root `dev` script is wired to one game (`package.json`, `"dev": "pnpm --filter hello-world dev"`) and the README tells readers to run it. It needs a game name, or to go.

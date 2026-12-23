@@ -11,11 +11,13 @@
     "build": "pnpm -r build",
     "site": "pnpm -r build && node scripts/build-site.mjs",
     "site:serve": "vite preview",
+    "art": "node scripts/art.mjs",
     "check-quests": "node scripts/check-quests.mjs",
     "test": "node --test \"scripts/**/*.test.mjs\" && pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "vite": "^8.4.4"
   }
 }

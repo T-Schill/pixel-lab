@@ -46,6 +46,9 @@ The teaching approach, the skills map and module sequence for a child under 13 m
 
 Each module = 2–5 sessions. Every module ends with something playable she can show someone.
 
+> **Superseded by plan:** module 0 uses Deck the Roofs, not the Santa game, and she changes speed and jump, score, and the grump — [milestone-2.md](../milestone-2.md)
+> § Milestone Constraints › Supersedes research, item 6.
+
 | # | Module | What she builds | Engineering habit introduced |
 |---|---|---|---|
 | 0 | **Bridge (PRIMM on the Santa game)** | Predicts, then modifies, the Santa game Tim wrote: speed, gifts, score | Reading code before writing it |

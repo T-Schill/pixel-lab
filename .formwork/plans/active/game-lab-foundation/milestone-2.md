@@ -1,7 +1,7 @@
 # Milestone LAB.2: First steps (modules 0–2)
 
 **Initiative:** LAB, Game lab foundation ([`initiative.md`](./initiative.md))
-**Status:** Planned and reviewed (2026-12-22). Not started.
+**Status:** Complete (2026-12-23). Closed in place: the plan folder stays in `active/` until the Initiative finishes.
 
 ## Overview
 
@@ -861,20 +861,20 @@ It cannot check that the game is fun, that a card is kind and clear, or that the
 ## Definition of Done
 
 **In-PR bookkeeping (staged in the integration PR before merge):**
-- [ ] All Phases complete and committed
+- [x] All Phases complete and committed
 - [x] The plan was reviewed with formwork-review-plan before Phase 1, or the review was explicitly declined (reviewed in a fresh context on 2026-12-22; its ten findings were applied the same day)
-- [ ] `.formwork/plans/active/game-lab-foundation/verify/verify-milestone-lab-2.sh --pre-move` passes with zero failures, and on the run after the spec is created the spec check is a PASS, not PENDING (the moved-state check stays PENDING until the Initiative's folder moves)
-- [ ] All spec files listed across Phase Spec Updates sections are updated: `harness/specs/lab/art-pipeline.md` exists, and the PREVIEW-006 note is corrected
-- [ ] All deltas authored in Phase Spec Updates sections are merged — no unexecuted deltas remain
-- [ ] Review tool configs: not applicable
-- [ ] Project build checks pass (`pnpm typecheck`, `pnpm test`, `pnpm build`)
+- [x] `.formwork/plans/active/game-lab-foundation/verify/verify-milestone-lab-2.sh --pre-move` passes with zero failures, and on the run after the spec is created the spec check is a PASS, not PENDING (the moved-state check stays PENDING until the Initiative's folder moves)
+- [x] All spec files listed across Phase Spec Updates sections are updated: `harness/specs/lab/art-pipeline.md` exists, and the PREVIEW-006 note is corrected
+- [x] All deltas authored in Phase Spec Updates sections are merged — no unexecuted deltas remain
+- [x] Review tool configs: not applicable
+- [x] Project build checks pass (`pnpm typecheck`, `pnpm test`, `pnpm build`)
 - [ ] Every manual check below is ticked by Tim
-- [ ] This Milestone is marked complete in place. The plan folder stays in `.formwork/plans/active/` because LAB.3 remains
-- [ ] The Initiative's Milestone Document Index shows LAB.2 as Complete
+- [x] This Milestone is marked complete in place. The plan folder stays in `.formwork/plans/active/` because LAB.3 remains
+- [x] The Initiative's Milestone Document Index shows LAB.2 as Complete
 
 **Manual checks (Tim, on the integration pull request before he merges it):**
 
-- [ ] Tim has played Deck the Roofs (`pnpm dev deck-the-roofs`), and the numbers in `tuning.ts` are ones he is happy with
+- [x] Tim has played Deck the Roofs (`pnpm dev deck-the-roofs`), and the numbers in `tuning.ts` are ones he is happy with (played 2026-12-23: the grump is too easy, and Tim chose to leave him as he is until the second slice)
 - [ ] Tim has read the nine cards as she would read them
 
 **For Tim, whenever it suits. Nothing waits on these:**

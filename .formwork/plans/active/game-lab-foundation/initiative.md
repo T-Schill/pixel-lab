@@ -1,8 +1,8 @@
 # Initiative LAB: Game lab foundation
 
-**Status:** In progress. LAB.1 is complete (2026-12-21).
+**Status:** In progress. LAB.1 (2026-12-21) and LAB.2 (2026-12-23) are complete.
 **Research Dossier:** `dossier.md` (graduated into this Initiative folder with its sub-artifacts under `research/`)
-**Active Milestone:** none. LAB.1 ([`milestone-1.md`](./milestone-1.md)) closed on 2026-12-21. LAB.2 ([`milestone-2.md`](./milestone-2.md)) is planned and not started (2026-12-22).
+**Active Milestone:** none. LAB.1 ([`milestone-1.md`](./milestone-1.md)) closed on 2026-12-21. LAB.2 ([`milestone-2.md`](./milestone-2.md)) closed on 2026-12-23. LAB.3 is planned when Tim says the learner is far enough along.
 
 ---
 
@@ -242,12 +242,14 @@ The learner releasing her own game is the point of all this, and it is not on th
 | Milestone | Document | Status |
 |---|---|---|
 | LAB.1 | [`milestone-1.md`](./milestone-1.md) | Complete (2026-12-21) |
-| LAB.2 | [`milestone-2.md`](./milestone-2.md) | Planned (2026-12-22) |
+| LAB.2 | [`milestone-2.md`](./milestone-2.md) | Complete (2026-12-23) |
 | LAB.3 | *(generated when Milestone LAB.2 is complete and Tim says she is far enough along)* | Pending |
 
 > **Amended 2026-12-21 at Milestone LAB.1 close-out:** LAB.1 closed with its six manual laptop checks still unticked (Tim ticks them in the integration pull request), without the `games/` ownership check that its Key Deliverables above still list (removed 2026-12-21, see Notes for Future Sessions), and with one root dependency, Vite, where its plan had allowed none — affects Milestone LAB.2: its "Why This Order" expects the plan to "reflect how setup on her laptop went in LAB.1", so confirm with Tim that the checks are done and ask how setup went before planning; plan no check that polices `games/`; and the "standard library only" rule for `scripts/` was LAB.1's own constraint, so `pnpm art` may ask for a dependency if it needs one. Re-plan at planning time; nothing below is rewritten. (2026-12-22: Tim ticked all six checks before the merge. Setup on her laptop needed three changes from the plan: pnpm installed under her own login, PowerShell's script policy relaxed for her account, and a collaborator account in place of the deploy key.)
 
 > **Amended 2026-12-22, before LAB.2 planning (Tim):** the Santa game is not brought into `examples/`. It is too large to be first reading and was built as a layer over a web page, so the lab gets a new run-and-jump game in its spirit instead, built in two slices — affects Milestone LAB.2: its first Key Deliverable is now the first slice, its estimate is 4–5 Phases, and the first slice's hero can double as the `pnpm art` proof character; affects Milestone LAB.3: its worked examples are the second slice. The planner reads `research/example-game-adaptation-research.md` first and gives `research/example-game-design.md` to the Phases that build the game. The Key Deliverables and Dependencies above carry dated amendments.
+
+> **Amended 2026-12-23 at Milestone LAB.2 close-out:** two things came out differently from what LAB.3's description expects. `pnpm art` already handles several characters and several animations each, and already refuses bad names and frame sizes (`harness/specs/lab/art-pipeline.md`, ART-001 and ART-006). And Tim played the first slice of Deck the Roofs and found the grump far too easy: one light sends him off for at least four seconds. Tim left him as he is for now — affects Milestone LAB.3: of "the art pipeline grown to a whole game", only tiles is still missing; and the second slice has to make the grump a real opponent, not only add his attacks. Before planning it, ask Tim whether the learner has ideas for the grump after playing. Also ask how exporting frames from FlipaClip and Krita went, because nobody had tried the drawing guide's steps in either app when LAB.2 closed. Re-plan at planning time; nothing below is rewritten.
 
 ---
 

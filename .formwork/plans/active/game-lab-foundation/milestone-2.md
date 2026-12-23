@@ -675,9 +675,9 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 ### Phase LAB.2.3: Quest cards for modules 0 to 2
 
 **Deliverables:**
-- [ ] Three module 0 cards, two module 1 cards, four module 2 cards
-- [ ] `quests/README.md` with every quest in order and a fuller debugging checklist
-- [ ] `README.md` brought up to date
+- [x] Three module 0 cards, two module 1 cards, four module 2 cards
+- [x] `quests/README.md` with every quest in order and a fuller debugging checklist
+- [x] `README.md` brought up to date
 
 **Implementation Details:**
 - One Task. The cards share a voice and build on each other, so one author writes them all.
@@ -727,18 +727,18 @@ Phase LAB.2.3 complete
 ```
 
 **Success Criteria:**
-- [ ] Nine new cards pass the format check, and each teaches one new idea
-- [ ] Each card can be done with what is in the repo, by following it
-- [ ] The learner can find her next quest from `quests/README.md`
+- [x] Nine new cards pass the format check, and each teaches one new idea
+- [x] Each card can be done with what is in the repo, by following it
+- [x] The learner can find her next quest from `quests/README.md`
 
 #### Task LAB.2.3.1: The cards, the quest list and the checklist
 
 **Deliverables:**
-- [ ] `quests/module-0/run-faster-jump-higher.md`, `change-the-score.md`, `tame-the-grump.md`
-- [ ] `quests/module-1/read-the-red-message.md`, `save-small-steps.md`
-- [ ] `quests/module-2/put-things-in-their-place.md`, `make-it-move-by-itself.md`, `your-drawing-in-the-game.md`, `make-your-drawing-walk.md`
-- [ ] `quests/README.md`: the quest list and the debugging checklist
-- [ ] `README.md`
+- [x] `quests/module-0/run-faster-jump-higher.md`, `change-the-score.md`, `tame-the-grump.md`
+- [x] `quests/module-1/read-the-red-message.md`, `save-small-steps.md`
+- [x] `quests/module-2/put-things-in-their-place.md`, `make-it-move-by-itself.md`, `your-drawing-in-the-game.md`, `make-your-drawing-walk.md`
+- [x] `quests/README.md`: the quest list and the debugging checklist
+- [x] `README.md`
 
 Implementation notes:
 - **What each card teaches.** One idea each:

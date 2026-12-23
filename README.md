@@ -18,12 +18,13 @@ AI's main job here is helping the parent prepare lessons, hints and tooling. The
 
 ## Where it's at
 
-The lab's skeleton is built (December 2026). The plan has three milestones that take the lab to a first released game, and the skeleton is the first of them. So far there is:
+The plan has three milestones that take the lab to a first released game. Two are built (December 2026): the lab's skeleton, and the learner's first quests with an example game to go with them. So far there is:
 
 - two example games to read and learn from: `hello-world`, the smallest one, and `deck-the-roofs`, where an elf decorates houses and a grump undoes them;
 - `pnpm new-game`, which makes a new game that already works;
 - a preview site that publishes every game, so a game can be played from a link;
-- quest cards, the small missions the learner works through, starting with [Start your first game](quests/module-1/start-your-first-game.md);
+- `pnpm art`, which turns a drawn walk into pictures a game can animate, and a guide to drawing for it;
+- ten quest cards, the small missions the learner works through, from changing one number to making her own drawing walk. [They are listed in order](quests/README.md#your-quests-in-order);
 - checks on every pull request: the tests, the builds and the quest-card format;
 - written rules for the AI that helps the parent, and four commands he uses to prepare lessons.
 
@@ -47,8 +48,10 @@ pixel-lab/
       art/              # the drawings the elf is made from
       ASSETS.md         # where its pictures and sounds came from
   quests/               # quest cards: small missions for the learner, one card each
-    README.md           # how a quest works
-    module-1/           # the cards for module 1, the toolbelt
+    README.md           # how a quest works, the quests in order, and what to do when stuck
+    module-0/           # change the numbers in Deck the Roofs
+    module-1/           # the toolbelt: run a game, read an error, save the work
+    module-2/           # the first scene: places, movement and her own drawing
   templates/new-game/   # the starter game that `pnpm new-game` copies
   scripts/              # the lab's own tools, such as `new-game` and the preview site build
   harness/

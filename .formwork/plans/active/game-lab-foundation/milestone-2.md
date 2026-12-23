@@ -174,10 +174,10 @@ The frames and the atlas are both committed. CI and the preview site build the g
 ### Phase LAB.2.1: Deck the Roofs, first slice
 
 **Deliverables:**
-- [ ] `examples/deck-the-roofs/`, playable from start to "all three houses decorated"
-- [ ] The first-slice sounds and drawings, copied in and recorded in `ASSETS.md`
-- [ ] Every number she might change in `src/tuning.ts`, each with a comment
-- [ ] `README.md` and `AGENTS.md` mention the game
+- [x] `examples/deck-the-roofs/`, playable from start to "all three houses decorated"
+- [x] The first-slice sounds and drawings, copied in and recorded in `ASSETS.md`
+- [x] Every number she might change in `src/tuning.ts`, each with a comment
+- [x] `README.md` and `AGENTS.md` mention the game
 
 **Implementation Details:**
 - **Read first:** `research/example-game-design.md` in full. It is the brief for this Phase: controls, world, elf, lights, houses, grump, score, starting numbers, colours, the sound table, and how assets come in. Then the "Phaser notes that still apply" in `research/example-game-adaptation-research.md`. This plan does not repeat them.
@@ -236,20 +236,20 @@ Phase LAB.2.1 complete
 ```
 
 **Success Criteria:**
-- [ ] The game can be played from start to finish with the keyboard, and R starts it again
-- [ ] Every setting in the contract is in `tuning.ts`, and changing one changes the game
-- [ ] The game builds, and appears on the assembled preview site with its sounds and drawings
-- [ ] `hello-world` still builds and passes its tests
+- [x] The game can be played from start to finish with the keyboard, and R starts it again
+- [x] Every setting in the contract is in `tuning.ts`, and changing one changes the game
+- [x] The game builds, and appears on the assembled preview site with its sounds and drawings
+- [x] `hello-world` still builds and passes its tests
 
 #### Task LAB.2.1.1: The package and its assets
 
 Sets up an empty game that runs, and brings the cleared files in.
 
 **Deliverables:**
-- [ ] `examples/deck-the-roofs/` with its package files and an empty scene that runs
-- [ ] `public/assets/sounds/` (six files), `public/assets/ornaments/` (27 files), `public/assets/sleigh.svg`
-- [ ] `ASSETS.md`
-- [ ] `pnpm-lock.yaml` updated
+- [x] `examples/deck-the-roofs/` with its package files and an empty scene that runs
+- [x] `public/assets/sounds/` (six files), `public/assets/ornaments/` (27 files), `public/assets/sleigh.svg`
+- [x] `ASSETS.md`
+- [x] `pnpm-lock.yaml` updated
 
 Implementation notes:
 - Copy the package files' shape from `examples/hello-world/`, keeping the same dependency versions so no new package enters the lockfile. Leave out `vitest` and the `test` script. The title is "Deck the Roofs". Run `pnpm install` and commit the lockfile.
@@ -316,9 +316,9 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 Makes the decorating half of the game work, with nobody undoing it yet.
 
 **Deliverables:**
-- [ ] `src/main.ts`, `src/tuning.ts`, `src/level.ts`, `src/sfx.ts`
-- [ ] `src/scenes/PlayScene.ts`
-- [ ] `src/objects/Elf.ts`, `src/objects/House.ts`
+- [x] `src/main.ts`, `src/tuning.ts`, `src/level.ts`, `src/sfx.ts`
+- [x] `src/scenes/PlayScene.ts`
+- [x] `src/objects/Elf.ts`, `src/objects/House.ts`
 
 Implementation notes:
 - `tuning.ts` exports each setting as its own `const` with a one-line comment in plain words that says what it is and its unit. Use the contract's names. `hitsToDecorate` is a list of three numbers, one per house. Start from the brief's "Starting numbers".
@@ -386,10 +386,10 @@ if [ "$ERROR_COUNT" -eq 0 ]; then echo -e "\nAll checks passed."; else echo -e "
 Adds the trouble, and a reason to finish.
 
 **Deliverables:**
-- [ ] `src/objects/Grump.ts`
-- [ ] `src/scenes/HudScene.ts`
-- [ ] A round that ends when all three houses are decorated at once, and restarts with R
-- [ ] `README.md` and `AGENTS.md` lines, and the preview spec note
+- [x] `src/objects/Grump.ts`
+- [x] `src/scenes/HudScene.ts`
+- [x] A round that ends when all three houses are decorated at once, and restarts with R
+- [x] `README.md` and `AGENTS.md` lines, and the preview spec note
 
 Implementation notes:
 - The grump is a plain shape for now, clearly a different character from the elf, and a different colour. He is drawn in code. Behaviour is in the brief.

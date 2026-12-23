@@ -20,7 +20,7 @@ AI's main job here is helping the parent prepare lessons, hints and tooling. The
 
 The lab's skeleton is built (December 2026). The plan has three milestones that take the lab to a first released game, and the skeleton is the first of them. So far there is:
 
-- one example game, `hello-world`, to read and learn from;
+- two example games to read and learn from: `hello-world`, the smallest one, and `deck-the-roofs`, where an elf decorates houses and a grump undoes them;
 - `pnpm new-game`, which makes a new game that already works;
 - a preview site that publishes every game, so a game can be played from a link;
 - quest cards, the small missions the learner works through, starting with [Start your first game](quests/module-1/start-your-first-game.md);
@@ -40,6 +40,11 @@ pixel-lab/
       src/scenes/       # scenes are screens or levels
       src/rules/        # game rules in plain TypeScript, with tests
       public/assets/    # pictures and sounds go here
+    deck-the-roofs/     # run, jump and throw lights at the houses
+      src/tuning.ts     # every number you might want to change
+      src/level.ts      # where the ground, crates and houses are
+      src/objects/      # the elf, the lights, the houses and the grump
+      ASSETS.md         # where its pictures and sounds came from
   quests/               # quest cards: small missions for the learner, one card each
     README.md           # how a quest works
     module-1/           # the cards for module 1, the toolbelt

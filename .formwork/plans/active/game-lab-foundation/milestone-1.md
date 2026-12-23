@@ -1206,7 +1206,7 @@ Close-out runs this script twice. The first run comes before the spec files exis
 - [x] All deltas authored in Phase Spec Updates sections are merged — no unexecuted deltas remain
 - [x] Review tool configs: not applicable
 - [x] Project build checks pass (`pnpm typecheck`, `pnpm test`, `pnpm build`)
-- [ ] Every manual check below is ticked by Tim
+- [x] Every manual check below is ticked by Tim (all six, 2026-12-22)
 - [x] This Milestone is marked complete in place. The plan folder stays in `.formwork/plans/active/` because LAB.2 and LAB.3 remain; it moves when the Initiative finishes
 - [x] The Initiative's Milestone Document Index shows LAB.1 as Complete
 
@@ -1219,7 +1219,7 @@ None of these needs code from this Milestone, so they can be done at any time.
 - [x] A push to `main` from her laptop is rejected (Tim, 2026-12-22)
 - [x] One branch-to-pull-request round trip works: she pushes a branch, a pull request is opened for it, the `check` job runs (confirmed 2026-12-22 on pull request 11)
 - [x] Tim's GitHub account keeps its email private (confirmed 2026-12-20: the merge commit of pull request 4 carries the noreply address; tick after one more look) (Tim, 2026-12-22)
-- [ ] Tim has read and installed the Phaser agent skills on his own PC. They are third-party instructions and are not committed here
+- [x] Tim has read and installed the Phaser agent skills on his own PC. They are third-party instructions and are not committed here (Tim, 2026-12-22)
 
 If the fallback flow is ever used (Tim syncs her branches by hand), this list is rewritten.
 
@@ -1227,7 +1227,7 @@ If the fallback flow is ever used (Tim syncs her branches by hand), this list is
 
 **Close-out record (2026-12-21):**
 
-- **Manual checks.** The six manual checks above were not ticked when close-out was staged. Tim ticks them, and the "Every manual check" item, in the integration pull request before he merges it.
+- **Manual checks.** The six manual checks above were not ticked when close-out was staged. Tim ticks them, and the "Every manual check" item, in the integration pull request before he merges it. Done 2026-12-22: all six are ticked, and so is that item.
 - **Specs born from the Spec Updates lines**, with the IDs each line was given:
   - `harness/specs/lab/checks.md`: `CHECKS-new-ci-runs` → CHECKS-001, `CHECKS-new-no-result-without-pr` → CHECKS-002, `CHECKS-new-scripts-tested` → CHECKS-003, `CHECKS-new-template-probe` → CHECKS-004, `CHECKS-new-site-builds` → CHECKS-005, `CHECKS-new-quest-format` → CHECKS-006, `CHECKS-new-quest-hints-are-words` → CHECKS-007.
   - `harness/specs/lab/new-game.md`: `NEWGAME-new-create` → NEWGAME-001, `NEWGAME-new-lockfile` → NEWGAME-002, `NEWGAME-new-works-unedited` → NEWGAME-003, `NEWGAME-new-refuse` → NEWGAME-004, `NEWGAME-new-next-steps` → NEWGAME-005, `NEWGAME-new-dev` → NEWGAME-006, `NEWGAME-new-dev-list` → NEWGAME-007, `NEWGAME-new-inv-copy` → NEWGAME-INV-1.

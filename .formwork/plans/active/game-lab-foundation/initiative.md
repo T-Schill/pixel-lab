@@ -230,7 +230,7 @@ No spec exists yet, so every harness row is a create. The capability names and I
 - [ ] `pnpm art` turns a folder of PNG frames into an atlas that an example game loads and animates
 - [ ] Starter quest decks exist for modules 0–7: at least one card for each "What she builds" entry in the module table (`research/learning-path-research.md`, Module sequence), and every card passes the format check
 - [ ] `AGENTS.md` states the teaching rules
-- [ ] Tim has ticked the LAB.1 manual checklist
+- [x] Tim has ticked the LAB.1 manual checklist (2026-12-22)
 
 The learner releasing her own game is the point of all this, and it is not on this list on purpose. It happens at her pace.
 
@@ -244,7 +244,7 @@ The learner releasing her own game is the point of all this, and it is not on th
 | LAB.2 | *(generated when Milestone LAB.1 is complete and Tim says she is ready for module 0)* | Pending |
 | LAB.3 | *(generated when Milestone LAB.2 is complete and Tim says she is far enough along)* | Pending |
 
-> **Amended 2026-12-21 at Milestone LAB.1 close-out:** LAB.1 closed with its six manual laptop checks still unticked (Tim ticks them in the integration pull request), without the `games/` ownership check that its Key Deliverables above still list (removed 2026-12-21, see Notes for Future Sessions), and with one root dependency, Vite, where its plan had allowed none — affects Milestone LAB.2: its "Why This Order" expects the plan to "reflect how setup on her laptop went in LAB.1", so confirm with Tim that the checks are done and ask how setup went before planning; plan no check that polices `games/`; and the "standard library only" rule for `scripts/` was LAB.1's own constraint, so `pnpm art` may ask for a dependency if it needs one. Re-plan at planning time; nothing below is rewritten.
+> **Amended 2026-12-21 at Milestone LAB.1 close-out:** LAB.1 closed with its six manual laptop checks still unticked (Tim ticks them in the integration pull request), without the `games/` ownership check that its Key Deliverables above still list (removed 2026-12-21, see Notes for Future Sessions), and with one root dependency, Vite, where its plan had allowed none — affects Milestone LAB.2: its "Why This Order" expects the plan to "reflect how setup on her laptop went in LAB.1", so confirm with Tim that the checks are done and ask how setup went before planning; plan no check that polices `games/`; and the "standard library only" rule for `scripts/` was LAB.1's own constraint, so `pnpm art` may ask for a dependency if it needs one. Re-plan at planning time; nothing below is rewritten. (2026-12-22: Tim ticked all six checks before the merge. Setup on her laptop needed three changes from the plan: pnpm installed under her own login, PowerShell's script policy relaxed for her account, and a collaborator account in place of the deploy key.)
 
 ---
 

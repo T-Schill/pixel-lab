@@ -10,10 +10,6 @@ import { drawBackground, drawCrate, drawGround, loadScenery } from "../scenery";
 import { loadSounds } from "../sfx";
 import { hitsToDecorate, pointsPerHit, pointsPerHouse } from "../tuning";
 
-// One frame never counts for more than this many seconds.
-// If the computer stutters, the game slows down instead of jumping ahead.
-const longestFrame = 0.05;
-
 export class PlayScene extends Phaser.Scene {
   private elf!: Elf;
   private grump!: Grump;
@@ -44,7 +40,7 @@ export class PlayScene extends Phaser.Scene {
 
     const lights = makeLights(this);
     this.elf = new Elf(this, elfStartX, groundY, lights);
-    this.houses = housePlaces.map((place, i) => new House(this, place, hitsToDecorate[i]));
+    this.houses = housePlaces.map((place, i) => new House(this, place, hitsToDecorate[i] ?? 32));
     this.grump = new Grump(this, this.houses);
     this.addThingsToStandOn();
 
@@ -76,7 +72,7 @@ export class PlayScene extends Phaser.Scene {
 
   // update() runs every frame, about 60 times a second.
   update(_time: number, milliseconds: number) {
-    const seconds = Math.min(milliseconds / 1000, longestFrame);
+    const seconds = milliseconds / 1000;
     this.elf.update(seconds);
     this.grump.update(seconds);
     this.tellTheScoreBar();

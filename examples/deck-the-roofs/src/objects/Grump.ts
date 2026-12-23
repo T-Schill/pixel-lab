@@ -66,7 +66,8 @@ export class Grump extends Phaser.Physics.Arcade.Sprite {
     }
     const distance = house.x - this.x;
     if (Math.abs(distance) > closeEnough) {
-      this.move(distance > 0 ? grumpWalkSpeed : -grumpWalkSpeed);
+      // He slows down for the last few steps, so he never runs past the house.
+      this.move(Phaser.Math.Clamp(distance * 5, -grumpWalkSpeed, grumpWalkSpeed));
     } else {
       this.move(0);
       house.undo(grumpUndoPerSecond * seconds);

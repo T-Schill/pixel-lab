@@ -5,7 +5,6 @@ import { playSound } from "../sfx";
 import { drawHouse } from "../scenery";
 
 const kinds = ["bauble", "bell", "bow", "candyCane", "holly", "present", "snowflake", "sparkle", "star"];
-const mostOrnaments = 90;
 const pictureSize = 64;
 const shadowRoom = 1.3; // each picture has a shadow around it, so it is drawn a bit bigger
 const chanceOfTwo = 0.3; // sometimes one light hangs two ornaments, the second one higher up
@@ -123,7 +122,6 @@ export class House extends Phaser.GameObjects.Zone {
     this.scene.tweens.add({ targets: ornament, scale, duration: 200, ease: "Back.easeOut" });
 
     this.ornaments.push(ornament);
-    if (this.ornaments.length > mostOrnaments) this.dropOldestOrnament();
   }
 
   private dropOldestOrnament() {

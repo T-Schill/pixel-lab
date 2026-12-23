@@ -54,7 +54,7 @@ export function drawCrate(scene: Phaser.Scene, crate: CratePlace) {
   const left = crate.x - crate.width / 2;
   const pen = scene.add.graphics().setDepth(1);
   // A high crate is really a pile of crates.
-  const count = Math.round((groundY - crate.topY) / 80);
+  const count = Math.max(1, Math.round((groundY - crate.topY) / 80));
   const height = (groundY - crate.topY) / count;
   for (let i = 0; i < count; i++) {
     const top = crate.topY + i * height;

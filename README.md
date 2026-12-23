@@ -90,7 +90,6 @@ Then, every day:
 | Command | What it does |
 |---|---|
 | `pnpm dev hello-world` | Runs the example game and opens it in your browser. Save a file and the game reloads. |
-| `pnpm dev deck-the-roofs` | Runs the bigger example game, the same way. |
 | `pnpm new-game <name>` | Makes a new game of your own in `games/<name>/`. It starts as a small game that already works. |
 | `pnpm dev <name>` | Runs the game with that name. `pnpm dev` on its own lists the games. |
 | `pnpm test` | Checks the game rules still work. |

@@ -57,7 +57,7 @@ export class Elf extends Phaser.Physics.Arcade.Sprite {
     const light = this.lights.get() as Light | null;
     if (!light) return;
     light.throwFrom(this.x + handX * this.facing, this.y + handY, this.facing);
-    playSound(this.scene, "christmas_cannon");
+    playSound(this.scene, "christmas_cannon", 0.08);
     this.secondsToNextLight = secondsBetweenLights;
   }
 }

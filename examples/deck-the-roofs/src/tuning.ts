@@ -25,6 +25,7 @@ export const pointsPerHit = 10;
 export const pointsPerHouse = 500;
 
 // How many lights each house needs: first house, second house, third house.
+// If you add a house in level.ts and give it no number here, it needs 32.
 export const hitsToDecorate = [16, 24, 32];
 
 // How fast the grump walks, in pixels per second.

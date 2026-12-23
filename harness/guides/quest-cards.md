@@ -16,6 +16,7 @@ quests/module-<N>/<slug>.md
 - `<slug>` is the card's file name: small letters, numbers and dashes, such as `make-the-cat-jump.md`.
 - A card sits straight inside its module folder, not in a folder below it.
 - A file named `README.md` is not a card, and the check skips it.
+- Every new card also gets a line in the list in [`quests/README.md`](../../quests/README.md), at the place where she should do it.
 
 ## The format
 

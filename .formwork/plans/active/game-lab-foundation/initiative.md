@@ -2,7 +2,7 @@
 
 **Status:** In progress. LAB.1 is complete (2026-12-21).
 **Research Dossier:** `dossier.md` (graduated into this Initiative folder with its sub-artifacts under `research/`)
-**Active Milestone:** none. LAB.1 ([`milestone-1.md`](./milestone-1.md)) closed on 2026-12-21. LAB.2 is planned when Tim says she is ready for module 0.
+**Active Milestone:** none. LAB.1 ([`milestone-1.md`](./milestone-1.md)) closed on 2026-12-21. LAB.2 is being planned (Tim, 2026-12-22).
 
 ---
 
@@ -36,14 +36,14 @@ Without this work each new game and each lesson is improvised, the habits the la
 | Who commits the parent-side work | Claude's commits, pushes and pull requests in this repo use the `formwork-bot` account (write access). Tim merges | decided | Tim | 2026-12-19 |
 | Quest decks | Each Milestone delivers a starter deck per module. Tim revises and adds cards between sessions with the quest commands, outside any plan | decided | Tim (approved the breakdown) | 2026-12-19 |
 | When later Milestones are planned | Planning LAB.2 and LAB.3 each starts when Tim says she is far enough along, not the moment the previous Milestone closes | preference | Review default, not objected to | 2026-12-20 |
-| Whose games are whose | `games/` is the learner's. `examples/` is the parent's: `hello-world`, the Santa game, and the test games that prove the pipeline and the release | preference | Review default, not objected to | 2026-12-20 |
+| Whose games are whose | `games/` is the learner's. `examples/` is the parent's: `hello-world`, the example game Deck the Roofs, and the test games that prove the pipeline and the release | preference | Review default, not objected to | 2026-12-20 |
 | Kid-facing helper module | Deferred. ADR-001 names one; none is built until she hits real friction, because a helper written ahead of that is a guess | preference | Review default, not objected to | 2026-12-20 |
 | Preview hosting | GitHub Pages, public at `https://t-schill.github.io/pixel-lab/`. Proved locally and by the CI build; no pull-request preview sites (see `milestone-1.md`, Grounding) | decided | Tim | 2026-12-20 |
 | How a change is proved | `pnpm typecheck`, `pnpm test`, `pnpm build` at the root (`package.json` scripts; the same three run in `.github/workflows/ci.yml:19-21`). On Tim's PC pnpm is reached through corepack (`corepack pnpm -r …`) until `corepack enable` is run | decided | Repo files; observed 2026-12-19 | 2026-12-19 |
 | Art style for game one (pixel art or painterly) | Not chosen. It is the learner's call. The pipeline takes it as a per-character setting, so it blocks nothing | open | Dossier | 2026-12-20 |
 | Animation tool | FlipaClip premium (PNG export) or Krita. Not chosen | open | Dossier | 2026-12-19 |
 | How frames get from her tablet to her laptop | Cloud sync folder or USB. Not chosen | open | `research/art-pipeline-research.md`, Open Questions | 2026-12-20 |
-| Where the Santa sleigh game lives | Unknown. It is the module 0 material | open | Dossier | 2026-12-19 |
+| The Santa sleigh game | It is not ported. Its source stays outside this repo as reference, and the lab gets a new run-and-jump game in its spirit, called Deck the Roofs: one player, a grump who undoes decorations, built in two slices across LAB.2 and LAB.3. Its 14 sounds and its ornament and sleigh drawings are Tim's to publish, and its photos stay out (`research/example-game-adaptation-research.md`, `research/example-game-design.md`) | decided | Tim | 2026-12-22 |
 | itch.io page visibility | Public or family-only at first. Not chosen | open | Dossier | 2026-12-19 |
 | A co-creator (a friend) later | Not planned for. It would change accounts and repo access, so it gets its own plan if it comes up | open | `research/learning-path-research.md`, Open Questions | 2026-12-20 |
 
@@ -75,7 +75,7 @@ Before:
 
 After:
   games/<name>/                   the learner's games, one independent app each; no agent commit here
-  examples/                       the parent's games: hello-world (moved), the Santa game,
+  examples/                       the parent's games: hello-world (moved), the example game Deck the Roofs,
                                   and the test games that prove the art pipeline and the release
   templates/new-game/             what `pnpm new-game <name>` copies             (LAB.1)
   quests/                         quest cards, grouped by module                 (LAB.1 format, LAB.2–3 decks)
@@ -106,7 +106,7 @@ A game is created by copying the template, so a game made early does not change 
 ### Milestone-Specific Dependencies
 
 - **Milestone LAB.1:** GitHub Pages turned on for the repo (an admin setting, so Tim's account). The learner's laptop available to Tim for the manual checks.
-- **Milestone LAB.2:** LAB.1 complete, and Tim says she is set up and ready for module 0. Answers to three open questions: the animation tool, how frames travel from tablet to laptop, and where the Santa game lives. Tim confirms the Santa game holds nothing that should stay private before it enters a public repo.
+- **Milestone LAB.2:** LAB.1 complete, and Tim says she is set up and ready for module 0. Answers to two open questions: the animation tool and how frames travel from tablet to laptop. (Amended 2026-12-22: the third question, where the Santa game lives, is answered. The game is not ported, and Tim has cleared the sounds and drawings that enter the repo. See Grounding.)
 - **Milestone LAB.3:** LAB.2 complete, and Tim says she is far enough through modules 0–2 for modules 3–7 to be planned with what was learned. An itch.io account under Tim's name and a butler API key, both set up by Tim. An answer on page visibility.
 
 ## Branching Strategy
@@ -146,15 +146,15 @@ Each Milestone leaves `main` working, so no long-lived Initiative branch is need
 **Goal:** The learner has the materials to read and change real code, use the toolbelt, and move a character she drew.
 
 **Key Deliverables:**
-- The Santa game brought into `examples/` as module 0 material, with its predict-then-modify cards.
+- The first slice of a new example game in the spirit of the Santa game, in `examples/`, as module 0 material, with its predict-then-modify cards. (Amended 2026-12-22: this replaced "the Santa game brought into `examples/`". The brief is `research/example-game-design.md`.)
 - Starter quest decks for module 1 (toolbelt) and module 2 (first scene), plus the first debugging checklist.
 - The core of `pnpm art`: PNG frames in, a Phaser atlas out, with frame size and pixel-art scaling set per character. Proved by an example game that loads and animates placeholder frames for one character and one walk cycle.
 - The naming and frame-size convention she draws to, written as a guide, including that art is public once pushed and what stays out of the repo.
 - Atlas loading as a worked example in `examples/` and a quest card she types in herself. The template is not changed for this, because her game already exists by then.
 
-**Why This Order:** Its plan cannot be written today. It needs the animation tool, the transfer route and the Santa game's location, and it should reflect how setup on her laptop went in LAB.1.
+**Why This Order:** Its plan cannot be written today. It needs the animation tool, the transfer route and the Santa game's location, and it should reflect how setup on her laptop went in LAB.1. (2026-12-22: the Santa game question is answered; the other two are still open.)
 
-**Estimated Scope:** 3–4 Phases
+**Estimated Scope:** 4–5 Phases (amended 2026-12-22 from 3–4: the example game is now a build, not a copy)
 
 ---
 
@@ -164,7 +164,7 @@ Each Milestone leaves `main` working, so no long-lived Initiative branch is need
 
 **Key Deliverables:**
 - Starter quest decks for modules 3–7.
-- Worked examples for game rules in plain TypeScript with tests, and for typed JSON data.
+- Worked examples for game rules in plain TypeScript with tests, and for typed JSON data. (Amended 2026-12-22: these are the example game's second slice, which also adds bombs, lives, winning and losing, and the grump's attacks.)
 - The art pipeline grown to a whole game: several characters and animations, tiles, and checks on naming and frame size.
 - Release: a tag builds one game and pushes it to itch.io under Tim's account. The butler key sits in a protected GitHub environment, release tags are restricted by a ruleset, and the job confirms the tagged commit is on `main`. Proved end to end with a test game on a draft page, which Tim checks by hand.
 - A changelog convention for released games, and a stated rule for sounds and other third-party assets in a public repo.
@@ -246,6 +246,8 @@ The learner releasing her own game is the point of all this, and it is not on th
 
 > **Amended 2026-12-21 at Milestone LAB.1 close-out:** LAB.1 closed with its six manual laptop checks still unticked (Tim ticks them in the integration pull request), without the `games/` ownership check that its Key Deliverables above still list (removed 2026-12-21, see Notes for Future Sessions), and with one root dependency, Vite, where its plan had allowed none — affects Milestone LAB.2: its "Why This Order" expects the plan to "reflect how setup on her laptop went in LAB.1", so confirm with Tim that the checks are done and ask how setup went before planning; plan no check that polices `games/`; and the "standard library only" rule for `scripts/` was LAB.1's own constraint, so `pnpm art` may ask for a dependency if it needs one. Re-plan at planning time; nothing below is rewritten. (2026-12-22: Tim ticked all six checks before the merge. Setup on her laptop needed three changes from the plan: pnpm installed under her own login, PowerShell's script policy relaxed for her account, and a collaborator account in place of the deploy key.)
 
+> **Amended 2026-12-22, before LAB.2 planning (Tim):** the Santa game is not brought into `examples/`. It is too large to be first reading and was built as a layer over a web page, so the lab gets a new run-and-jump game in its spirit instead, built in two slices — affects Milestone LAB.2: its first Key Deliverable is now the first slice, its estimate is 4–5 Phases, and the first slice's hero can double as the `pnpm art` proof character; affects Milestone LAB.3: its worked examples are the second slice. The planner reads `research/example-game-adaptation-research.md` first and gives `research/example-game-design.md` to the Phases that build the game. The Key Deliverables and Dependencies above carry dated amendments.
+
 ---
 
 ## Notes for Future Sessions
@@ -254,7 +256,9 @@ The learner releasing her own game is the point of all this, and it is not on th
 
 - **The collaboration flow changed (Tim, 2026-12-22).** A learner now works from a GitHub account added to the repo as a collaborator, not through a deploy key. ADR-002 carries the change. Plan nothing around deploy keys or SSH setup on her laptop.
 
-- **Open questions and who asks them.** The animation tool, the tablet-to-laptop route and the Santa game's location are asked when LAB.2 is planned. itch.io page visibility is asked when LAB.3 is planned. Art style is hers and blocks nothing. None is assumed anywhere in this document.
+- **The example game is new, not a port (Tim, 2026-12-22).** The original Santa game's source, its handover documents and its photos stay outside this repo. Read them for a number or a behaviour; write new code. The grump is the lab's own character, not one from a book or a film. Do not plan a port, a second player, or mouse control.
+
+- **Open questions and who asks them.** The animation tool and the tablet-to-laptop route are asked when LAB.2 is planned (the Santa game's location was answered on 2026-12-22). itch.io page visibility is asked when LAB.3 is planned. Art style is hers and blocks nothing. None is assumed anywhere in this document.
 - **Facts the LAB.1 planner needs** (found by review, 2026-12-20):
   - CI installs with `--frozen-lockfile` (`.github/workflows/ci.yml:18`), so a new game folder fails CI until `pnpm-lock.yaml` lists it. `new-game` has to update the lockfile, and she commits that root file along with her game.
   - The root `dev` script is wired to one game (`package.json`, `"dev": "pnpm --filter hello-world dev"`) and the README tells readers to run it. It needs a game name, or to go.

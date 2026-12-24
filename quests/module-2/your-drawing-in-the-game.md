@@ -17,7 +17,7 @@ This quest is in your own game. Run it with `pnpm dev` in your game's folder, an
 
 A game has to fetch a picture before it can show it. That is called **loading**. Loading has a place of its own, called `preload()`. Phaser runs it once, before `create()`. Your game does not have a `preload()` yet, so you will write one.
 
-When you commit, your picture shows up in `git status` under "Untracked files". That means Git has not seen this file before. Pick it with `git add`, like any other file. If you changed `src/main.ts`, pick that one too.
+When you commit, your picture shows up in `git status` under "Untracked files". That means Git has not seen this file before. In VS Code it has a **U** next to it. Pick it like any other file. If you changed `src/main.ts`, pick that one too. [How to save your work](../../harness/guides/save-your-work.md) has the steps, in part 3.
 
 ## Done when
 

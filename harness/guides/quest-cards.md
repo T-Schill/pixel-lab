@@ -99,6 +99,7 @@ She is asked to try for ten to fifteen minutes, with the debugging steps in `que
 - **The predict-first question comes before any change.** It asks her to read existing code and say what will happen, before she runs or edits anything. Ask about something she can then try, so she finds out whether she was right.
 - **The card speaks to her as "you" and names nobody.** The goal line is the one place written as "I", because it is the goal in her words. No names, of people or of places, go on a card: this repository is public.
 - **Short, warm, plain sentences.** She is under 13 and reads the card herself. Use words she knows, and explain a new word the first time it appears.
+- **Link to the Git steps, don't repeat them.** When a card asks her to branch, commit or push, link to [`save-your-work.md`](save-your-work.md) and name the part she needs. It shows both ways, the terminal and VS Code.
 - **Use the real names.** Check file names, variable names and commands against `templates/new-game/` and `examples/` before you write them on a card. Her game starts as a copy of the template.
 - **A card never contains the answer.** Not in a hint, not in the stretch, not in a done-when item.
 - **Stretch is optional, for the card and for her.** It is an extra challenge on the same concept, not the next lesson.

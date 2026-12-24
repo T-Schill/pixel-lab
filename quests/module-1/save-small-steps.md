@@ -13,7 +13,9 @@ Pick two small changes in `src/scenes/GameScene.ts`. For example:
 - the words at the top of your game
 - the colour of the star
 
-You only need three commands. The first one is new, and you can type it as often as you like. It only looks, and never changes anything.
+You will do it in two ways: the first commit **in the terminal**, and the second one **with the buttons in VS Code**. Both make the same kind of commit. When you know both, you can use the one you like best.
+
+**In the terminal** you need three commands. You can type the first one as often as you like. It only looks, and never changes anything.
 
 | Command | What it does |
 |---|---|
@@ -21,20 +23,23 @@ You only need three commands. The first one is new, and you can type it as often
 | `git add src/scenes/GameScene.ts` | Picks that file for the next commit |
 | `git commit -m "Your message"` | Makes the commit, with your message |
 
-The first line of `git status` says which branch you are on. If it says `main`, make a new branch first, like you did in your first quest.
+**In VS Code**, press **Ctrl + Shift + G** to open **Source Control**. Click the **+** next to your file to pick it, type your message in the box, and click **Commit**. [How to save your work](../../harness/guides/save-your-work.md) shows both ways step by step, in part 3.
+
+The first line of `git status` says which branch you are on. If it says `main`, make a new branch first. Part 2 of the guide shows you how.
 
 ## Done when
 
-- [ ] You made one change, looked at `git status`, and committed it
-- [ ] You made the other change and committed that one too
+- [ ] You made one change, looked at `git status`, and committed it in the terminal
+- [ ] You made the other change and committed that one with the buttons in VS Code
 - [ ] Each message says what that change did
 - [ ] `git status` does not list `GameScene.ts` any more
+- [ ] You pushed your branch, so both commits are on GitHub too (part 4 of the guide)
 
 ## Predict first
 
 Type `git status` before you change anything, and read what it says.
 
-What will be different after you change the title and save? What will be different after `git add`? And after the commit? Say your guesses out loud, or write them down. Then type `git status` after each step and check.
+What will be different after you change the title and save? What will be different after `git add`? And after the commit? Say your guesses out loud, or write them down. Then type `git status` after each step and check. Do that with the VS Code buttons too. Does `git status` notice what you clicked?
 
 You may see quest cards in the list too, because you ticked their boxes. That is fine. Leave them there.
 
@@ -59,7 +64,7 @@ The file is not in the list at all? Check that you saved it in VS Code.
 <details>
 <summary>Hint 3</summary>
 
-Go round the same circle two times. Change one thing and save. Look at your game to see if you like it. Then look with `git status`, pick the file with `git add`, and make the commit with a short message.
+Go round the same circle two times. Change one thing and save. Look at your game to see if you like it. Then look with `git status`, pick the file, and make the commit with a short message. The first time you pick with `git add`. The second time you pick with the **+** in VS Code.
 
 Only start the second change when the first one is committed. If you do both changes first, they end up in the same commit.
 

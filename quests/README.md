@@ -19,7 +19,7 @@ Each quest uses something from the ones before it, so go from top to bottom. Tak
 **Learn your tools, in your own game**
 
 5. [Read the red message](module-1/read-the-red-message.md): break your game on purpose, and fix it.
-6. [Save small steps](module-1/save-small-steps.md): make a commit for each idea.
+6. [Save small steps](module-1/save-small-steps.md): make a commit for each idea, in the terminal and in VS Code.
 
 **Make the game yours**
 
@@ -37,6 +37,16 @@ Open the card in VS Code, then press **Ctrl + Shift + V**. That shows the card a
 3. **Do the quest.** You write all the code yourself.
 4. **Tick the boxes as you go.** The boxes are under "Done when". To tick one, put an `x` between the square brackets, so `[ ]` becomes `[x]`. When every box is ticked, the quest is done!
 5. **Want more?** Some cards end with a "Stretch". It is an extra challenge, only if you feel like it.
+
+## Saving your work
+
+Some quests ask you to make a branch, commit or push. That is how you save your work with **Git**. [How to save your work](../harness/guides/save-your-work.md) shows every step in two ways: with commands in the terminal, and with buttons in VS Code. Try both!
+
+- **Commit** each time something works.
+- **Push** at the end of the day, so your work is on GitHub too.
+- **Open a pull request** when you want your game on the website. After it is merged, go back to `main`. Parts 5 and 6 of the guide show you how.
+
+You do not need a new branch for every quest. Stay on the same one until it is merged.
 
 ## When you get stuck
 

@@ -11,7 +11,7 @@ This quest is in your own game. Run it with `pnpm dev` in your game's folder, an
 - [ ] The star moves by itself, with your hands off the keyboard
 - [ ] You can still catch it
 - [ ] You changed one number to make it faster, and then slower
-- [ ] You committed your work with a message
+- [ ] You committed your work with a message ([how to do that](../../harness/guides/save-your-work.md))
 
 The star will leave the screen after a while. That is fine for now. Press **F5** in the browser to start again.
 

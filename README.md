@@ -57,7 +57,7 @@ pixel-lab/
   harness/
     decisions/          # the big choices, written down: what we picked and why
     specs/              # what the lab's own tools do, one short page each
-    guides/             # how-to guides: how to draw for the lab, how to write a quest card
+    guides/             # how-to guides: drawing for the lab, saving work with Git, writing a quest card
   .formwork/plans/      # how the lab is planned: research and the learning path
   .github/workflows/    # CI: checks every pull request, and publishes the preview site
   .claude/skills/       # the parent's commands for preparing lessons with Claude
@@ -145,8 +145,10 @@ It starts as a copy of `hello-world`, and it is yours to change. In `games/my-fi
 This is how the two of us make changes. `main` is protected, so nobody pushes to it directly, us included.
 
 1. We make a branch: `git switch -c my-change`
-2. We commit the work and push the branch: `git push -u origin my-change`
+2. We commit the work (`git add`, then `git commit`) and push the branch: `git push -u origin my-change`
 3. A pull request gets opened. It can merge once the CI check is green.
+
+[How to save your work with Git](harness/guides/save-your-work.md) goes through each step, with commands in the terminal and with buttons in VS Code.
 
 A learner works from a GitHub account that is added to the repo as a collaborator: a new starter account, or one they already have. The parent merges the pull requests.
 

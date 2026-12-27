@@ -20,13 +20,14 @@ Each quest uses something from the ones before it, so go from top to bottom. Tak
 
 5. [Read the red message](module-1/read-the-red-message.md): break your game on purpose, and fix it.
 6. [Save small steps](module-1/save-small-steps.md): make a commit for each idea, in the terminal and in VS Code.
+7. [Put your game on the website](module-1/put-your-game-on-the-website.md): open your first pull request, so a friend can play your game.
 
 **Make the game yours**
 
-7. [Put things in their place](module-2/put-things-in-their-place.md): choose where everything goes.
-8. [Make it move by itself](module-2/make-it-move-by-itself.md): let the star drift.
-9. [Your drawing in the game](module-2/your-drawing-in-the-game.md): play as a picture you drew.
-10. [Make your drawing walk](module-2/make-your-drawing-walk.md): bring your character to life.
+8. [Put things in their place](module-2/put-things-in-their-place.md): choose where everything goes.
+9. [Make it move by itself](module-2/make-it-move-by-itself.md): let the star drift.
+10. [Your drawing in the game](module-2/your-drawing-in-the-game.md): play as a picture you drew.
+11. [Make your drawing walk](module-2/make-your-drawing-walk.md): bring your character to life.
 
 ## How to do a quest
 
@@ -44,7 +45,7 @@ Some quests ask you to make a branch, commit or push. That is how you save your 
 
 - **Commit** each time something works.
 - **Push** at the end of the day, so your work is on GitHub too.
-- **Open a pull request** when you want your game on the website. After it is merged, go back to `main`. Parts 5 and 6 of the guide show you how.
+- **Open a pull request** when you want your game on the website. After it is merged, go back to `main`. Parts 5 and 6 of the guide show you how, and quest 7 is your first time.
 
 You do not need a new branch for every quest. Stay on the same one until it is merged.
 

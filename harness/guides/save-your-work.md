@@ -198,7 +198,7 @@ Read the message slowly first. Git often tells you what to type next.
 | `is not a valid branch name` | There may be a space in the name. Use dashes. |
 | `has no upstream branch` | This is your first push of this branch. Use the long command in part 4. |
 | `Please tell me who you are` | Git does not know your name yet. Ask your parent to [set it up](#for-the-parent). |
-| `push declined due to repository rule violations` | You are on `main`. Nothing is lost. Make a branch (part 2) and push that one: your commits come along. |
+| `push declined due to repository rule violations` | GitHub said no to this push. Are you on `main`? Nothing is lost. Make a branch (part 2) and push that one: your commits come along. On another branch? Stop there, and show your parent the whole message. |
 | A strange full-screen page after `git commit` | You left out the `-m` and the message. Press **Esc**, type `:q!` and press **Enter**. Then try again. If it opened as a file in VS Code, just close it. |
 
 ### "Your local changes would be overwritten"

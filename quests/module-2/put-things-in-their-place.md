@@ -12,7 +12,7 @@ This quest is in your own game. Run it with `pnpm dev` in your game's folder, an
 - [ ] The score is in a different corner, and you can read all of it
 - [ ] You pointed at an empty spot, guessed its x and y, and made the star start there
 - [ ] You can say which corner of the screen is x 0 and y 0
-- [ ] You committed your work with a message
+- [ ] You committed your work with a message ([how to do that](../../harness/guides/save-your-work.md))
 
 ## Predict first
 

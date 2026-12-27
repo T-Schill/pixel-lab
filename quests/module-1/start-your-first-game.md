@@ -13,6 +13,19 @@ This is your first quest. You will make a game, play it, change one number, and 
 - [ ] You committed your game folder and `pnpm-lock.yaml` together
 - [ ] You pushed your branch
 
+### Save your work
+
+The last three boxes are about saving your work with **Git**. A **branch** is your own copy to work in. A **commit** is a save point with a message. To **push** is to send your commits to GitHub.
+
+[How to save your work](../../harness/guides/save-your-work.md) shows you every step. You need these parts today:
+
+- **Part 1** shows how to get ready.
+- **Part 2** makes your branch.
+- **Part 3** makes your commit. Look for "When your game is new".
+- **Part 4** pushes your branch.
+
+You can type commands in the terminal or click buttons in VS Code. The guide shows both, so pick one for today. You will try both in a later quest.
+
 ## Predict first
 
 Play your game before you change anything. Watch how the square moves.
@@ -35,7 +48,7 @@ Look at the top part of `GameScene.ts`. Which line has the word `speed` and a nu
 
 Your game lives in the `games` folder, in a folder with your game's name. Open `src/scenes/GameScene.ts` in there. Near the top is a line with a note that says "Try changing this!".
 
-Stuck on the branch, the commit or the push? Open `README.md` in the top folder and find the part called "How we work".
+Stuck on the branch, the commit or the push? Look at part 7 of [How to save your work](../../harness/guides/save-your-work.md). It has a list of messages you may see, and what to do about each one.
 
 </details>
 
@@ -44,7 +57,7 @@ Stuck on the branch, the commit or the push? Open `README.md` in the top folder 
 
 Make the `speed` number twice as big, then save the file. The game reloads by itself. Hold an arrow key down. Is the square faster now?
 
-To save your work, do four things in the terminal, in this order. Make a new branch and give it a name. Add two things: your game folder and the file `pnpm-lock.yaml`. Commit them with a short message that says what you did. Then push your branch.
+To save your work, do four things, in this order. Make a new branch and give it a name. Pick two things: your game folder and the file `pnpm-lock.yaml`. Commit them with a short message that says what you did. Then push your branch. In the terminal, do this in the top folder, `pixel-lab`, because `pnpm-lock.yaml` is in there.
 
 </details>
 

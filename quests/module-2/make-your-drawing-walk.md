@@ -18,7 +18,7 @@ It tells you what your frames are called now. Write that down, you need it in pa
 
 **Part 3: Make it walk.** Now go to `src/scenes/GameScene.ts` in your own game. The elf in Deck the Roofs walks in the same way, so you have an example to read. To run your game from the top folder, type `pnpm dev` and your game's name.
 
-When you commit, look at `git status`. It shows the names to type after `git add`, and the name of a whole folder works too.
+When you commit, look at `git status`. It shows the names to type after `git add`, and the name of a whole folder works too. [How to save your work](../../harness/guides/save-your-work.md) shows the buttons in VS Code as well, in part 3.
 
 ## Done when
 
